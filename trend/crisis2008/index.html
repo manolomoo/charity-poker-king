@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慈善撲克王｜2008 金融海嘯大事紀</title>
+<meta name="description" content="2008 金融海嘯 108 件大事，標在標普 500、道瓊、那斯達克與台股加權的日收盤走勢圖上：分九個階段、主線事件加星，點事件看當天收盤。非投資建議。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#f3ecdc; --ink:#e8edf5; --text:#c6cfdc; --muted:#a3aec0;
+  --red:#ff7482; --green:#3fd0a0; --amber:#f2b552;
+  --line:#2b3850; --bg:#0f1724; --surface:#172135; --edge:#8fa6d8;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.75;background:var(--bg)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
+h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(26px,6vw,40px);line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(20px,4vw,26px);margin:0 0 8px}
+.lede,.note{margin:0 0 12px;max-width:50em}
+.note{color:var(--muted);font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px;margin:8px 0 14px;border-bottom:3px double var(--edge)}
+nav.top a{display:inline-block;padding:5px 13px;border:1px solid #3a4864;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px}
+nav.top a:hover{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
+a{color:var(--edge)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+/* 切換列 */
+.row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px;margin:0 0 6px;scrollbar-width:thin}
+.lbl{color:var(--muted);font-size:12px;margin:0 0 2px}
+.row button,.tgl{
+  flex:0 0 auto;font:inherit;font-size:14px;line-height:1.4;color:var(--ink);
+  background:var(--surface);border:1px solid #3a4864;border-radius:999px;
+  padding:5px 13px;cursor:pointer;white-space:nowrap;min-height:34px;
+}
+.row button.on,.tgl.on{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
+.row button .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.row button.on .dot{box-shadow:0 0 0 1.5px #0f1724}
+.tgl.star.on{background:var(--amber);border-color:var(--amber)}
+/* 圖 */
+.chartbox{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.chartbox text{font-family:var(--sans);fill:var(--muted)}
+.readout{min-height:38px;margin:0 0 4px;font-size:13px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.readout b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--text)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px}
+.dotl{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dotl.m{background:var(--amber);box-shadow:0 0 0 2px #0f1724,0 0 0 3px var(--amber)}
+.dotl.n{background:#0f1724;border:1.5px solid var(--ink);width:8px;height:8px}
+/* 已選事件 */
+#pick{border:1.5px solid #c9a227;background:#241c0c;border-radius:12px;padding:12px;margin:0 0 12px;display:none}
+#pick.show{display:block}
+#pick .pd{font-size:13px;color:var(--amber);font-weight:700;margin:0}
+#pick .pt{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:17px;line-height:1.5;margin:2px 0 8px}
+.closes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin:0;font-variant-numeric:tabular-nums}
+@media(min-width:640px){.closes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.closes div{background:rgba(255,255,255,.04);border-radius:8px;padding:6px 8px;min-width:0}
+.closes .k{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+.closes .v{display:block;color:var(--ink);font-size:16px;font-weight:700;line-height:1.35}
+.closes .c{font-size:12.5px;font-weight:700}
+.up{color:var(--red)} .dn{color:var(--green)} /* 台股慣例：漲紅跌綠，與首頁一致 */
+.pnote{color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0 0}
+/* 清單 */
+.cnt{color:var(--muted);font-size:13px;margin:0 0 8px}
+.list{margin:0;padding:0;list-style:none}
+.ph{position:sticky;top:0;z-index:2;margin:14px 0 6px;padding:5px 10px;border-radius:8px;font-family:var(--serif);font-weight:700;font-size:14px;color:var(--navy);background:var(--bg);border-left:6px solid var(--c);box-shadow:0 1px 0 var(--line)}
+.ph span{color:var(--muted);font-family:var(--sans);font-weight:400;font-size:12px;margin-left:8px}
+.ev{margin:0 0 6px}
+.ev>button{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:2px 10px;width:100%;text-align:left;font:inherit;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px}
+.ev>button:hover{border-color:#3a4864;border-left-color:var(--c)}
+.ev .d{color:var(--muted);font-size:12.5px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ev .t{font-size:14.5px;line-height:1.6;overflow-wrap:anywhere}
+.ev .st{color:var(--amber);font-weight:700;margin-right:4px}
+.ev.main>button{background:#1d2436}
+.ev.sel>button{border-color:#c9a227;border-left-color:var(--amber);background:#241c0c;box-shadow:0 0 0 1px #c9a227}
+.badge{display:inline-block;margin-left:6px;padding:0 7px;border:1px solid #4a5a7a;border-radius:999px;color:var(--muted);font-size:11px;line-height:1.7;white-space:nowrap}
+.ev .cl{grid-column:1/-1;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.7;color:var(--text);font-variant-numeric:tabular-nums}
+.ev .cl span{display:inline-block;margin-right:12px;white-space:nowrap}
+.ev .cl b{color:var(--ink)}
+.ev .gochart{display:inline-block;margin-top:2px;padding:2px 10px;border:1px solid #4a5a7a;border-radius:999px;color:var(--edge);font-size:12.5px}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+.src{margin:6px 0 0;padding:0 0 0 1.1em;color:var(--muted);font-size:13px;line-height:1.7}
+.src li{margin:0 0 4px}
+footer{border-top:3px double var(--edge);padding-top:18px;margin-top:28px;color:var(--muted);font-size:13px}
+@media(max-width:420px){.ev>button{grid-template-columns:4.6em minmax(0,1fr);padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a href="../../">首頁</a>
+  <a href="../">走勢觀察</a>
+  <a href="../drawdowns/">歷史跌幅</a>
+  <a href="../valuation/">估值</a>
+</nav>
+
+<h1>2008 金融海嘯大事紀</h1>
+<p class="lede">108 件大事標在指數日收盤走勢上。點圖上的點或下面的事件，看當天收盤；可以依階段篩選，或只看主線（★）。</p>
+
+<section class="card" aria-label="走勢圖">
+  <p class="lbl">指數</p>
+  <div class="row" id="seriesRow" role="group" aria-label="選指數"></div>
+  <p class="lbl">範圍</p>
+  <div class="row" id="rangeRow" role="group" aria-label="選範圍"></div>
+  <div class="readout" id="readout"></div>
+  <div class="chartbox" id="chartbox"><svg id="svg" role="img" aria-label="指數走勢與事件標記"></svg></div>
+  <ul class="legend" id="legend"></ul>
+</section>
+
+<section id="pick" aria-live="polite"></section>
+
+<section aria-label="事件清單">
+  <h2>事件清單</h2>
+  <p class="lbl">階段</p>
+  <div class="row" id="phaseRow" role="group" aria-label="依階段篩選"></div>
+  <div class="row" style="margin-bottom:10px"><button type="button" class="tgl star" id="starBtn" aria-pressed="false">★ 只看主線</button></div>
+  <p class="cnt" id="cnt"></p>
+  <ol class="list" id="list"></ol>
+</section>
+
+<section aria-label="資料來源">
+  <h2>資料來源與說明</h2>
+  <ul class="src" id="src"></ul>
+</section>
+
+<footer>
+  <p>過去的事件不能預測未來，非投資建議。</p>
+  <p><a href="../../">← 首頁</a>　<a href="../">走勢觀察</a>　<a href="../drawdowns/">歷史跌幅</a></p>
+</footer>
+</div>
+<script src="./data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.CRISIS2008;
+  var root = document;
+  function $(id){ return root.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  if(!D){ $("list").innerHTML='<li class="empty">資料載入失敗，請重新整理。</li>'; return; }
+
+  var US = D.market.us, TW = D.market.tw;
+  var PH = ["一","二","三","四","五","六","七","八","九"];
+  var PCOL = {"一":"#8fa6d8","二":"#7fb7a4","三":"#f2b552","四":"#e8915a","五":"#ff7482","六":"#c58ae0","七":"#5fd0da","八":"#3fd0a0","九":"#a3aec0"};
+  var SER = {
+    spx: {name:"標普 500", short:"標普", color:"#f3ecdc", src:"us", key:"spx", dec:2},
+    dji: {name:"道瓊", short:"道瓊", color:"#8fa6d8", src:"us", key:"dji", dec:2},
+    ixic:{name:"那斯達克", short:"那指", color:"#5fd0da", src:"us", key:"ixic", dec:2},
+    twii:{name:"台股加權", short:"加權", color:"#f2b552", src:"tw", key:"close", dec:2}
+  };
+  var VIEWS = [
+    {id:"spx", name:"標普 500"}, {id:"twii", name:"台股加權"}, {id:"cmp", name:"標普 vs 加權"},
+    {id:"dji", name:"道瓊"}, {id:"ixic", name:"那斯達克"}
+  ];
+  var RANGES = [
+    {id:"crisis", name:"2007–2009", a:"2007-01-01", b:"2009-12-31"},
+    {id:"lehman", name:"雷曼前後", a:"2008-08-01", b:"2009-04-30"},
+    {id:"all", name:"全部 2004–2010", a:"2004-01-01", b:"2010-12-31"}
+  ];
+  var st = {view:"spx", range:"crisis", phase:"all", starOnly:false, sel:null};
+
+  function t(iso){ return Date.parse(iso+"T00:00:00Z"); }
+  function fmt(n,d){ return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function ymd(iso){ var p=iso.split("-"); return p[0]+"/"+(+p[1])+"/"+(+p[2]); }
+  function srcOf(s){ return s.src==="us" ? US : TW; }
+  function valsOf(s){ return srcOf(s)[s.key]; }
+
+  var EV = D.events;
+  var byId = {}; EV.forEach(function(e){ byId[e.id]=e; });
+  function visibleEv(e){ return (st.phase==="all" || e.phase===st.phase) && (!st.starOnly || e.main); }
+
+  /* ---- 切換列 ---- */
+  function btns(el, items, cur, cb, dotFn){
+    el.innerHTML = items.map(function(it){
+      return '<button type="button" data-id="'+it.id+'" class="'+(it.id===cur?"on":"")+'" aria-pressed="'+(it.id===cur)+'">'+(dotFn?dotFn(it):"")+esc(it.name)+'</button>';
+    }).join("");
+    el.onclick = function(ev){ var b=ev.target.closest("button"); if(b) cb(b.getAttribute("data-id")); };
+  }
+  function renderControls(){
+    btns($("seriesRow"), VIEWS, st.view, function(id){ st.view=id; draw(); renderControls(); renderPick(); });
+    btns($("rangeRow"), RANGES, st.range, function(id){ st.range=id; draw(); renderControls(); });
+    var ph = [{id:"all",name:"全部"}].concat(PH.map(function(p){ return {id:p,name:p+" "+D.phases[p]}; }));
+    btns($("phaseRow"), ph, st.phase, function(id){ st.phase=id; if(st.sel && !visibleEv(byId[st.sel])) st.sel=null; draw(); renderControls(); renderList(); renderPick(); },
+      function(it){ return it.id==="all" ? "" : '<span class="dot" style="background:'+PCOL[it.id]+'"></span>'; });
+    var sb=$("starBtn"); sb.classList.toggle("on",st.starOnly); sb.setAttribute("aria-pressed",st.starOnly);
+  }
+  $("starBtn").onclick = function(){ st.starOnly=!st.starOnly; if(st.sel && !visibleEv(byId[st.sel])) st.sel=null; draw(); renderControls(); renderList(); renderPick(); };
+
+  /* ---- 圖 ---- */
+  var svg = $("svg"), geom = null;
+  function ticks(lo, hi, n){
+    var span=hi-lo, step=Math.pow(10,Math.floor(Math.log10(span/n))), m=span/n/step;
+    step *= m<1.5?1:m<3?2:m<7?5:10;
+    var out=[]; for(var v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(v);
+    return out;
+  }
+  function idxAtOrAfter(dates, iso){ var lo=0, hi=dates.length; while(lo<hi){ var m=(lo+hi)>>1; if(dates[m]<iso) lo=m+1; else hi=m; } return lo; }
+  function idxAtOrBefore(dates, iso){ var i=idxAtOrAfter(dates, iso); return (i<dates.length && dates[i]===iso) ? i : i-1; }
+
+  function draw(){
+    var W = $("chartbox").clientWidth || 360;
+    var narrow = W < 520;
+    var H = narrow ? Math.round(W*0.78) : Math.round(W*0.46);
+    var M = narrow ? {l:44,r:8,t:26,b:22} : {l:56,r:14,t:28,b:24};
+    var R = RANGES.filter(function(r){return r.id===st.range;})[0];
+    var x0=t(R.a), x1=t(R.b);
+    var cmp = st.view==="cmp";
+    var list = cmp ? [SER.spx, SER.twii] : [SER[st.view]];
+    // 各序列取範圍內資料；比較模式以各自區間第一個收盤=100
+    var lines = list.map(function(s){
+      var src=srcOf(s), v=valsOf(s);
+      var i0=idxAtOrAfter(src.dates,R.a), i1=idxAtOrBefore(src.dates,R.b);
+      var base = v[i0], pts=[];
+      for(var i=i0;i<=i1;i++) pts.push([t(src.dates[i]), cmp ? v[i]/base*100 : v[i], i]);
+      return {s:s, pts:pts, i0:i0, i1:i1};
+    });
+    var lo=Infinity, hi=-Infinity;
+    lines.forEach(function(L){ L.pts.forEach(function(p){ if(p[1]<lo)lo=p[1]; if(p[1]>hi)hi=p[1]; }); });
+    var pad=(hi-lo)*0.06; lo-=pad; hi+=pad;
+    var pw=W-M.l-M.r, ph=H-M.t-M.b;
+    var X=function(ms){ return M.l+(ms-x0)/(x1-x0)*pw; };
+    var Y=function(v){ return M.t+(1-(v-lo)/(hi-lo))*ph; };
+    var g='';
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    // 階段底色：以各階段第一個「落在圖內」事件日為起點，到下一階段起點
+    var starts = PH.map(function(p){
+      var ds = EV.filter(function(e){return e.phase===p && e.atUs!==null;}).map(function(e){return e.date;}).sort();
+      return ds.length ? t(ds[0]) : null;
+    });
+    var bands=[];
+    PH.forEach(function(p,i){
+      if(starts[i]===null) return;
+      var next=null; for(var j=i+1;j<PH.length;j++){ if(starts[j]!==null){ next=starts[j]; break; } }
+      var a=starts[i], b=next===null ? t("2010-12-31") : next;
+      var aa=Math.max(a,x0), bb=Math.min(b,x1);
+      if(bb>aa) bands.push({p:p,xa:X(aa),xb:X(bb)});
+    });
+    bands.forEach(function(b){
+      g+='<rect x="'+b.xa.toFixed(1)+'" y="'+M.t+'" width="'+(b.xb-b.xa).toFixed(1)+'" height="'+ph+'" fill="'+PCOL[b.p]+'" opacity=".15"/>';
+      g+='<rect x="'+b.xa.toFixed(1)+'" y="'+(M.t-16)+'" width="'+(b.xb-b.xa).toFixed(1)+'" height="14" fill="'+PCOL[b.p]+'" opacity=".85"/>';
+      if(b.xb-b.xa>=16) g+='<text x="'+((b.xa+b.xb)/2).toFixed(1)+'" y="'+(M.t-5.5)+'" text-anchor="middle" font-size="11" font-weight="700" style="fill:#0f1724">'+b.p+'</text>';
+    });
+    // Y 格線
+    ticks(lo,hi,narrow?4:5).forEach(function(v){
+      var y=Y(v);
+      g+='<line x1="'+M.l+'" x2="'+(W-M.r)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#2b3850" stroke-width="1"/>';
+      g+='<text x="'+(M.l-5)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11">'+fmt(v,0)+'</text>';
+    });
+    // X 刻度
+    var spanY=(x1-x0)/(365.25*864e5), stepM = spanY>3?12 : spanY>2?6 : spanY>1?3 : 1;
+    var d0=new Date(x0), yy=d0.getUTCFullYear(), mm=d0.getUTCMonth();
+    if(stepM>=12) mm=0; else mm=Math.floor(mm/stepM)*stepM;
+    for(var k=0;k<200;k++){
+      var dt=Date.UTC(yy,mm+k*stepM,1); if(dt>x1) break; if(dt<x0) continue;
+      var dd=new Date(dt), x=X(dt), mo=dd.getUTCMonth()+1;
+      g+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(M.t+ph)+'" y2="'+(M.t+ph+4)+'" stroke="#4a5a7a"/>';
+      var lab = (mo===1||stepM>=12) ? String(dd.getUTCFullYear()) : (spanY>1 ? dd.getUTCFullYear()+"/"+mo : mo+"月");
+      g+='<text x="'+x.toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11">'+lab+'</text>';
+    }
+    // 線
+    lines.forEach(function(L){
+      var d=L.pts.map(function(p,i){ return (i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1); }).join("");
+      g+='<path d="'+d+'" fill="none" stroke="'+L.s.color+'" stroke-width="'+(narrow?1.6:1.8)+'" stroke-linejoin="round"/>';
+    });
+    if(cmp){ var y100=Y(100); g+='<line x1="'+M.l+'" x2="'+(W-M.r)+'" y1="'+y100.toFixed(1)+'" y2="'+y100.toFixed(1)+'" stroke="#8fa6d8" stroke-dasharray="4 4" opacity=".7"/>'; }
+    // 事件標記（放在主序列線上；標普或單一序列）
+    var main = lines[0], ms=[];
+    var atKey = main.s.src==="us" ? "atUs" : "atTw";
+    var base0 = valsOf(main.s)[main.i0];
+    EV.forEach(function(e){
+      var i=e[atKey]; if(i===null || !visibleEv(e)) return;
+      if(i<main.i0 || i>main.i1) return;
+      var v=valsOf(main.s)[i]; if(cmp) v=v/base0*100;
+      ms.push({e:e, x:X(t(srcOf(main.s).dates[i])), y:Y(v)});
+    });
+    // 先畫一般事件，再畫主線，已選的最後畫
+    ms.sort(function(a,b){ return (a.e.id===st.sel)-(b.e.id===st.sel) || (a.e.main-b.e.main) || a.e.id-b.e.id; });
+    var selM=null;
+    ms.forEach(function(m){
+      if(m.e.id===st.sel){ selM=m; return; }
+      if(m.e.main) g+='<circle cx="'+m.x.toFixed(1)+'" cy="'+m.y.toFixed(1)+'" r="'+(narrow?4.2:4.8)+'" fill="#f2b552" stroke="#0f1724" stroke-width="1.5"/>';
+      else g+='<circle cx="'+m.x.toFixed(1)+'" cy="'+m.y.toFixed(1)+'" r="'+(narrow?2.4:2.8)+'" fill="#0f1724" stroke="#e8edf5" stroke-width="1.2"/>';
+    });
+    if(selM){
+      g+='<line x1="'+selM.x.toFixed(1)+'" x2="'+selM.x.toFixed(1)+'" y1="'+M.t+'" y2="'+(M.t+ph)+'" stroke="#f2b552" stroke-width="1.2" stroke-dasharray="3 3"/>';
+      g+='<circle cx="'+selM.x.toFixed(1)+'" cy="'+selM.y.toFixed(1)+'" r="9" fill="none" stroke="#f2b552" stroke-width="2"/>';
+      g+='<circle cx="'+selM.x.toFixed(1)+'" cy="'+selM.y.toFixed(1)+'" r="4.5" fill="#f2b552" stroke="#0f1724" stroke-width="1.5"/>';
+    }
+    g+='<g id="cross" style="display:none"><line id="cx" y1="'+M.t+'" y2="'+(M.t+ph)+'" stroke="#a9c1f5" stroke-width="1"/></g>';
+    svg.innerHTML=g;
+    geom={W:W,H:H,M:M,pw:pw,ph:ph,x0:x0,x1:x1,ms:ms,lines:lines,cmp:cmp,X:X,Y:Y,main:main};
+    $("legend").innerHTML = lines.map(function(L){ return '<li><span class="sw" style="background:'+L.s.color+'"></span>'+L.s.name+(cmp?"（起點=100）":"")+'</li>'; }).join("")
+      + '<li><span class="dotl m"></span>★ 主線事件</li><li><span class="dotl n"></span>其他事件</li><li>上方色帶＝階段（一～九）</li>';
+    if(!st.readout) setReadout(null);
+  }
+
+  /* ---- 游標／手指讀數 ---- */
+  function setReadout(html){
+    $("readout").innerHTML = html || '點圖上的點看事件；在圖上滑動可讀每天的收盤。';
+  }
+  function xToDate(px){
+    var ms=geom.x0+(px-geom.M.l)/geom.pw*(geom.x1-geom.x0);
+    return ms;
+  }
+  function nearestIdx(src, ms){
+    var iso=new Date(ms).toISOString().slice(0,10), i=idxAtOrAfter(src.dates,iso);
+    if(i>=src.dates.length) i=src.dates.length-1;
+    if(i>0 && Math.abs(t(src.dates[i-1])-ms) < Math.abs(t(src.dates[i])-ms)) i--;
+    return i;
+  }
+  function pointerInfo(e){
+    var r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*(geom.W/r.width), py=(e.clientY-r.top)*(geom.H/r.height);
+    return {px:px,py:py};
+  }
+  var downPt=null;
+  svg.addEventListener("pointerdown",function(e){ downPt={x:e.clientX,y:e.clientY}; });
+  svg.addEventListener("pointermove",function(e){
+    if(!geom) return;
+    var p=pointerInfo(e); if(p.px<geom.M.l||p.px>geom.W-geom.M.r) return;
+    var ms=xToDate(p.px), parts=[], cx=null;
+    geom.lines.forEach(function(L){
+      var src=srcOf(L.s), i=nearestIdx(src,ms);
+      if(i<L.i0||i>L.i1) return;
+      if(cx===null) cx=geom.X(t(src.dates[i]));
+      parts.push('<b>'+ymd(src.dates[i])+'</b> '+L.s.name+' '+fmt(valsOf(L.s)[i],2));
+    });
+    var c=svg.querySelector("#cross"), l=svg.querySelector("#cx");
+    if(c&&cx!==null){ c.style.display=""; l.setAttribute("x1",cx); l.setAttribute("x2",cx); }
+    $("readout").innerHTML=parts.join("<br>");
+    st.readout=true;
+  });
+  function leave(){ st.readout=false; var c=svg.querySelector("#cross"); if(c) c.style.display="none"; setReadout(null); }
+  svg.addEventListener("pointerleave",leave);
+  svg.addEventListener("pointercancel",leave);
+  svg.addEventListener("click",function(e){
+    if(!geom) return;
+    if(downPt && (Math.abs(e.clientX-downPt.x)>8 || Math.abs(e.clientY-downPt.y)>8)) return;
+    var p=pointerInfo(e), near=[];
+    geom.ms.forEach(function(m){ var d=Math.hypot(m.x-p.px,m.y-p.py); if(d<=16) near.push({m:m,d:d}); });
+    if(!near.length) return;
+    near.sort(function(a,b){ return a.d-b.d; });
+    var pick=near[0].m.e.id;
+    // 多個事件擠在一起時，連點會輪流選
+    var ids=near.map(function(n){return n.m.e.id;}), k=ids.indexOf(st.sel);
+    if(k>=0) pick=ids[(k+1)%ids.length];
+    select(pick, {from:"chart"});
+  });
+
+  /* ---- 選事件 ---- */
+  function closesFor(e){
+    var out=[];
+    [["spx","atUs"],["dji","atUs"],["ixic","atUs"],["twii","atTw"]].forEach(function(p){
+      var s=SER[p[0]], i=e[p[1]]; if(i===null){ out.push({s:s,na:true}); return; }
+      var src=srcOf(s), v=valsOf(s);
+      out.push({s:s, date:src.dates[i], close:v[i], chg: i>0 ? (v[i]/v[i-1]-1)*100 : null});
+    });
+    return out;
+  }
+  function select(id, opt){
+    st.sel=id; var e=byId[id];
+    // 事件不在目前範圍、被篩掉或不在目前圖上 → 自動放寬
+    if(!visibleEv(e)){ st.phase="all"; st.starOnly=false; }
+    var R=RANGES.filter(function(r){return r.id===st.range;})[0];
+    if(e.atUs!==null && (e.date<R.a || e.date>R.b)) st.range="all";
+    renderControls(); draw(); renderList(); renderPick();
+    if(opt && opt.from==="chart"){
+      var li=$("ev"+id); if(li) li.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  }
+  function renderPick(){
+    var el=$("pick");
+    if(st.sel===null){ el.className=""; el.innerHTML=""; return; }
+    var e=byId[st.sel], cl=closesFor(e);
+    var h='<p class="pd">'+esc(e.label)+'　'+(e.main?'★ ':'')+esc(e.phase)+'、'+esc(D.phases[e.phase])+'</p><p class="pt">'+esc(e.text)+'</p>';
+    if(e.atUs===null && e.atTw===null){
+      h+='<p class="pnote">這件事在 2020 年，超出圖上的 2003/12–2010/12 範圍，只列在清單，沒有對應收盤。</p>';
+    } else {
+      h+='<div class="closes">'+cl.map(function(c){
+        if(c.na) return '<div><span class="k">'+c.s.name+'</span><span class="v">—</span></div>';
+        var cls=c.chg===null?"":(c.chg>=0?"up":"dn");
+        return '<div><span class="k">'+c.s.name+'　'+ymd(c.date).slice(5)+' 收盤</span><span class="v">'+fmt(c.close,2)+'</span>'+
+          (c.chg===null?"":'<span class="c '+cls+'">'+(c.chg>=0?"+":"")+c.chg.toFixed(2)+'%</span>')+'</div>';
+      }).join("")+'</div>';
+      var us=cl[0], tw=cl[3], nt=[];
+      if(!us.na && us.date!==e.date) nt.push("美股對應 "+ymd(us.date)+"（事件日休市或只到月份）");
+      if(!tw.na && tw.date!==e.date) nt.push("加權對應 "+ymd(tw.date)+"（台股休市或與美股日期不同）");
+      h+='<p class="pnote">收盤為該交易日收盤，漲跌為對前一個交易日（紅漲綠跌）。'+(nt.length?" "+nt.join("；")+"。":"")+'</p>';
+    }
+    if(e.note) h+='<p class="pnote">備註：'+esc(e.note)+'</p>';
+    el.className="show"; el.innerHTML=h;
+  }
+
+  function inlineCloses(e){
+    var h='<span class="cl">'+closesFor(e).map(function(c){
+      if(c.na) return "";
+      var cls=c.chg===null?"":(c.chg>=0?"up":"dn");
+      return '<span>'+c.s.short+' <b>'+fmt(c.close,2)+'</b>'+(c.chg===null?"":' <i class="'+cls+'" style="font-style:normal">'+(c.chg>=0?"+":"")+c.chg.toFixed(2)+'%</i>')+'</span>';
+    }).join("")+'<br><span class="gochart" data-go="1">↑ 回到圖上看</span></span>';
+    return h;
+  }
+
+  /* ---- 清單 ---- */
+  function renderList(){
+    var shown=EV.filter(visibleEv), h="", cur=null;
+    $("cnt").textContent="顯示 "+shown.length+" / "+EV.length+" 件";
+    if(!shown.length){ $("list").innerHTML='<li class="empty">沒有符合的事件。</li>'; return; }
+    shown.forEach(function(e){
+      if(e.phase!==cur){
+        cur=e.phase; var n=shown.filter(function(x){return x.phase===cur;}).length;
+        h+='<li class="ph" style="--c:'+PCOL[cur]+'">'+cur+'、'+esc(D.phases[cur])+'<span>'+n+' 件</span></li>';
+      }
+      var off=(e.atUs===null&&e.atTw===null);
+      h+='<li class="ev'+(e.main?" main":"")+(e.id===st.sel?" sel":"")+'" id="ev'+e.id+'" style="--c:'+PCOL[e.phase]+'"><button type="button" data-id="'+e.id+'" aria-pressed="'+(e.id===st.sel)+'">'+
+        '<span class="d">'+esc(e.label)+'</span><span class="t">'+(e.main?'<span class="st">★</span>':'')+esc(e.text)+(off?'<span class="badge">圖外・只列清單</span>':'')+'</span>'+
+        (e.id===st.sel&&!off?inlineCloses(e):'')+'</button></li>';
+    });
+    $("list").innerHTML=h;
+  }
+  $("list").addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    if(ev.target.closest("[data-go]")){ $("chartbox").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    select(+b.getAttribute("data-id"),{from:"list"});
+  });
+
+  /* ---- 來源 ---- */
+  function renderSrc(){
+    var S=D.market.sources, fmtN=function(a){return a.length;};
+    var nOff=EV.filter(function(e){return e.atUs===null&&e.atTw===null;}).length;
+    $("src").innerHTML=[
+      '<li><b>事件</b>：'+esc(S.events)+'。事件日若是週末或假日，標在其後第一個交易日；只有月份的事件，標在該月第一個交易日。</li>',
+      '<li><b>美股</b>：'+esc(S.us)+'；'+US.dates[0]+' 至 '+US.dates[US.dates.length-1]+'，共 '+fmtN(US.dates)+' 個交易日。</li>',
+      '<li><b>台股加權</b>：'+esc(S.tw)+'；'+TW.dates[0]+' 至 '+TW.dates[TW.dates.length-1]+'，共 '+fmtN(TW.dates)+' 個交易日。事件以美國當地日期對到同一個日曆日，台股休市則順延；美國晚間的事件，台股要隔天才反應。</li>',
+      '<li><b>全部是真實日收盤</b>，沒有補值或推估。'+(nOff?nOff+' 件事件（2020 年）超出圖的範圍，只列在清單。':'')+' 資料產生器：<code>scripts/build_crisis2008.py</code>，建立於 '+esc(D.market.builtAt)+'。</li>'
+    ].join("");
+  }
+
+  var rz; window.addEventListener("resize",function(){ clearTimeout(rz); rz=setTimeout(draw,120); });
+  renderControls(); renderList(); renderPick(); renderSrc(); setReadout(null); draw();
+  if("ResizeObserver" in window){ var lastW=0; new ResizeObserver(function(){ var w=$("chartbox").clientWidth; if(w&&w!==lastW){ lastW=w; draw(); } }).observe($("chartbox")); }
+})();
+</script>
+</body>
+</html>
