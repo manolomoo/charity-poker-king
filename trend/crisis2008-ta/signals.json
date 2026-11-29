@@ -1,0 +1,766 @@
+{
+  "sources": {
+    "us": "Yahoo Finance（yfinance）^GSPC、^DJI、^IXIC 日收盤（未調整）",
+    "tw": "臺灣證券交易所 FMTQIK 發行量加權股價指數日收盤；缺月以 FinMind TaiwanStockPrice（TAIEX）補",
+    "method": "均線是含當日的 50／200 日收盤簡單移動平均。訊號全部用收盤，不用盤中高低。"
+  },
+  "builtAt": "2026-11-29",
+  "spx": {
+    "id": "spx",
+    "name": "標普 500",
+    "short": "標普",
+    "peakDate": "2007-10-09",
+    "peak": 1565.15,
+    "bottomDate": "2009-03-09",
+    "bottom": 676.53,
+    "peakToBottom": -56.78,
+    "signals": [
+      {
+        "id": "peak",
+        "label": "週期高點",
+        "date": "2007-10-09",
+        "close": 1565.15,
+        "sma50": 1484.16,
+        "sma200": 1472.06,
+        "level": null,
+        "levelName": "",
+        "vsPeak": 0.0,
+        "thenToBottom": -56.78,
+        "vsLevel": null,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "2006 至 2008 年上半年最高收盤。"
+      },
+      {
+        "id": "sma200_first",
+        "label": "首次收盤跌破 200 日均線",
+        "date": "2007-11-07",
+        "close": 1475.62,
+        "sma50": 1515.38,
+        "sma200": 1483.12,
+        "level": 1483.12,
+        "levelName": "200 日均線",
+        "vsPeak": -5.72,
+        "thenToBottom": -54.15,
+        "vsLevel": -0.51,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-05",
+          "firstClose": 1485.01,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2007-12-26",
+          "lastClose": 1497.66
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-13",
+          "firstClose": 1481.05,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2007-12-28",
+          "lastClose": 1478.49
+        },
+        "chart": true,
+        "note": "高點後第一個收盤低於 200 日均線。之後 12/05、12/12、12/24–26 曾站回均線。"
+      },
+      {
+        "id": "sma200_2day",
+        "label": "連續兩日收在 200 日均線下",
+        "date": "2007-11-08",
+        "close": 1474.77,
+        "sma50": 1515.6,
+        "sma200": 1483.38,
+        "level": 1483.38,
+        "levelName": "200 日均線",
+        "vsPeak": -5.77,
+        "thenToBottom": -54.13,
+        "vsLevel": -0.58,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-05",
+          "firstClose": 1485.01,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2007-12-26",
+          "lastClose": 1497.66
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-13",
+          "firstClose": 1481.05,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2007-12-28",
+          "lastClose": 1478.49
+        },
+        "chart": false,
+        "note": "過濾用：連續兩天收盤都在均線下的第二天。與首次跌破只差一天，同樣有拉回。"
+      },
+      {
+        "id": "sma200_3pct",
+        "label": "收盤低於 200 日均線 3%",
+        "date": "2007-11-19",
+        "close": 1433.27,
+        "sma50": 1513.81,
+        "sma200": 1484.06,
+        "level": 1484.06,
+        "levelName": "200 日均線 × 0.97",
+        "vsPeak": -8.43,
+        "thenToBottom": -52.8,
+        "vsLevel": -3.42,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-05",
+          "firstClose": 1485.01,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2007-12-26",
+          "lastClose": 1497.66
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-20",
+          "firstClose": 1439.7,
+          "maxDate": "2007-12-10",
+          "maxClose": 1515.96,
+          "lastDate": "2008-01-03",
+          "lastClose": 1447.16
+        },
+        "chart": true,
+        "note": "Edwards & Magee 式 3% 穿透過濾。這一天 200 日均線也由升轉降（2007/11/19）。之後仍站回均線，12/10 反彈到 1,515.96。"
+      },
+      {
+        "id": "death_cross",
+        "label": "死亡交叉（50 日下穿 200 日）",
+        "date": "2007-12-21",
+        "close": 1484.46,
+        "sma50": 1486.84,
+        "sma200": 1488.33,
+        "level": 1488.33,
+        "levelName": "200 日均線",
+        "vsPeak": -5.16,
+        "thenToBottom": -54.43,
+        "vsLevel": -0.26,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-24",
+          "firstClose": 1496.45,
+          "maxDate": "2007-12-26",
+          "maxClose": 1497.66,
+          "lastDate": "2007-12-26",
+          "lastClose": 1497.66
+        },
+        "reclaimClose": {
+          "firstDate": "2007-12-24",
+          "firstClose": 1496.45,
+          "maxDate": "2007-12-26",
+          "maxClose": 1497.66,
+          "lastDate": "2007-12-26",
+          "lastClose": 1497.66
+        },
+        "chart": true,
+        "note": "低點前沒有黃金交叉（下一次在 2009/6/23），但 12/24–26 收盤曾回到 200 日均線之上。"
+      },
+      {
+        "id": "prior_low_aug",
+        "label": "跌破 2007/8/15 前低／頭肩頂頸線",
+        "date": "2008-01-08",
+        "close": 1390.19,
+        "sma50": 1471.69,
+        "sma200": 1490.63,
+        "level": 1406.7,
+        "levelName": "前低 1,406.70",
+        "vsPeak": -11.18,
+        "thenToBottom": -51.34,
+        "vsLevel": -1.17,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2008-01-09",
+          "firstClose": 1409.13,
+          "maxDate": "2008-05-19",
+          "maxClose": 1426.63,
+          "lastDate": "2008-05-20",
+          "lastClose": 1413.4
+        },
+        "reclaimClose": {
+          "firstDate": "2008-01-09",
+          "firstClose": 1409.13,
+          "maxDate": "2008-05-19",
+          "maxClose": 1426.63,
+          "lastDate": "2008-06-05",
+          "lastClose": 1404.05
+        },
+        "chart": true,
+        "note": "8/15 擺動低點 1,406.70，與 11/26 低點 1,407.22 幾乎同高，作為淺頭肩頂（左肩 7/19 收 1,553.08、頭 10/09、右肩 12/10 收 1,515.96）的頸線。型態判斷有主觀成分；頭只比左肩高 0.77%，也可看成雙重頂。5/19 反彈到 1,426.63，越過頸線。"
+      },
+      {
+        "id": "prior_low_mar",
+        "label": "跌破 2008/3/10 前低",
+        "date": "2008-07-02",
+        "close": 1261.52,
+        "sma50": 1370.4,
+        "sma200": 1410.8,
+        "level": 1273.37,
+        "levelName": "前低 1,273.37",
+        "vsPeak": -19.4,
+        "thenToBottom": -46.37,
+        "vsLevel": -0.93,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2008-07-08",
+          "firstClose": 1273.7,
+          "maxDate": "2008-08-11",
+          "maxClose": 1305.32,
+          "lastDate": "2008-09-03",
+          "lastClose": 1274.98
+        },
+        "reclaimClose": {
+          "firstDate": "2008-07-03",
+          "firstClose": 1262.9,
+          "maxDate": "2008-08-11",
+          "maxClose": 1305.32,
+          "lastDate": "2008-09-08",
+          "lastClose": 1267.79
+        },
+        "chart": true,
+        "note": "3/10 擺動低點 1,273.37（2008 年初低點之一；1/22 低點是 1,310.50）。8/11 反彈到 1,305.32，曾回到此前低之上。"
+      },
+      {
+        "id": "bottom",
+        "label": "週期低點",
+        "date": "2009-03-09",
+        "close": 676.53,
+        "sma50": 823.35,
+        "sma200": 1058.85,
+        "level": null,
+        "levelName": "",
+        "vsPeak": -56.78,
+        "thenToBottom": 0.0,
+        "vsLevel": null,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "高點之後到 2009 年底的最低收盤。"
+      }
+    ],
+    "swingLows": [
+      {
+        "date": "2007-01-05",
+        "close": 1409.71
+      },
+      {
+        "date": "2007-03-05",
+        "close": 1374.12
+      },
+      {
+        "date": "2007-06-07",
+        "close": 1490.72
+      },
+      {
+        "date": "2007-08-15",
+        "close": 1406.7
+      },
+      {
+        "date": "2007-11-26",
+        "close": 1407.22
+      },
+      {
+        "date": "2008-01-22",
+        "close": 1310.5
+      },
+      {
+        "date": "2008-03-10",
+        "close": 1273.37
+      },
+      {
+        "date": "2008-07-15",
+        "close": 1214.91
+      },
+      {
+        "date": "2008-10-27",
+        "close": 848.92
+      },
+      {
+        "date": "2008-11-20",
+        "close": 752.44
+      },
+      {
+        "date": "2009-01-20",
+        "close": 805.22
+      },
+      {
+        "date": "2009-03-09",
+        "close": 676.53
+      }
+    ],
+    "swingHighs": [
+      {
+        "date": "2007-02-20",
+        "close": 1459.68
+      },
+      {
+        "date": "2007-06-04",
+        "close": 1539.18
+      },
+      {
+        "date": "2007-07-19",
+        "close": 1553.08
+      },
+      {
+        "date": "2007-10-09",
+        "close": 1565.15
+      },
+      {
+        "date": "2007-12-10",
+        "close": 1515.96
+      },
+      {
+        "date": "2008-02-26",
+        "close": 1381.29
+      },
+      {
+        "date": "2008-05-19",
+        "close": 1426.63
+      },
+      {
+        "date": "2008-08-11",
+        "close": 1305.32
+      },
+      {
+        "date": "2008-11-04",
+        "close": 1005.75
+      },
+      {
+        "date": "2009-01-06",
+        "close": 934.7
+      }
+    ],
+    "prePeakSma200Breaks": [
+      "2007-08-03",
+      "2007-08-13",
+      "2007-08-28",
+      "2007-08-30",
+      "2007-09-07"
+    ],
+    "sma200CrossBelow": [
+      "2007-11-07",
+      "2007-12-11",
+      "2007-12-14",
+      "2007-12-27"
+    ],
+    "sma200CrossAbove": [
+      "2007-12-05",
+      "2007-12-12",
+      "2007-12-24"
+    ],
+    "deathCrosses": [
+      "2007-12-21"
+    ],
+    "goldenCrosses": [
+      "2009-06-23"
+    ],
+    "sma200TurnDown": "2007-11-19",
+    "lastCloseAboveSma200": "2007-12-26",
+    "pattern": {
+      "name": "淺頭肩頂或雙重頂（主觀）",
+      "leftShoulder": {
+        "date": "2007-07-19",
+        "close": 1553.08
+      },
+      "head": {
+        "date": "2007-10-09",
+        "close": 1565.15
+      },
+      "rightShoulder": {
+        "date": "2007-12-10",
+        "close": 1515.96
+      },
+      "leftTrough": {
+        "date": "2007-08-15",
+        "close": 1406.7
+      },
+      "rightTrough": {
+        "date": "2007-11-26",
+        "close": 1407.22
+      },
+      "neckline": 1406.7,
+      "breakDate": "2008-01-08",
+      "note": "型態辨識有主觀成分。頭只比左肩高 0.77%。頸線幾乎水平。量度目標約 1,248（頭到頸線垂直距離從頸線往下量），不是保證。"
+    }
+  },
+  "twii": {
+    "id": "twii",
+    "name": "台股加權",
+    "short": "加權",
+    "peakDate": "2007-10-29",
+    "peak": 9809.88,
+    "bottomDate": "2008-11-20",
+    "bottom": 4089.93,
+    "peakToBottom": -58.31,
+    "signals": [
+      {
+        "id": "peak",
+        "label": "週期高點",
+        "date": "2007-10-29",
+        "close": 9809.88,
+        "sma50": 9162.68,
+        "sma200": 8492.36,
+        "level": null,
+        "levelName": "",
+        "vsPeak": 0.0,
+        "thenToBottom": -58.31,
+        "vsLevel": null,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "高點是 10/29 收 9,809.88，不是 10/30（當日收 9,757.93）。"
+      },
+      {
+        "id": "sma200_first",
+        "label": "首次收盤跌破 200 日均線",
+        "date": "2007-11-21",
+        "close": 8484.11,
+        "sma50": 9284.88,
+        "sma200": 8597.92,
+        "level": 8597.92,
+        "levelName": "200 日均線",
+        "vsPeak": -13.51,
+        "thenToBottom": -51.79,
+        "vsLevel": -1.32,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-04",
+          "firstClose": 8651.28,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-06",
+          "lastClose": 8745.35
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-22",
+          "firstClose": 8499.37,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-09",
+          "lastClose": 8587.96
+        },
+        "chart": true,
+        "note": "高點後第一個收盤低於 200 日均線。之後多次站回，2008/5/19 反彈到 9,295.20；最後一次站上均線是 6/06（收 8,745.35）。"
+      },
+      {
+        "id": "sma200_2day",
+        "label": "連續兩日收在 200 日均線下",
+        "date": "2007-11-22",
+        "close": 8499.37,
+        "sma50": 9276.12,
+        "sma200": 8601.65,
+        "level": 8601.65,
+        "levelName": "200 日均線",
+        "vsPeak": -13.36,
+        "thenToBottom": -51.88,
+        "vsLevel": -1.19,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-04",
+          "firstClose": 8651.28,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-06",
+          "lastClose": 8745.35
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-26",
+          "firstClose": 8528.33,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-09",
+          "lastClose": 8587.96
+        },
+        "chart": false,
+        "note": "過濾用：連續兩天收盤都在均線下的第二天。同樣有拉回。"
+      },
+      {
+        "id": "sma200_3pct",
+        "label": "收盤低於 200 日均線 3%",
+        "date": "2007-11-23",
+        "close": 8342.2,
+        "sma50": 9262.9,
+        "sma200": 8604.66,
+        "level": 8604.66,
+        "levelName": "200 日均線 × 0.97",
+        "vsPeak": -14.96,
+        "thenToBottom": -50.97,
+        "vsLevel": -3.05,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-04",
+          "firstClose": 8651.28,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-06",
+          "lastClose": 8745.35
+        },
+        "reclaimClose": {
+          "firstDate": "2007-11-26",
+          "firstClose": 8528.33,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-11",
+          "lastClose": 8345.59
+        },
+        "chart": true,
+        "note": "Edwards & Magee 式 3% 穿透過濾。之後仍大幅拉回。200 日均線轉降較晚，在 2008/1/22。"
+      },
+      {
+        "id": "prior_low_aug",
+        "label": "跌破 2007/8/17 前低／雙重頂頸線",
+        "date": "2007-12-17",
+        "close": 7830.85,
+        "sma50": 9000.88,
+        "sma200": 8659.23,
+        "level": 8090.29,
+        "levelName": "前低 8,090.29",
+        "vsPeak": -20.17,
+        "thenToBottom": -47.77,
+        "vsLevel": -3.21,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2007-12-24",
+          "firstClose": 8135.48,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-18",
+          "lastClose": 8217.58
+        },
+        "reclaimClose": {
+          "firstDate": "2007-12-19",
+          "firstClose": 8014.31,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-25",
+          "lastClose": 7855.06
+        },
+        "chart": true,
+        "note": "7/24 收 9,744.06 與 10/29 高點只差 0.67%，看成雙重頂較自然；頸線用 8/17 擺動低點 8,090.29。年底右肩不清楚。5/19 反彈到 9,295.20，大幅越過頸線。"
+      },
+      {
+        "id": "death_cross",
+        "label": "第一次死亡交叉",
+        "date": "2008-01-02",
+        "close": 8323.05,
+        "sma50": 8686.54,
+        "sma200": 8690.05,
+        "level": 8690.05,
+        "levelName": "200 日均線",
+        "vsPeak": -15.16,
+        "thenToBottom": -50.86,
+        "vsLevel": -4.22,
+        "whipsaw": true,
+        "reclaim": {
+          "firstDate": "2008-03-24",
+          "firstClose": 8865.35,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-06",
+          "lastClose": 8745.35
+        },
+        "reclaimClose": {
+          "firstDate": "2008-01-15",
+          "firstClose": 8428.84,
+          "maxDate": "2008-05-19",
+          "maxClose": 9295.2,
+          "lastDate": "2008-06-11",
+          "lastClose": 8345.59
+        },
+        "chart": true,
+        "note": "之後 2008/5/14 出現黃金交叉（收 9,018.42），屬於明確拉回。"
+      },
+      {
+        "id": "death_cross_2",
+        "label": "第二次死亡交叉",
+        "date": "2008-06-30",
+        "close": 7523.54,
+        "sma50": 8617.06,
+        "sma200": 8623.39,
+        "level": 8623.39,
+        "levelName": "200 日均線",
+        "vsPeak": -23.31,
+        "thenToBottom": -45.64,
+        "vsLevel": -12.75,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "低點前沒有再站回 200 日均線，也沒有黃金交叉（下一次在 2009/5/07）。"
+      },
+      {
+        "id": "prior_low_jan",
+        "label": "跌破 2008/1/23 前低",
+        "date": "2008-07-01",
+        "close": 7407.98,
+        "sma50": 8583.55,
+        "sma200": 8615.35,
+        "level": 7408.4,
+        "levelName": "前低 7,408.40",
+        "vsPeak": -24.48,
+        "thenToBottom": -44.79,
+        "vsLevel": -0.01,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "7/01 收 7,407.98，只比前低低 0.42 點，非常薄；次日 7/02 收 7,353.86 比較明確。若把 5/19（9,295.20）當成大型頭肩頂右肩、頸線畫在此低點，跌破日就是這一天。低點前沒有回到 7,408.40（之後反彈高點 8/14 收 7,326.07）。型態判斷有主觀成分。"
+      },
+      {
+        "id": "bottom",
+        "label": "週期低點",
+        "date": "2008-11-20",
+        "close": 4089.93,
+        "sma50": 5194.63,
+        "sma200": 7302.78,
+        "level": null,
+        "levelName": "",
+        "vsPeak": -58.31,
+        "thenToBottom": 0.0,
+        "vsLevel": null,
+        "whipsaw": false,
+        "reclaim": null,
+        "reclaimClose": null,
+        "chart": true,
+        "note": "加權低點在 2008/11/20，比標普 2009/3/09 的低點早。2009/3/09 加權收 4,628.24。"
+      }
+    ],
+    "swingLows": [
+      {
+        "date": "2007-01-11",
+        "close": 7618.55
+      },
+      {
+        "date": "2007-03-05",
+        "close": 7344.56
+      },
+      {
+        "date": "2007-04-30",
+        "close": 7875.42
+      },
+      {
+        "date": "2007-08-17",
+        "close": 8090.29
+      },
+      {
+        "date": "2007-12-18",
+        "close": 7807.39
+      },
+      {
+        "date": "2008-01-23",
+        "close": 7408.4
+      },
+      {
+        "date": "2008-03-17",
+        "close": 8005.46
+      },
+      {
+        "date": "2008-07-16",
+        "close": 6710.64
+      },
+      {
+        "date": "2008-10-27",
+        "close": 4366.87
+      },
+      {
+        "date": "2008-11-20",
+        "close": 4089.93
+      }
+    ],
+    "swingHighs": [
+      {
+        "date": "2007-01-24",
+        "close": 7935.54
+      },
+      {
+        "date": "2007-02-27",
+        "close": 7901.96
+      },
+      {
+        "date": "2007-04-11",
+        "close": 8084.45
+      },
+      {
+        "date": "2007-07-24",
+        "close": 9744.06
+      },
+      {
+        "date": "2007-10-29",
+        "close": 9809.88
+      },
+      {
+        "date": "2008-04-17",
+        "close": 9090.43
+      },
+      {
+        "date": "2008-05-19",
+        "close": 9295.2
+      }
+    ],
+    "prePeakSma200Breaks": [],
+    "sma200CrossBelow": [
+      "2007-11-21",
+      "2007-12-10",
+      "2008-03-27",
+      "2008-04-08",
+      "2008-05-28",
+      "2008-05-30",
+      "2008-06-03",
+      "2008-06-09"
+    ],
+    "sma200CrossAbove": [
+      "2007-12-04",
+      "2008-03-24",
+      "2008-04-07",
+      "2008-04-10",
+      "2008-05-29",
+      "2008-06-02",
+      "2008-06-05"
+    ],
+    "deathCrosses": [
+      "2008-01-02",
+      "2008-06-30"
+    ],
+    "goldenCrosses": [
+      "2008-05-14",
+      "2009-05-07"
+    ],
+    "sma200TurnDown": "2008-01-22",
+    "lastCloseAboveSma200": "2008-06-06",
+    "pattern": {
+      "name": "雙重頂；大型頭肩頂為備選（主觀）",
+      "leftShoulder": {
+        "date": "2007-07-24",
+        "close": 9744.06
+      },
+      "head": {
+        "date": "2007-10-29",
+        "close": 9809.88
+      },
+      "rightShoulder": {
+        "date": "2008-05-19",
+        "close": 9295.2
+      },
+      "leftTrough": {
+        "date": "2007-08-17",
+        "close": 8090.29
+      },
+      "rightTrough": {
+        "date": "2008-01-23",
+        "close": 7408.4
+      },
+      "necklineEarly": 8090.29,
+      "necklineLate": 7408.4,
+      "breakDateEarly": "2007-12-17",
+      "breakDateLate": "2008-07-01",
+      "note": "7 月與 10 月高點接近，雙重頂頸線 8,090.29 在 12/17 跌破，其後大幅拉回。大型頭肩頂把 5/19 當右肩、頸線畫在 1/23 低點 7,408.40，7/01 跌破且低點前沒回到頸線。型態辨識有主觀成分。"
+    }
+  }
+}

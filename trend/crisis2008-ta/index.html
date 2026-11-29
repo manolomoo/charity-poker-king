@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慈善撲克王｜2008 技術分析離場訊號</title>
+<meta name="description" content="用 2008 年標普 500 與台股加權的真實日收盤，回看 200 日均線跌破、死亡交叉、前低與頸線等技術分析離場訊號的日期、點位，以及低點前是否拉回。非投資建議。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#f3ecdc; --ink:#e8edf5; --text:#c6cfdc; --muted:#a3aec0;
+  --red:#ff7482; --green:#3fd0a0; --amber:#f2b552;
+  --line:#2b3850; --bg:#0f1724; --surface:#172135; --edge:#8fa6d8;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.75;background:var(--bg)}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 80px}
+h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(24px,6vw,38px);line-height:1.25;margin:0 0 6px}
+h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(18px,4vw,24px);margin:22px 0 8px}
+.lede,.note{margin:0 0 12px;max-width:50em}
+.note{color:var(--muted);font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px;margin:8px 0 14px;border-bottom:3px double var(--edge)}
+nav.top a{display:inline-block;padding:5px 13px;border:1px solid #3a4864;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px}
+nav.top a:hover,nav.top a:focus{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
+nav.top a.here{border-color:var(--amber);color:var(--amber)}
+a{color:var(--edge)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px;margin:0 0 6px;scrollbar-width:thin}
+.lbl{color:var(--muted);font-size:12px;margin:0 0 2px}
+.row button{
+  flex:0 0 auto;font:inherit;font-size:14px;line-height:1.4;color:var(--ink);
+  background:var(--surface);border:1px solid #3a4864;border-radius:999px;
+  padding:5px 13px;cursor:pointer;white-space:nowrap;min-height:34px;
+}
+.row button.on{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
+.chartbox{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.chartbox text{font-family:var(--sans);fill:var(--muted)}
+.readout{min-height:52px;margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--muted);font-variant-numeric:tabular-nums}
+.readout b{color:var(--ink)}
+.readout .ttl{color:var(--navy);font-family:var(--serif);font-weight:700;font-size:15px;display:block;margin:0 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;padding:0;list-style:none;font-size:12px;color:var(--text)}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px}
+.sw.d{border-top:2px dashed;height:0;background:none;width:16px}
+.dotl{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.peak-sum{margin:8px 0 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.key{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.45;color:var(--text);font-variant-numeric:tabular-nums}
+.key li{display:grid;grid-template-columns:1.4em 6.6em minmax(0,1fr);gap:4px 8px;align-items:start;cursor:pointer;border-radius:8px;padding:3px 6px}
+.key li:hover,.key li.sel{background:rgba(255,255,255,.05)}
+.key li.sel{background:#241c0c;box-shadow:0 0 0 1px #c9a227}
+.key .n{display:inline-block;width:1.3em;height:1.3em;line-height:1.3em;text-align:center;border-radius:50%;font-size:10px;font-weight:700;color:#0f1724}
+.key .d{color:var(--ink);white-space:nowrap}
+.key .l{min-width:0;overflow-wrap:anywhere}
+
+.peak-sum b{color:var(--ink)}
+.sig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;display:block}
+.sig:hover{border-color:#3a4864}
+.sig.sel{border-color:#c9a227;background:#241c0c;box-shadow:0 0 0 1px #c9a227}
+.sig h3{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:16px;line-height:1.4;margin:0 0 2px}
+.sig .when{margin:0 0 6px;font-variant-numeric:tabular-nums;color:var(--ink);font-size:14px}
+.sig .mark{display:inline-block;width:1.4em;height:1.4em;line-height:1.4em;text-align:center;border-radius:50%;font-size:11px;font-weight:700;margin-right:6px;vertical-align:middle;color:#0f1724}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:419px){.meta{grid-template-columns:1fr;gap:2px 0}}
+.meta div{background:rgba(255,255,255,.04);border-radius:8px;padding:6px 8px;min-width:0}
+.meta dt{display:block;color:var(--muted);font-size:11px;line-height:1.3}
+.meta dd{margin:0;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4}
+.up{color:var(--red)} .dn{color:var(--green)}
+.snote{color:var(--muted);font-size:12.5px;line-height:1.65;margin:8px 0 0}
+.src{margin:6px 0 0;padding:0 0 0 1.1em;color:var(--muted);font-size:13px;line-height:1.7}
+.src li{margin:0 0 4px}
+.concept{max-width:50em}
+footer{border-top:3px double var(--edge);padding-top:18px;margin-top:28px;color:var(--muted);font-size:13px}
+#list{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a href="../../">首頁</a>
+  <a href="../">走勢觀察</a>
+  <a href="../crisis2008/">2008 大事紀</a>
+  <a href="../drawdowns/">歷史跌幅</a>
+  <a class="here" href="./">離場訊號</a>
+</nav>
+
+<h1>2008 技術分析離場訊號</h1>
+<p class="lede">用標普 500 與台股加權的真實日收盤，回看當時有沒有技術分析上可以離開的點：200 日均線、死亡交叉、前低和頸線。點圖上的標記或下面的列，看那天的收盤、已經跌了多少、之後又跌了多少、低點前有沒有拉回。</p>
+<p class="note">這是事後回看。多數訊號在低點前曾經站回，不是一發出就能確定逃在起跌點。非投資建議。</p>
+
+<section class="card" aria-label="走勢圖">
+  <p class="lbl">指數</p>
+  <div class="row" id="seriesRow" role="group" aria-label="選指數"></div>
+  <p class="lbl">範圍</p>
+  <div class="row" id="rangeRow" role="group" aria-label="選範圍"></div>
+  <div class="readout" id="readout"></div>
+  <div class="chartbox" id="chartbox"><svg id="svg" role="img" aria-label="指數走勢、均線與離場訊號標記"></svg></div>
+  <ul class="legend" id="legend"></ul>
+  <ol class="key" id="markKey"></ol>
+  <p class="peak-sum" id="peakSum"></p>
+</section>
+
+<section aria-label="訊號一覽">
+  <h2 id="listTitle">訊號一覽</h2>
+  <p class="note">「較高點」是訊號日收盤相對週期高點；「再到低點」是從訊號日收到週期低點又跌了多少。「拉回」指低點前，收盤曾回到被跌破的水準（均線訊號看是否站回 200 日均線；前低／頸線看是否站回該價位）。</p>
+  <div id="list"></div>
+</section>
+
+<section class="concept" aria-label="Edwards 與 Magee 觀念">
+  <h2>Edwards &amp; Magee 的兩個觀念</h2>
+  <p>以下轉述使用者雲端《股市趨勢技術分析》（原書第 10 版）裡的常見做法，不是原文摘錄。</p>
+  <ul class="src">
+    <li>跌破型態邊界或趨勢線時，常用「收盤穿過約 3%」來過濾假突破，減少被假訊號洗出去。書裡也看成交量，這次只有收盤，沒有量。</li>
+    <li>頭肩頂要用收盤跌破頸線來確認；最小量度目標是頭頂到頸線的垂直距離，從跌破點往下量。這是事後量度，不是保證。</li>
+  </ul>
+  <p class="note">型態（頭肩頂、雙重頂）的辨識本身有主觀成分。下面列出的高低點是用 ±15 個交易日的擺動點從收盤資料客觀抓出來的，怎麼連成頸線仍可以有不同畫法。</p>
+</section>
+
+<section aria-label="資料來源">
+  <h2>資料來源與計算</h2>
+  <ul class="src" id="src"></ul>
+</section>
+
+<footer>
+  <p>以上都是事後回看，當時這些訊號多數曾經拉回，並不能保證之後會跌到哪裡。非投資建議。</p>
+  <p><a href="../../">← 首頁</a>　<a href="../crisis2008/">2008 大事紀</a>　<a href="../">走勢觀察</a>　<a href="../drawdowns/">歷史跌幅</a></p>
+</footer>
+</div>
+<script src="./data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.CRISIS2008_TA;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  if(!D){ $("list").innerHTML='<p class="note">資料載入失敗，請重新整理。</p>'; return; }
+
+  var COL = {
+    px:"#f3ecdc", s50:"#8fa6d8", s200:"#3fd0a0",
+    peak:"#f2b552", bottom:"#ff7482",
+    sma:"#8fa6d8", filt:"#e8915a", death:"#c58ae0", neck:"#5fd0da"
+  };
+  function colorOf(id){
+    if(id==="peak") return COL.peak;
+    if(id==="bottom") return COL.bottom;
+    if(id.indexOf("death")===0) return COL.death;
+    if(id.indexOf("prior")===0) return COL.neck;
+    if(id==="sma200_3pct") return COL.filt;
+    return COL.sma;
+  }
+  var VIEWS = [{id:"spx", name:"標普 500"}, {id:"twii", name:"台股加權"}];
+  var RANGES = [
+    {id:"crisis", name:"2007–2009", a:"2007-01-01", b:"2009-12-31"},
+    {id:"peakbot", name:"高點到低點", a:null, b:null},
+    {id:"wide", name:"2006–2010", a:"2006-01-01", b:"2010-06-30"}
+  ];
+  var st = {view:"spx", range:"crisis", sel:null};
+
+  function t(iso){ return Date.parse(iso+"T00:00:00Z"); }
+  function fmt(n,d){ return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function ymd(iso){ var p=iso.split("-"); return p[0]+"/"+(+p[1])+"/"+(+p[2]); }
+  function ymdShort(iso){ var p=iso.split("-"); return (+p[1])+"/"+ (+p[2]); }
+  function pcts(n){
+    var sign = n>0?"+": n<0?"−":"";
+    return sign + fmt(Math.abs(n),2) + "%";
+  }
+  function clsPct(n){ return n>0?"up": n<0?"dn":""; }
+  function block(){ return D[st.view]; }
+  function chartSignals(b){ return b.signals.filter(function(s){ return s.chart; }); }
+
+  function btns(el, items, cur, cb){
+    el.innerHTML = items.map(function(it){
+      return '<button type="button" data-id="'+it.id+'" class="'+(it.id===cur?"on":"")+'" aria-pressed="'+(it.id===cur)+'">'+esc(it.name)+'</button>';
+    }).join("");
+    el.onclick = function(ev){ var b=ev.target.closest("button"); if(b) cb(b.getAttribute("data-id")); };
+  }
+  function renderControls(){
+    btns($("seriesRow"), VIEWS, st.view, function(id){ st.view=id; st.sel=null; draw(); renderControls(); renderList(); renderPick(); });
+    btns($("rangeRow"), RANGES, st.range, function(id){ st.range=id; draw(); renderControls(); });
+  }
+
+  function rangeOf(b){
+    var r = RANGES.filter(function(x){ return x.id===st.range; })[0];
+    var a = r.a, bb = r.b;
+    if(st.range==="peakbot"){
+      a = b.peakDate; bb = b.bottomDate;
+    }
+    return {a:a, b:bb};
+  }
+
+  function ticks(lo, hi, n){
+    var span=hi-lo, step=Math.pow(10,Math.floor(Math.log10(span/n))), m=span/n/step;
+    step *= m<1.5?1:m<3?2:m<7?5:10;
+    var out=[], x=Math.ceil(lo/step)*step;
+    for(; x<=hi+step*1e-9; x+=step) out.push(x);
+    return out;
+  }
+
+  var svg = $("svg"), geom = null;
+
+  function draw(){
+    var b = block(), ser = b.series, rg = rangeOf(b);
+    var ta=t(rg.a), tb=t(rg.b);
+    var idx=[], i;
+    for(i=0;i<ser.dates.length;i++){
+      var ti=t(ser.dates[i]);
+      if(ti>=ta && ti<=tb) idx.push(i);
+    }
+    if(!idx.length) return;
+    var W=390, H=260, pl=46, pr=14, pt=18, pb=28;
+    var cw=W-pl-pr, ch=H-pt-pb;
+    var t0=t(ser.dates[idx[0]]), t1=t(ser.dates[idx[idx.length-1]]);
+    var ys=[];
+    idx.forEach(function(i){
+      ys.push(ser.close[i]);
+      if(ser.sma50[i]!=null) ys.push(ser.sma50[i]);
+      if(ser.sma200[i]!=null) ys.push(ser.sma200[i]);
+    });
+    var lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), pad=(hi-lo)*0.08||1;
+    lo-=pad; hi+=pad;
+    function X(iso){ return pl + (t(iso)-t0)/(t1-t0)*cw; }
+    function Y(v){ return pt + (hi-v)/(hi-lo)*ch; }
+    geom = {X:X,Y:Y,idx:idx,t0:t0,t1:t1,pl:pl,pt:pt,cw:cw,ch:ch,W:W,H:H};
+
+    function pathOf(key){
+      var d="", started=false;
+      idx.forEach(function(i){
+        var v=ser[key][i];
+        if(v==null){ started=false; return; }
+        d += (started?"L":"M") + X(ser.dates[i]).toFixed(2)+","+Y(v).toFixed(2);
+        started=true;
+      });
+      return d;
+    }
+
+    var parts=[];
+    parts.push('<svg id="svg" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="'+esc(b.name)+' 走勢與訊號">');
+    ticks(lo,hi,5).forEach(function(v){
+      var y=Y(v);
+      parts.push('<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="#2b3850" stroke-width="1"/>');
+      parts.push('<text x="'+(pl-6)+'" y="'+(y+3)+'" text-anchor="end" font-size="9">'+fmt(v,0)+'</text>');
+    });
+    // year ticks
+    var years=["2006-01-01","2007-01-01","2008-01-01","2009-01-01","2010-01-01"];
+    years.forEach(function(d0){
+      if(t(d0)<t0 || t(d0)>t1) return;
+      var x=X(d0);
+      parts.push('<line x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(pt+ch)+'" stroke="#2b3850" stroke-width="1" stroke-dasharray="2 3"/>');
+      parts.push('<text x="'+x+'" y="'+(H-8)+'" text-anchor="middle" font-size="9">'+d0.slice(0,4)+'</text>');
+    });
+    parts.push('<path d="'+pathOf("sma50")+'" fill="none" stroke="'+COL.s50+'" stroke-width="1.2"/>');
+    parts.push('<path d="'+pathOf("sma200")+'" fill="none" stroke="'+COL.s200+'" stroke-width="1.4" stroke-dasharray="5 3"/>');
+    parts.push('<path d="'+pathOf("close")+'" fill="none" stroke="'+COL.px+'" stroke-width="1.6"/>');
+
+    var marks = chartSignals(b).slice().sort(function(a,c){ return t(a.date)-t(c.date); });
+    var n=0;
+    marks.forEach(function(s){
+      if(t(s.date)<t0 || t(s.date)>t1) return;
+      var isPB0 = s.id==="peak" || s.id==="bottom";
+      if(!isPB0) n++;
+      s._n = isPB0 ? "" : n;
+      var x=X(s.date), y=Y(s.close), col=colorOf(s.id);
+      var sel = s.id===st.sel;
+      var isPB = s.id==="peak" || s.id==="bottom";
+      var r = (sel || isPB) ? 7 : 6;
+      if(sel){
+        parts.push('<line x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(pt+ch)+'" stroke="'+col+'" stroke-width="1" opacity="0.5"/>');
+      }
+      parts.push('<circle class="mk" data-id="'+s.id+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" stroke="'+(sel?"#fff":"#0f1724")+'" stroke-width="'+(sel?2:1.2)+'" style="cursor:pointer"/>');
+      if(!isPB){
+        parts.push('<text class="mk" data-id="'+s.id+'" x="'+x+'" y="'+(y+3)+'" text-anchor="middle" font-size="8" font-weight="700" fill="#0f1724" style="cursor:pointer;pointer-events:none">'+n+'</text>');
+      }
+      if(isPB || sel){
+        var label = ymdShort(s.date) + " " + fmt(s.close,2);
+        var above = s.id==="bottom" ? false : true;
+        if(sel && !isPB) above = y > pt+28;
+        var ly = above ? y-12 : y+18;
+        if(ly<12) ly=y+18;
+        if(ly>H-16) ly=y-12;
+        var anchor="middle", lx=x;
+        if(x < pl+40){ anchor="start"; lx=x+8; }
+        if(x > W-pr-44){ anchor="end"; lx=x-8; }
+        parts.push('<text class="mk" data-id="'+s.id+'" x="'+lx+'" y="'+ly+'" text-anchor="'+anchor+'" font-size="9" font-weight="700" fill="'+col+'" style="cursor:pointer">'+esc(label)+'</text>');
+      }
+    });
+    parts.push("</svg>");
+    svg.outerHTML = parts.join("");
+    svg = $("svg");
+    svg.addEventListener("click", function(ev){
+      var el = ev.target.closest("[data-id]");
+      if(!el) return;
+      st.sel = el.getAttribute("data-id");
+      draw(); renderList(); renderPick();
+      var card = document.querySelector('.sig[data-id="'+st.sel+'"]');
+      if(card) card.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+
+    $("legend").innerHTML = [
+      '<li><span class="sw" style="background:'+COL.px+'"></span>收盤</li>',
+      '<li><span class="sw" style="background:'+COL.s50+'"></span>50 日均線</li>',
+      '<li><span class="sw d" style="border-color:'+COL.s200+'"></span>200 日均線</li>',
+      '<li><span class="dotl" style="background:'+COL.peak+'"></span>高點</li>',
+      '<li><span class="dotl" style="background:'+COL.bottom+'"></span>低點</li>',
+      '<li><span class="dotl" style="background:'+COL.sma+'"></span>均線跌破</li>',
+      '<li><span class="dotl" style="background:'+COL.filt+'"></span>3% 過濾</li>',
+      '<li><span class="dotl" style="background:'+COL.death+'"></span>死亡交叉</li>',
+      '<li><span class="dotl" style="background:'+COL.neck+'"></span>前低／頸線</li>'
+    ].join("");
+
+    var keyItems=[];
+    n=0;
+    marks.forEach(function(s){
+      if(t(s.date)<t0 || t(s.date)>t1) return;
+      if(s.id==="peak" || s.id==="bottom") return;
+      n++;
+      keyItems.push('<li data-id="'+s.id+'" class="'+(s.id===st.sel?"sel":"")+'"><span class="n" style="background:'+colorOf(s.id)+'">'+n+'</span><span class="d">'+ymd(s.date)+'</span><span class="l">'+fmt(s.close,2)+'　'+esc(s.label)+"</span></li>");
+    });
+    $("markKey").innerHTML = keyItems.join("");
+    $("markKey").onclick = function(ev){
+      var li=ev.target.closest("li"); if(!li) return;
+      st.sel=li.getAttribute("data-id"); draw(); renderList(); renderPick();
+    };
+    $("peakSum").innerHTML = b.name + " 高點 <b>"+ymd(b.peakDate)+"</b> 收 <b>"+fmt(b.peak,2)+"</b>，低點 <b>"+ymd(b.bottomDate)+"</b> 收 <b>"+fmt(b.bottom,2)+"</b>，較高點 <span class='dn'>"+pcts(b.peakToBottom)+"</span>。";
+  }
+
+  function reclaimText(s){
+    if(s.id==="peak" || s.id==="bottom") return "—";
+    if(!s.whipsaw || !s.reclaim) return "沒有";
+    var r=s.reclaim;
+    var what = (s.id.indexOf("sma200")===0 || s.id.indexOf("death")===0) ? "站回 200 日均線" : "回到該價位";
+    return "有，"+ymd(r.firstDate)+" 收 "+fmt(r.firstClose,2)+" "+what+"；期間最高 "+ymd(r.maxDate)+" 收 "+fmt(r.maxClose,2);
+  }
+
+  function renderPick(){
+    var b=block();
+    var s = b.signals.filter(function(x){ return x.id===st.sel; })[0];
+    var el=$("readout");
+    if(!s){
+      el.innerHTML = "點圖上的標記或下面的列，看當天收盤。";
+      return;
+    }
+    var bits = [];
+    bits.push('<span class="ttl">'+esc(s.label)+"</span>");
+    bits.push("<b>"+ymd(s.date)+"</b> 收 <b>"+fmt(s.close,2)+"</b>");
+    if(s.sma200!=null && (s.id.indexOf("sma200")===0 || s.id.indexOf("death")===0)){
+      bits.push("，200 日均線 "+fmt(s.sma200,2));
+      if(s.sma50!=null && s.id.indexOf("death")===0) bits.push("，50 日均線 "+fmt(s.sma50,2));
+    }
+    if(s.level!=null && s.id.indexOf("prior")===0){
+      bits.push("，跌破 "+esc(s.levelName||"")+"（"+fmt(s.level,2)+"）");
+    }
+    bits.push("。較高點 <span class='"+clsPct(s.vsPeak)+"'>"+pcts(s.vsPeak)+"</span>");
+    if(s.id!=="bottom") bits.push("，再到低點 <span class='"+clsPct(s.thenToBottom)+"'>"+pcts(s.thenToBottom)+"</span>");
+    bits.push("。拉回："+esc(reclaimText(s))+"。");
+    el.innerHTML = bits.join("");
+  }
+
+  function renderList(){
+    var b=block();
+    $("listTitle").textContent = b.name + "的訊號";
+    var html = b.signals.map(function(s,i){
+      var col=colorOf(s.id);
+      var rec = (s.id==="peak"||s.id==="bottom") ? "" : (
+        '<div><dt>低點前拉回</dt><dd>'+esc(reclaimText(s).split("；")[0])+"</dd></div>"
+      );
+      var mid = s.id==="bottom" ? "" : (
+        '<div><dt>再到低點</dt><dd class="'+clsPct(s.thenToBottom)+'">'+pcts(s.thenToBottom)+"</dd></div>"
+      );
+      return '<button type="button" class="sig'+(s.id===st.sel?" sel":"")+'" data-id="'+s.id+'">'+
+        "<h3><span class='mark' style='background:"+col+"'>"+(s.chart? "●":"·")+"</span>"+esc(s.label)+"</h3>"+
+        '<p class="when">'+ymd(s.date)+"　收 <b>"+fmt(s.close,2)+"</b></p>"+
+        '<dl class="meta">'+
+          '<div><dt>較高點</dt><dd class="'+clsPct(s.vsPeak)+'">'+pcts(s.vsPeak)+"</dd></div>"+
+          mid+rec+
+        "</dl>"+
+        (s.note?'<p class="snote">'+esc(s.note)+"</p>":"")+
+      "</button>";
+    }).join("");
+    $("list").innerHTML = html;
+    $("list").onclick = function(ev){
+      var card = ev.target.closest(".sig");
+      if(!card) return;
+      st.sel = card.getAttribute("data-id");
+      draw(); renderList(); renderPick();
+      $("chartbox").scrollIntoView({behavior:"smooth", block:"nearest"});
+    };
+  }
+
+  $("src").innerHTML = [
+    "<li>標普 500：Yahoo Finance（yfinance）<code>^GSPC</code> 未調整日收盤，與<a href='../crisis2008/'>2008 大事紀</a>同一份 <code>market.json</code>。</li>",
+    "<li>台股加權：臺灣證券交易所 FMTQIK 發行量加權股價指數日收盤；缺月以 FinMind 補。與大事紀頁、以及 <code>taiex_daily.csv</code> 在 2006–2009 核對完全一致。加權高點是 2007/10/29 收 9,809.88，不是 10/30。</li>",
+    "<li>50／200 日均線：含當日在內的收盤簡單移動平均。訊號全部用收盤，不用盤中高低。</li>",
+    "<li>前低是 ±15 個交易日窗口的擺動低點，從資料裡抓，沒有事後改數字。</li>",
+    "<li>產生腳本：<code>scripts/build_crisis2008_ta.py</code>。資料日（market.json 建立於）"+esc(D.builtAt||"—")+"。</li>"
+  ].join("");
+
+  renderControls();
+  draw();
+  renderList();
+  renderPick();
+})();
+</script>
+</body>
+</html>
