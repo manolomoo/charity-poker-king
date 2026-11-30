@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慈善撲克王｜Cobb：SOXX 回撤與費半大空頭</title>
+<meta name="description" content="轉載自 Cobb 2026-11-30 的 Telegram 訊息：SOXX 歷史回撤進場績效，以及費半五次跌逾四成之後的報酬。數字照原文轉錄，本站未另行計算。非投資建議。">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#f3ecdc; --ink:#e8edf5; --text:#c6cfdc; --muted:#a3aec0;
+  --red:#ff7482; --green:#3fd0a0; --amber:#f2b552;
+  --line:#2b3850; --bg:#0f1724; --surface:#172135; --edge:#8fa6d8;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.75;background:var(--bg)}
+.wrap{max-width:800px;margin:0 auto;padding:22px 16px 80px}
+h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(24px,6vw,36px);line-height:1.25;margin:0 0 8px}
+h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(18px,4.4vw,24px);margin:0 0 10px;line-height:1.4}
+h3{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:17px;margin:18px 0 8px;line-height:1.45}
+.lede,.note{margin:0 0 12px;max-width:50em}
+.note{color:var(--muted);font-size:13px}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px;margin:8px 0 14px;border-bottom:3px double var(--edge)}
+nav.top a{display:inline-block;padding:5px 13px;border:1px solid #3a4864;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px}
+nav.top a:hover{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
+a{color:var(--edge)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 14px;margin:0 0 16px}
+.card p{margin:0 0 12px;overflow-wrap:anywhere}
+.card p:last-child{margin-bottom:0}
+.kicker{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 8px}
+.attr{background:#1d2436;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.attr p{margin:0 0 6px}
+.attr p:last-child{margin:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;scrollbar-width:thin;background:
+  linear-gradient(to right, var(--surface) 20px, transparent) left,
+  linear-gradient(to left, var(--surface) 20px, transparent) right,
+  linear-gradient(to right, rgba(0,0,0,.45), transparent 16px) left,
+  linear-gradient(to left, rgba(0,0,0,.45), transparent 16px) right;
+  background-repeat:no-repeat;background-size:24px 100%,24px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:12.5px;line-height:1.35}
+th,td{border:1px solid var(--line);padding:7px 4px;text-align:center;vertical-align:middle}
+th{background:#1d2436;color:var(--navy);font-weight:700;white-space:normal}
+td{color:var(--ink);background:var(--surface);white-space:nowrap}
+table.bear th{background:#1a365d;color:#e8eef8;font-weight:700;font-size:11.5px;line-height:1.3;padding:6px 3px}
+table.bear td{padding:6px 3px;font-size:12px}
+table.bear td:first-child{font-weight:700;color:#c5d4f0;background:#1a2740}
+table.bear tbody tr:nth-child(odd) td:not(:first-child){background:#1a2438}
+.fig{margin:14px 0 0}
+.fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.fig figcaption{color:var(--muted);font-size:12.5px;margin:6px 0 0}
+footer{border-top:3px double var(--edge);padding-top:18px;margin-top:28px;color:var(--muted);font-size:13px}
+.cross{margin:12px 0 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+footer p{margin:0 0 8px}
+@media(max-width:420px){
+  table{font-size:12px}
+  th,td{padding:6px 3px}
+  table.bear th,table.bear td{font-size:11px;padding:5px 2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a href="../../">首頁</a>
+  <a href="../">走勢觀察</a>
+  <a href="../drawdowns/">歷史跌幅</a>
+  <a href="../valuation/">估值</a>
+</nav>
+
+<h1>Cobb：SOXX 回撤與費半大空頭</h1>
+<div class="attr">
+  <p>轉載自 Cobb 的 Telegram 訊息，2026-11-30 00:18–00:26（台北時間）。數字照原文轉錄，本站未另行計算。</p>
+  <p class="note" style="margin:0">原訊息時間：前兩張 00:18，第三張 00:23，第四張 00:26。下面每段先放轉錄文字，再附原圖方便核對。本頁不是本站回測，也不是投資建議。</p>
+</div>
+
+<section class="card" id="part1" aria-labelledby="t1">
+  <h2 id="t1">先看這一組統計數據：</h2>
+  <p>把 SOXX 從2001年7月成立以來至2026年10月底的歷史月度總報酬資料拿來回測，分析當半導體板塊從過去12個月的月末高點下跌20%、25%、30%、35%及40%時，長線投資人進場之後的報酬及額外下跌幅度，結果如下：</p>
+  <h3>歷史SOXX 回撤程度與進場績效</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>回撤進場</th>
+          <th>歷史事件數</th>
+          <th>3個月報酬中位數</th>
+          <th>12個月報酬中位數</th>
+          <th>額外跌幅中位數</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>-20%</td><td>6</td><td>+3.0%</td><td>+14.3%</td><td>-14.8%</td></tr>
+        <tr><td>-25%</td><td>6</td><td>+11.3%</td><td>+15.4%</td><td>-9.9%</td></tr>
+        <tr><td>-30%</td><td>4</td><td>-10.1%</td><td>+22.7%</td><td>-18.5%</td></tr>
+        <tr><td>-35%</td><td>3</td><td>-11.8%</td><td>+16.6%</td><td>-28.7%</td></tr>
+        <tr><td>-40%</td><td>3</td><td>-11.8%</td><td>+23.2%</td><td>-18.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="fig">
+    <img src="./img_1.jpg" alt="原圖：先看這一組統計數據，歷史SOXX 回撤程度與進場績效表" width="921" height="652">
+    <figcaption>原圖 1（Cobb，2026-11-30 00:18，台北時間）</figcaption>
+  </figure>
+</section>
+
+<section class="card" id="part2" aria-labelledby="t2">
+  <p class="kicker" id="t2">說明：</p>
+  <h2>跌得愈深，不代表進場之後的風險愈低 →很重要</h2>
+  <p>人眼只看得到現在，看不到未來，人腦想的是：哇賽，跌這麼多應該安全了吧？</p>
+  <p>但這誰跟你講的？誰說的？你的人腦就很好騙？所以華爾街專門針對Bug來收割散戶。</p>
+  <p>當 SOXX 的回撤達到40%以上時，歷史上進場後12個月的報酬中位數雖然是23.2%，但是進場後得「前三個月」的報酬中位數是-11.8%。那時候買的人會很迷惘，失去希望，在未來一年當中，也還可能從你的買進成本再往下跌近兩成，也就是最多還可能跌超過20%以上。</p>
+  <p>即便你長線方向看對了，進場的價格與資金配置不對，中間還是可能被市場抬出去，特別是那些愛抄底的「少年假股神、真韭菜」的那堆。</p>
+  <p>這也是機構在做長線資產配置時，除了看報酬率之外，非常重視整個投資過程中，資產組合所承受的風險。</p>
+  <figure class="fig">
+    <img src="./img_2.jpg" alt="原圖：說明，跌得愈深不代表進場之後的風險愈低" width="800" height="631">
+    <figcaption>原圖 2（Cobb，2026-11-30 00:18，台北時間）</figcaption>
+  </figure>
+</section>
+
+<section class="card" id="part3" aria-labelledby="t3">
+  <h2 id="t3">從量化數據來看，歷史上費半五次跌逾四成的大空頭之後報酬</h2>
+  <div class="table-wrap">
+    <table class="bear">
+      <thead>
+        <tr>
+          <th>空頭</th>
+          <th>高點到最低</th>
+          <th>高點到最低<br>天數</th>
+          <th>跌破 40% 線<br>後再跌</th>
+          <th>首次跌破後<br>1 年</th>
+          <th>首次跌破後<br>3 年</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1995～96</td><td>-52.3%</td><td>317 天</td><td>-20.5%</td><td>+52.8%</td><td>+110.7%</td></tr>
+        <tr><td>1997～98</td><td>-53.0%</td><td>414 天</td><td>-21.6%</td><td>+169.8%</td><td>+190.9%</td></tr>
+        <tr><td>2000～02</td><td>-83.9%</td><td>943 天</td><td>-73.2%</td><td>-39.6%</td><td>-33.1%</td></tr>
+        <tr><td>2007～08</td><td>-68.7%</td><td>492 天</td><td>-47.8%</td><td>+0.8%</td><td>+6.4%</td></tr>
+        <tr><td>2021～22</td><td>-46.5%</td><td>291 天</td><td>-10.8%</td><td>+39.7%</td><td>+161.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure class="fig">
+    <img src="./img_3.jpg" alt="原圖：歷史上費半五次跌逾四成的大空頭之後報酬表" width="950" height="430">
+    <figcaption>原圖 3（Cobb，2026-11-30 00:23，台北時間）</figcaption>
+  </figure>
+  <p class="cross">要對照本站費半（SOX）的歷史跌幅，請看<a href="../drawdowns/index.html#SOX">歷史跌幅</a>（另一頁，以盤中高低點計，口徑不同）。</p>
+</section>
+
+<section class="card" id="part4" aria-labelledby="t4">
+  <p class="kicker" id="t4">說明：</p>
+  <h2>一、如果跌破40%後，這條線在歷史上很少是地板：</h2>
+  <p>五次全部在跌破 40% 線之後又跌了 10% 以上，四次又跌了 20% 以上，再跌幅度的中位數是 21.6%，如果用機械式白痴法套到這一輪，大盤SPX會到是 6885 點。</p>
+  <h2>二、時間應該還沒走完：</h2>
+  <p>跌超過四成的空頭，從高點到低點最短也要 291 天（就是2022 年那一次），如果套到本輪週期，會到2027 年 4/ 9 日。</p>
+  <p>中位數是 414 天，套到本輪是 2027 年 8 月。這一輪到 11 月 25 日才走了 156 天。</p>
+  <p>這也是為什麼一直強調2027 Q1最危險，如果不知道量化統計的人用「膝蓋」想也猜得到，Q1兩黨在那邊政治上惡鬥，還有一個一郎在那邊亂搞，隨便用膝蓋想，股市Q1是會有多平靜？</p>
+  <figure class="fig">
+    <img src="./img_4.jpg" alt="原圖：說明，跌破40%很少是地板，時間應該還沒走完" width="925" height="687">
+    <figcaption>原圖 4（Cobb，2026-11-30 00:26，台北時間）</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <p>轉載整理，數字照原文，本站未另行計算。過去績效不代表未來結果，非投資建議。</p>
+  <p><a href="../../">← 首頁</a>　<a href="../">走勢觀察</a>　<a href="../drawdowns/">歷史跌幅</a></p>
+</footer>
+</div>
+</body>
+</html>

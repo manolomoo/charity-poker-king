@@ -858,3 +858,17 @@ def test_page_rebound_retrace_section():
         assert i in html
     old = html[:sec]
     assert "收回跌幅" not in old and "retrace" not in old
+
+
+def test_sox_cobb_callout_only_when_sox_selected():
+    html = PAGE.read_text(encoding="utf-8")
+    assert 'id="cobb-cmp"' in html
+    assert "和 Cobb 費半表的算法不一樣" in html
+    assert "本站：盤中高低點、SOX 從 2000 年算、共 15 段、2022 年 -48.6%、也包含 2024/7–2025/4 的 -42.9%。" in html
+    assert "Cobb：SOX 收盤、從 1995 年算、只列五次跌逾四成；2024–25 收盤只跌 39.7%，所以他沒列。" in html
+    assert 'href="../cobb-2026-11-30/index.html"' in html
+    assert "box.hidden = curId !== \"SOX\"" in html or "box.hidden = curId !== 'SOX'" in html
+    assert "function idFromUrl" in html
+    # 不要把 Cobb 的表貼進來，也不要改 json 檔名引用
+    assert "歷史SOXX 回撤程度與進場績效" not in html
+    assert "大盤SPX會到是 6885 點" not in html
