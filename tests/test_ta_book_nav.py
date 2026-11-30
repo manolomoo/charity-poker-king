@@ -100,7 +100,8 @@ def test_homepage_nav_grouped():
             "./trend/crisis2008/", "./trend/cobb-2026-11-30/",
     ]
     assert "分批計算" in tools and "期望值" in tools and "左側修正" in tools and "皓角回測" in tools
-    assert "Cobb：SOXX 回撤" in tools
+    assert "SOXX 回撤" in tools
+    assert "Cobb：SOXX 回撤" not in tools
 
     learn = home[home.find('id="learn-nav"'):home.find('id="pe-charts"')]
     assert '<a href="./trend/ta-book/">教學首頁</a>' in learn
