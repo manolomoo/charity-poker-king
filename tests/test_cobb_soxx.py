@@ -101,3 +101,11 @@ def test_page_has_standard_nav_and_is_readable():
     assert 'href="../"' in HTML
     assert "overflow-x:auto" in HTML
     assert "非投資建議" in HTML
+
+
+def test_cross_link_to_drawdowns():
+    assert 'href="../drawdowns/index.html#SOX"' in HTML
+    assert "要對照本站費半（SOX）的歷史跌幅，請看" in HTML
+    assert "編者註" not in HTML and "本站備註" not in HTML
+    # 原文 6885 仍在 Cobb 轉錄裡，但沒有另加勘誤
+    assert HTML.count("6885") == HTML.count("大盤SPX會到是 6885 點")

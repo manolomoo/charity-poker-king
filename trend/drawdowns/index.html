@@ -139,6 +139,11 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
 .rb-retr .sep{margin:0 4px;color:#4a5a7a}
 .rb-retr .seg{display:inline-block}
 @media (max-width:420px){ .rb-list{grid-template-columns:1fr} }
+.cobb-cmp{background:#1d2436;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.7}
+.cobb-cmp[hidden]{display:none !important}
+.cobb-cmp .k{font-family:var(--serif);font-weight:700;color:var(--navy);margin:0 0 6px}
+.cobb-cmp p{margin:0 0 6px;overflow-wrap:anywhere}
+.cobb-cmp p:last-child{margin:0}
 </style>
 </head>
 <body>
@@ -160,6 +165,12 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
 
 <section id="overview">
   <h2 id="idx-title">—</h2>
+  <aside class="cobb-cmp" id="cobb-cmp" hidden>
+    <p class="k">和 Cobb 費半表的算法不一樣</p>
+    <p>本站：盤中高低點、SOX 從 2000 年算、共 15 段、2022 年 -48.6%、也包含 2024/7–2025/4 的 -42.9%。</p>
+    <p>Cobb：SOX 收盤、從 1995 年算、只列五次跌逾四成；2024–25 收盤只跌 39.7%，所以他沒列。</p>
+    <p><a href="../cobb-2026-11-30/index.html">看 Cobb 的轉載頁</a></p>
+  </aside>
   <div class="sum" id="sum"></div>
   <p class="take" id="compare"></p>
   <p class="take" id="take-bars"></p>
@@ -265,12 +276,29 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
   "use strict";
   var DATA = window.DRAWDOWNS_DATA || {indices:[]};
   var NS = "http://www.w3.org/2000/svg";
-  var curId = (DATA.indices[0] && DATA.indices[0].id) || "NDX";
+  var curId = "NDX";
   var sortBy = "size";
   var rbSort = "time", rbMode = "pct";
 
   function $(id){ return document.getElementById(id); }
   function idxById(id){ return DATA.indices.filter(function(x){return x.id===id;})[0]; }
+  function idFromUrl(){
+    var raw = "";
+    if(location.hash && location.hash.length > 1) raw = location.hash.slice(1);
+    else {
+      try { raw = new URLSearchParams(location.search).get("ix") || ""; }
+      catch (err) { raw = ""; }
+    }
+    raw = String(raw).toUpperCase();
+    if(raw === "台灣加權") raw = "TWII";
+    if(idxById(raw)) return raw;
+    return (DATA.indices[0] && DATA.indices[0].id) || "NDX";
+  }
+  curId = idFromUrl();
+  function setUrlId(id){
+    try { history.replaceState(null, "", location.pathname + "#" + id); }
+    catch (err) {}
+  }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
   function pct(x, d){
     d = d==null ? 1 : d;
@@ -472,7 +500,7 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
       b.textContent = ix.id==="TWII" ? "台灣加權" : ix.id;
       b.setAttribute("aria-selected", ix.id===curId ? "true" : "false");
       if(ix.id===curId) b.className = "on";
-      b.addEventListener("click", function(){ curId = ix.id; paint(); });
+      b.addEventListener("click", function(){ curId = ix.id; setUrlId(ix.id); paint(); });
       box.appendChild(b);
     });
   }
@@ -906,6 +934,8 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
     paintTimeline(ix, wave);
     paintTable(ix);
     paintRebound(ix, wave);
+    var box = $("cobb-cmp");
+    if(box) box.hidden = curId !== "SOX";
   }
 
   document.getElementById("sort").addEventListener("click", function(ev){
@@ -933,6 +963,10 @@ footer{border-top:3px double var(--edge);padding-top:18px;color:var(--muted);fon
   var rz=null;
   window.addEventListener("resize", function(){
     clearTimeout(rz); rz=setTimeout(paint, 120);
+  });
+  window.addEventListener("hashchange", function(){
+    var id = idFromUrl();
+    if(id !== curId){ curId = id; paint(); }
   });
   paint();
 })();
