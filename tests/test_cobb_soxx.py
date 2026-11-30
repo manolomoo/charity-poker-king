@@ -41,8 +41,8 @@ def test_no_cobb_attribution_on_this_page():
 
 
 def test_soxx_table_cells_unchanged():
-    assert "2001 年 7 月" in HTML and "2026 年 10 月底" in HTML
-    assert "12 個月" in HTML
+    assert "2001年7月" in HTML and "2026年10月底" in HTML
+    assert "12個月" in HTML
     for col in ("回撤進場", "歷史事件數", "3個月報酬中位數", "12個月報酬中位數", "額外跌幅中位數"):
         assert f"<th>{col}</th>" in HTML
     rows = [
@@ -57,14 +57,15 @@ def test_soxx_table_cells_unchanged():
 
 
 def test_body_numbers_and_polished_copy():
-    assert "跌得愈深，不代表進場之後的風險愈低（很重要）" in HTML
+    assert "跌得愈深，不代表進場之後的風險愈低 →很重要" in HTML
     assert "進場後的" in HTML or "進場後「前三個月」" in HTML
     assert "進場後得" not in HTML
     assert "23.2%" in HTML and "-11.8%" in HTML
-    assert "近兩成" in HTML and "20% 以上" in HTML
+    assert "近兩成" in HTML and "20%以上" in HTML
     assert "少年假股神、真韭菜" in HTML
     assert "2027 Q1" in HTML
     assert "膝蓋" in HTML and "兩黨" in HTML and "一郎" in HTML
+    assert "股市Q1是會有多平靜？" in HTML
     assert "291 天" in HTML and "414 天" in HTML and "156 天" in HTML
     assert "2027 年 4/9 日" in HTML
     assert "4/ 9" not in HTML
@@ -105,7 +106,8 @@ def test_page_has_standard_nav_and_is_readable():
     assert "overflow-x:auto" in HTML
     assert "非投資建議" in HTML
     assert "過去績效不代表未來" in HTML
-    assert "font-size:18px" in HTML  # 內文加大
+    assert "font-size:17px" in HTML  # 內文只比原版 15px 略大
+    assert "data-label" not in HTML  # 維持原表格，不用卡片列
 
 
 def test_cross_link_to_drawdowns():

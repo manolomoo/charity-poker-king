@@ -20,49 +20,45 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.8;background:var(--bg)}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;background:var(--bg)}
 .wrap{max-width:800px;margin:0 auto;padding:22px 16px 80px}
-h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(30px,7.5vw,42px);line-height:1.3;margin:0 0 10px}
-h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(22px,5.5vw,28px);margin:0 0 12px;line-height:1.45}
-h3{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:20px;margin:20px 0 10px;line-height:1.45}
-.lede,.note{margin:0 0 14px;max-width:50em}
-.note{color:var(--muted);font-size:16px}
+h1{font-family:var(--serif);font-weight:900;color:var(--navy);font-size:clamp(26px,6.5vw,38px);line-height:1.25;margin:0 0 8px}
+h2{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:clamp(20px,4.8vw,26px);margin:0 0 10px;line-height:1.4}
+h3{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:18px;margin:18px 0 8px;line-height:1.45}
+.lede,.note{margin:0 0 12px;max-width:50em}
+.note{color:var(--muted);font-size:14px}
 nav.top{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 14px;margin:8px 0 14px;border-bottom:3px double var(--edge)}
-nav.top a{display:inline-block;padding:6px 14px;border:1px solid #3a4864;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:16px}
+nav.top a{display:inline-block;padding:5px 13px;border:1px solid #3a4864;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:15px}
 nav.top a:hover{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
 a{color:var(--edge)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin:0 0 18px}
-.card p{margin:0 0 14px;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 14px;margin:0 0 16px}
+.card p{margin:0 0 12px;overflow-wrap:anywhere}
 .card p:last-child{margin-bottom:0}
-.kicker{color:var(--muted);font-size:16px;font-weight:700;letter-spacing:.04em;margin:0 0 8px}
-.attr{background:#1d2436;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+.kicker{color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.04em;margin:0 0 8px}
+.attr{background:#1d2436;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:12px;padding:12px 14px;margin:0 0 18px}
 .attr p{margin:0 0 6px}
 .attr p:last-child{margin:0}
-.table-wrap{margin:0 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.4}
-th,td{border:1px solid var(--line);padding:10px 8px;text-align:center;vertical-align:middle}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px;scrollbar-width:thin;background:
+  linear-gradient(to right, var(--surface) 20px, transparent) left,
+  linear-gradient(to left, var(--surface) 20px, transparent) right,
+  linear-gradient(to right, rgba(0,0,0,.45), transparent 16px) left,
+  linear-gradient(to left, rgba(0,0,0,.45), transparent 16px) right;
+  background-repeat:no-repeat;background-size:24px 100%,24px 100%,12px 100%,12px 100%;background-attachment:local,local,scroll,scroll}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;line-height:1.35}
+th,td{border:1px solid var(--line);padding:7px 4px;text-align:center;vertical-align:middle}
 th{background:#1d2436;color:var(--navy);font-weight:700;white-space:normal}
 td{color:var(--ink);background:var(--surface);white-space:nowrap}
-table.bear th{background:#1a365d;color:#e8eef8;font-weight:700;font-size:15px;line-height:1.35;padding:8px 6px}
-table.bear td{padding:8px 6px}
+table.bear th{background:#1a365d;color:#e8eef8;font-weight:700;font-size:13px;line-height:1.3;padding:6px 3px}
+table.bear td{padding:6px 3px;font-size:13px}
 table.bear td:first-child{font-weight:700;color:#c5d4f0;background:#1a2740}
 table.bear tbody tr:nth-child(odd) td:not(:first-child){background:#1a2438}
-.cross{margin:14px 0 0;font-size:17px;color:var(--muted);overflow-wrap:anywhere}
-footer{border-top:3px double var(--edge);padding-top:18px;margin-top:28px;color:var(--muted);font-size:16px}
+footer{border-top:3px double var(--edge);padding-top:18px;margin-top:28px;color:var(--muted);font-size:14px}
+.cross{margin:12px 0 0;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
 footer p{margin:0 0 8px}
-@media(max-width:600px){
-  .stats thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .stats,.stats tbody,.stats tr,.stats td{display:block;width:100%}
-  .stats tr{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .stats td,
-  table.bear.stats td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;padding:10px 12px;border:0;border-bottom:1px solid var(--line);white-space:normal;background:var(--surface)}
-  .stats td:last-child,
-  table.bear.stats td:last-child{border-bottom:0}
-  .stats td::before{content:attr(data-label);color:var(--muted);font-weight:700;text-align:left;flex:0 1 auto}
-  .stats td:first-child,
-  table.bear.stats td:first-child{background:#1a2740;color:var(--navy);font-weight:700;font-size:17px}
-  .stats td:first-child::before{color:var(--muted)}
-  table.bear tbody tr:nth-child(odd) td:not(:first-child){background:var(--surface)}
+@media(max-width:420px){
+  table{font-size:13px}
+  th,td{padding:6px 3px}
+  table.bear th,table.bear td{font-size:12px;padding:5px 2px}
 }
 </style>
 </head>
@@ -81,11 +77,11 @@ footer p{margin:0 0 8px}
 </div>
 
 <section class="card" id="part1" aria-labelledby="t1">
-  <h2 id="t1">先看這一組統計數據</h2>
-  <p>把 SOXX 從 2001 年 7 月成立以來，至 2026 年 10 月底的歷史月度總報酬拿來回測：當半導體板塊從過去 12 個月的月末高點下跌 20%、25%、30%、35% 及 40% 時，長線投資人進場之後的報酬與額外下跌幅度，結果如下。</p>
-  <h3>歷史 SOXX 回撤程度與進場績效</h3>
+  <h2 id="t1">先看這一組統計數據：</h2>
+  <p>把 SOXX 從2001年7月成立以來至2026年10月底的歷史月度總報酬資料拿來回測，分析當半導體板塊從過去12個月的月末高點下跌20%、25%、30%、35%及40%時，長線投資人進場之後的報酬及額外下跌幅度，結果如下：</p>
+  <h3>歷史SOXX 回撤程度與進場績效</h3>
   <div class="table-wrap">
-    <table class="stats">
+    <table>
       <thead>
         <tr>
           <th>回撤進場</th>
@@ -96,46 +92,46 @@ footer p{margin:0 0 8px}
         </tr>
       </thead>
       <tbody>
-        <tr><td data-label="回撤進場">-20%</td><td data-label="歷史事件數">6</td><td data-label="3個月報酬中位數">+3.0%</td><td data-label="12個月報酬中位數">+14.3%</td><td data-label="額外跌幅中位數">-14.8%</td></tr>
-        <tr><td data-label="回撤進場">-25%</td><td data-label="歷史事件數">6</td><td data-label="3個月報酬中位數">+11.3%</td><td data-label="12個月報酬中位數">+15.4%</td><td data-label="額外跌幅中位數">-9.9%</td></tr>
-        <tr><td data-label="回撤進場">-30%</td><td data-label="歷史事件數">4</td><td data-label="3個月報酬中位數">-10.1%</td><td data-label="12個月報酬中位數">+22.7%</td><td data-label="額外跌幅中位數">-18.5%</td></tr>
-        <tr><td data-label="回撤進場">-35%</td><td data-label="歷史事件數">3</td><td data-label="3個月報酬中位數">-11.8%</td><td data-label="12個月報酬中位數">+16.6%</td><td data-label="額外跌幅中位數">-28.7%</td></tr>
-        <tr><td data-label="回撤進場">-40%</td><td data-label="歷史事件數">3</td><td data-label="3個月報酬中位數">-11.8%</td><td data-label="12個月報酬中位數">+23.2%</td><td data-label="額外跌幅中位數">-18.9%</td></tr>
+        <tr><td>-20%</td><td>6</td><td>+3.0%</td><td>+14.3%</td><td>-14.8%</td></tr>
+        <tr><td>-25%</td><td>6</td><td>+11.3%</td><td>+15.4%</td><td>-9.9%</td></tr>
+        <tr><td>-30%</td><td>4</td><td>-10.1%</td><td>+22.7%</td><td>-18.5%</td></tr>
+        <tr><td>-35%</td><td>3</td><td>-11.8%</td><td>+16.6%</td><td>-28.7%</td></tr>
+        <tr><td>-40%</td><td>3</td><td>-11.8%</td><td>+23.2%</td><td>-18.9%</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
 <section class="card" id="part2" aria-labelledby="t2">
-  <p class="kicker">說明</p>
-  <h2 id="t2">跌得愈深，不代表進場之後的風險愈低（很重要）</h2>
-  <p>人眼只看得到現在，看不到未來。人腦想的是：哇賽，跌這麼多應該安全了吧？</p>
-  <p>但這誰跟你講的？誰說的？人腦就這麼好騙嗎？所以華爾街專門針對這種漏洞來收割散戶。</p>
-  <p>當 SOXX 的回撤達到 40% 以上時，歷史上進場後 12 個月的報酬中位數雖然是 23.2%，但進場後「前三個月」的報酬中位數是 -11.8%。那時買進的人會很迷惘、失去希望；在未來一年當中，也還可能從買進成本再往下跌近兩成，也就是還可能再跌超過 20% 以上。</p>
-  <p>即便長線方向看對了，進場價格與資金配置不對，中間還是可能被市場抬出去，特別是那些愛抄底的「少年假股神、真韭菜」。</p>
-  <p>這也是機構做長線資產配置時，除了看報酬率，也非常重視整個投資過程中，資產組合所承受的風險。</p>
+  <p class="kicker" id="t2">說明：</p>
+  <h2>跌得愈深，不代表進場之後的風險愈低 →很重要</h2>
+  <p>人眼只看得到現在，看不到未來，人腦想的是：哇賽，跌這麼多應該安全了吧？</p>
+  <p>但這誰跟你講的？誰說的？你的人腦就很好騙？所以華爾街專門針對Bug來收割散戶。</p>
+  <p>當 SOXX 的回撤達到40%以上時，歷史上進場後12個月的報酬中位數雖然是23.2%，但是進場後的「前三個月」的報酬中位數是-11.8%。那時候買的人會很迷惘，失去希望，在未來一年當中，也還可能從你的買進成本再往下跌近兩成，也就是最多還可能跌超過20%以上。</p>
+  <p>即便你長線方向看對了，進場的價格與資金配置不對，中間還是可能被市場抬出去，特別是那些愛抄底的「少年假股神、真韭菜」的那堆。</p>
+  <p>這也是機構在做長線資產配置時，除了看報酬率之外，非常重視整個投資過程中，資產組合所承受的風險。</p>
 </section>
 
 <section class="card" id="part3" aria-labelledby="t3">
-  <h2 id="t3">從量化數據來看，歷史上費半五次跌逾四成之後的報酬</h2>
+  <h2 id="t3">從量化數據來看，歷史上費半五次跌逾四成的大空頭之後報酬</h2>
   <div class="table-wrap">
-    <table class="stats bear">
+    <table class="bear">
       <thead>
         <tr>
           <th>空頭</th>
           <th>高點到最低</th>
-          <th>高點到最低天數</th>
-          <th>跌破 40% 線後再跌</th>
-          <th>首次跌破後 1 年</th>
-          <th>首次跌破後 3 年</th>
+          <th>高點到最低<br>天數</th>
+          <th>跌破 40% 線<br>後再跌</th>
+          <th>首次跌破後<br>1 年</th>
+          <th>首次跌破後<br>3 年</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td data-label="空頭">1995～96</td><td data-label="高點到最低">-52.3%</td><td data-label="高點到最低天數">317 天</td><td data-label="跌破 40% 線後再跌">-20.5%</td><td data-label="首次跌破後 1 年">+52.8%</td><td data-label="首次跌破後 3 年">+110.7%</td></tr>
-        <tr><td data-label="空頭">1997～98</td><td data-label="高點到最低">-53.0%</td><td data-label="高點到最低天數">414 天</td><td data-label="跌破 40% 線後再跌">-21.6%</td><td data-label="首次跌破後 1 年">+169.8%</td><td data-label="首次跌破後 3 年">+190.9%</td></tr>
-        <tr><td data-label="空頭">2000～02</td><td data-label="高點到最低">-83.9%</td><td data-label="高點到最低天數">943 天</td><td data-label="跌破 40% 線後再跌">-73.2%</td><td data-label="首次跌破後 1 年">-39.6%</td><td data-label="首次跌破後 3 年">-33.1%</td></tr>
-        <tr><td data-label="空頭">2007～08</td><td data-label="高點到最低">-68.7%</td><td data-label="高點到最低天數">492 天</td><td data-label="跌破 40% 線後再跌">-47.8%</td><td data-label="首次跌破後 1 年">+0.8%</td><td data-label="首次跌破後 3 年">+6.4%</td></tr>
-        <tr><td data-label="空頭">2021～22</td><td data-label="高點到最低">-46.5%</td><td data-label="高點到最低天數">291 天</td><td data-label="跌破 40% 線後再跌">-10.8%</td><td data-label="首次跌破後 1 年">+39.7%</td><td data-label="首次跌破後 3 年">+161.9%</td></tr>
+        <tr><td>1995～96</td><td>-52.3%</td><td>317 天</td><td>-20.5%</td><td>+52.8%</td><td>+110.7%</td></tr>
+        <tr><td>1997～98</td><td>-53.0%</td><td>414 天</td><td>-21.6%</td><td>+169.8%</td><td>+190.9%</td></tr>
+        <tr><td>2000～02</td><td>-83.9%</td><td>943 天</td><td>-73.2%</td><td>-39.6%</td><td>-33.1%</td></tr>
+        <tr><td>2007～08</td><td>-68.7%</td><td>492 天</td><td>-47.8%</td><td>+0.8%</td><td>+6.4%</td></tr>
+        <tr><td>2021～22</td><td>-46.5%</td><td>291 天</td><td>-10.8%</td><td>+39.7%</td><td>+161.9%</td></tr>
       </tbody>
     </table>
   </div>
@@ -143,13 +139,13 @@ footer p{margin:0 0 8px}
 </section>
 
 <section class="card" id="part4" aria-labelledby="t4">
-  <p class="kicker">說明</p>
-  <h2 id="t4">一、跌破 40% 之後，這條線在歷史上很少是地板</h2>
-  <p>五次全部在跌破 40% 線之後又跌了 10% 以上，四次又跌了 20% 以上，再跌幅度的中位數是 21.6%；如果用機械式的算法套到這一輪，費半（SOX）會到 6885 點。</p>
-  <h2>二、時間應該還沒走完</h2>
-  <p>跌超過四成的空頭，從高點到低點最短也要 291 天（就是 2022 年那一次）；如果套到本輪週期，會到 2027 年 4/9 日。</p>
-  <p>中位數是 414 天，套到本輪是 2027 年 8 月。這一輪到 11 月 25 日，才走了 156 天。</p>
-  <p>這也是為什麼一直強調 2027 Q1 最危險。就算不看量化統計，用「膝蓋」想也猜得到：Q1 兩黨在那邊政治上惡鬥，還有一個一郎在那邊亂搞，隨便用膝蓋想，股市 Q1 會有多平靜？</p>
+  <p class="kicker" id="t4">說明：</p>
+  <h2>一、如果跌破40%後，這條線在歷史上很少是地板：</h2>
+  <p>五次全部在跌破 40% 線之後又跌了 10% 以上，四次又跌了 20% 以上，再跌幅度的中位數是 21.6%，如果用機械式白痴法套到這一輪，費半（SOX）會到 6885 點。</p>
+  <h2>二、時間應該還沒走完：</h2>
+  <p>跌超過四成的空頭，從高點到低點最短也要 291 天（就是2022 年那一次），如果套到本輪週期，會到2027 年 4/9 日。</p>
+  <p>中位數是 414 天，套到本輪是 2027 年 8 月。這一輪到 11 月 25 日才走了 156 天。</p>
+  <p>這也是為什麼一直強調2027 Q1最危險，如果不知道量化統計的人用「膝蓋」想也猜得到，Q1兩黨在那邊政治上惡鬥，還有一個一郎在那邊亂搞，隨便用膝蓋想，股市Q1是會有多平靜？</p>
 </section>
 
 <footer>
