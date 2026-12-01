@@ -203,8 +203,9 @@ def test_home_inner_nav_has_scale_in():
     footer = re.search(r"<footer>.*?</footer>", html, re.S).group(0)
     assert "scale-in" not in footer
     assert "分批計算" not in footer
-    # 主內容（燈、圖、本益比）不該出現計算器用語
-    lights_to_pe = html.split('<div class="home-nav"', 1)[0]
+    # 主內容（燈、圖、本益比）不該出現計算器用語；導覽已移到標題正下方，主內容是燈號到頁腳之間
+    lights_to_pe = html[html.find('<section id="lights"'):html.find("<footer>")]
+    assert lights_to_pe, "找不到首頁主內容（燈號到頁腳）"
     for word in ("ScaleIn", "越跌買越多", "遞增強度"):
         assert word not in lights_to_pe, f"首頁主內容不該出現 {word}"
 

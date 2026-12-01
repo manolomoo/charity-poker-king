@@ -516,9 +516,10 @@ def test_home_and_scale_in_links():
     assert '<a href="./trend/drawdowns/">歷史跌幅（與反彈）</a>' in home
     nav = re.search(r'<nav class="book-nav" aria-label="看現況">.*?</nav>', home, re.S)
     assert nav and "drawdowns/" in nav.group(0)
-    # 極簡：主圖區（分類導覽之前）不要出現下跌段正文
-    head = home.split('<div class="home-nav"', 1)[0]
-    assert "歷史重大下跌段" not in head
+    # 極簡：主圖區（導覽已移到標題正下方，主圖區是燈號到頁腳之間）不要出現下跌段正文
+    main = home[home.find('<section id="lights"'):home.find("<footer>")]
+    assert main, "找不到首頁主內容（燈號到頁腳）"
+    assert "歷史重大下跌段" not in main
     scale = SCALE.read_text(encoding="utf-8")
     assert 'href="../drawdowns/"' in scale
     assert '<a href="../drawdowns/">歷史跌幅（與反彈）</a>' in scale

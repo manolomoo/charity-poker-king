@@ -963,6 +963,10 @@ def analyze_one(name: str, data_dir: Path) -> dict:
         sma20s = sma(df["close"], 20).tail(n)
         sma50s = sma(df["close"], 50).tail(n)
         sma200s = sma(df["close"], 200).tail(n)
+        # 首頁小圖的季線（60 日）、年線（240 日），台灣慣例；跟 sma50／sma200 是不同的線，
+        # 一樣用完整日線（含 1y 視窗之前）算完再切片，視窗前段才有值。不參與型態判定或燈號。
+        sma60s = sma(df["close"], 60).tail(n)
+        sma240s = sma(df["close"], 240).tail(n)
         return {
             "dates": [str(x.date()) for x in sl["date"]],
             "open": [r2(x) for x in sl["open"]],
@@ -973,6 +977,8 @@ def analyze_one(name: str, data_dir: Path) -> dict:
             "sma20": [r2(x) if pd.notna(x) else None for x in sma20s],
             "sma50": [r2(x) if pd.notna(x) else None for x in sma50s],
             "sma200": [r2(x) if pd.notna(x) else None for x in sma200s],
+            "sma60": [r2(x) if pd.notna(x) else None for x in sma60s],
+            "sma240": [r2(x) if pd.notna(x) else None for x in sma240s],
         }
 
     def series_weekly(df):

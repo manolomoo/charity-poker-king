@@ -233,7 +233,7 @@ def test_analyze_tw_writes_proxy_label(tmp_path):
 
 
 # ---------------- 頁面 ----------------
-def test_homepage_draws_twii_after_spx_before_ta_nav():
+def test_homepage_draws_twii_after_spx_before_pe_charts():
     home = HOME.read_text(encoding="utf-8")
     m = re.search(r'var IDS = (\[[^\]]+\]);\s*\n\s*var SYM', home)
     assert m, "找不到首頁圖卡的 IDS 清單"
@@ -241,8 +241,14 @@ def test_homepage_draws_twii_after_spx_before_ta_nav():
     assert 'TWII:"台指"' in home
     assert "台股加權指數（證交所）" in home
     assert "證交所" in home
-    # 圖卡都畫進 #idx，#idx 在 #ta-nav 前面
-    assert 0 < home.find('id="idx"') < home.find('id="ta-nav"') < home.find('id="pe-charts"')
+    # 圖卡都畫進 #idx，#idx 在 #pe-charts 前面；
+    # 教學章節 #ta-nav 在首頁目錄 #home-nav 裡，目錄在標題正下方、#lights / #idx 之前
+    nav_at = home.find('id="home-nav"')
+    ta_at = home.find('id="ta-nav"')
+    lights_at = home.find('id="lights"')
+    idx_at = home.find('id="idx"')
+    pe_at = home.find('id="pe-charts"')
+    assert 0 < nav_at < ta_at < lights_at < idx_at < pe_at
     assert "目前不構成典型形態" in home
     assert "./trend/#" in home
     # 籌碼代理標示由資料決定
