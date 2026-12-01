@@ -121,7 +121,8 @@ def apply_three_day_hold(rows, asof):
         last = max(dates) if dates else None
         obs = parse_date(extra.get("obs_date")) or parse_date(row.get("data_date"))
         raw = row.get("status")
-        kind = period_kind(row.get("signal"))
+        # 列可自帶 hold_kind（第 8 項 QLD（日K）列＝"daily"，使用者指定 2026-12-01）；沒帶的列照項目分類。
+        kind = extra.get("hold_kind") or period_kind(row.get("signal"))
         if "trigger_dates" not in extra:
             extra["trigger_dates"] = [d.isoformat() for d in sorted(dates)]
         if kind == "turn":
