@@ -97,7 +97,7 @@ def test_homepage_nav_grouped():
     tools = _group_nav(home, "工具與研究")
     assert [m.group(1) for m in re.finditer(r'<a href="([^"]+)">', tools)] == [
         "./trend/scale-in/", "./trend/expectancy/", "./trend/left-side-fix/", "./yu-backtest/",
-            "./trend/crisis2008/", "./trend/cobb-2026-11-30/",
+            "./trend/crisis2008/", "./trend/crisis2008-ta/", "./trend/cobb-2026-11-30/",
     ]
     assert "分批計算" in tools and "期望值" in tools and "左側修正" in tools and "皓角回測" in tools
     assert "SOXX 回撤" in tools
