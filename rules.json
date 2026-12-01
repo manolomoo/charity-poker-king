@@ -65,7 +65,7 @@
     {
       "date": "2026-12-01",
       "version": "v3.1",
-      "reason": "使用者 2026-12-01 指定（參考使用者分享的貼文：用成交量標準差觀察底部，最顯著組合為 0050→00631L 週K、半導體→SOXL 週K、納斯達克100→QLD 日K）。不是 COBB 的規則。",
+      "reason": "依 COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）：觀察底部可用成交量標準差，歷史上較顯著的組合為 0050→00631L 週K、半導體→SOXL 週K、納斯達克100→QLD 日K；這只是多個指標之一。QLD 日K 的 4σ／2.5σ 門檻為本站自訂（該文沒寫數字），尚未回測，僅供參考。",
       "change": "只改第 8 項：新增 00631L（元大台灣50正2）週K HMV Z 與 QLD 日K HMV Z 兩列；公式、200 根長度、4σ／2.5σ 門檻同原本；QLD 日K 套週K 門檻為自訂；QLD 日K 列亮燈維持 7 個日曆天（同其他日線項），週K 列維持到下一根週K；整項仍為任一列（any）。其他 10 項與原 QLD／TQQQ／SOXL 週K 列不變。"
     }
   ],
@@ -137,7 +137,7 @@
       "5": "COBB＋自訂／使用者指定",
       "6": "COBB＋自訂／使用者指定",
       "7": "自訂／使用者指定",
-      "8": "COBB＋使用者指定（2026-12-01）",
+      "8": "COBB＋自訂（QLD 日K 門檻）",
       "9": "使用者同意（2026-11-11），自訂",
       "10": "COBB＋自訂／使用者指定",
       "11": "自訂／使用者指定"
@@ -298,7 +298,7 @@
     },
     "8": {
       "name": "QLD／TQQQ／SOXL／00631L 週爆量＋QLD 日爆量（HMV 量 Z-Score）",
-      "origin": "公式、200 週長度與分區（Extra High ≥4σ、High ≥2.5σ、Elevated ≥1σ、Low ≤−0.5σ）、🔴 只在 ≥4σ、QLD／TQQQ／SOXL 週K 三列皆為 COBB（TradingView 指標「HMV – 歷史均量標準差柱」；COBB 原本只看這三檔）；🟡 對應 High 區；00631L 週K 與 QLD 日K 兩列為使用者指定（2026-12-01），參考使用者分享的貼文（台股 0050→00631L 週K、半導體→SOXL 週K、納斯達克100→QLD 日K），不是 COBB；週K 門檻 4σ／2.5σ 直接套到 QLD 日K 是自訂",
+      "origin": "公式、200 週長度與分區（Extra High ≥4σ、High ≥2.5σ、Elevated ≥1σ、Low ≤−0.5σ）、🔴 只在 ≥4σ、QLD／TQQQ／SOXL 週K 三列皆為 COBB（TradingView 指標「HMV – 歷史均量標準差柱」；COBB 原本只看這三檔）；🟡 對應 High 區；00631L 週K 與 QLD 日K 兩列來源為 COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc；台股 0050→00631L 週K、半導體→SOXL 週K、納斯達克100→QLD 日K；這只是多個指標之一）；週K 門檻 4σ／2.5σ 直接套到 QLD 日K 是本站自訂（該文沒寫日K 數字），尚未回測，僅供參考",
       "targets": [
         "QLD",
         "TQQQ",

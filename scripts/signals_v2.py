@@ -327,17 +327,20 @@ def sig9_v2(row, completed_daily, weekly, MKT, yf_src, P):
     return rows
 
 # ---------- 8. 槓桿 ETF 爆量（v2：COBB 的 HMV 週量 Z-Score；v3.1 加 00631L 週K、QLD 日K）----------
-# QLD／TQQQ／SOXL 週K＝COBB。00631L 週K 與 QLD 日K＝使用者指定（2026-12-01），參考使用者分享的貼文，不是 COBB。
+# QLD／TQQQ／SOXL 週K＝COBB（原檢查表）。00631L 週K 與 QLD 日K＝COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。
+# QLD 日K 的 4σ／2.5σ 門檻為本站自訂（該文沒寫日K 數字），尚未回測，僅供參考。
 # 抓資料（yfinance）只在 sig8_v2；hmv_series／hmv_status／hmv_weekly_row／hmv_daily_row 都是純計算，測試可餵合成資料。
 T_00631L = ("00631L.TW", "00631L（元大台灣50正2）")
 T_QLD_DAILY = ("QLD", "QLD（日K）")
-NOTE_00631L = ("使用者指定（2026-12-01），參考使用者分享的貼文（台股 0050→00631L 週K），不是 COBB；"
+NOTE_00631L = ("來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。"
+               "該文說觀察底部可用成交量標準差，歷史上較顯著的組合含台股 0050→00631L 週K；這只是多個指標之一。"
                "公式、200 週長度與 4σ／2.5σ 門檻同 COBB 的 QLD／TQQQ／SOXL 週K。"
                "資料為 Yahoo 00631L.TW，台北時間 14:30 後才算當日收盤，週五為週末，只用已完成週。")
 UNADJ_00631L = ("2015-01-05", "價約 20 而非約 0.9、量沒有 ×22")
-NOTE_QLD_DAILY = ("使用者指定（2026-12-01），參考使用者分享的貼文（納斯達克100→QLD 日K），不是 COBB。"
+NOTE_QLD_DAILY = ("來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。"
+                  "該文說觀察底部可用成交量標準差，歷史上較顯著的組合含納斯達克100→QLD 日K；這只是多個指標之一。"
                   "公式同週K，改用日量：(日量 − SMA(日量,200)) ÷ stdev(日量,200)，母體標準差（ddof=0，同 TradingView ta.stdev），"
-                  "只用已收盤日（美東 16:15 後），排除零量日。4σ／2.5σ 是 COBB 給週K 的門檻，直接套到日K 是自訂（使用者指定 2026-12-01），尚未回測。"
+                  "只用已收盤日（美東 16:15 後），排除零量日。4σ／2.5σ 是 COBB 給週K 的門檻，該文沒寫日K 數字；直接套到日K 是本站自訂，尚未回測，僅供參考。"
                   "本列🔴維持 7 個日曆天（同其他日線項）；QLD 週K 列仍維持到下一根週K。")
 ZERO_DAYS_MAX = 12  # 註記最多列幾個零量日
 
@@ -362,7 +365,7 @@ def hmv_status(z, p):
 def hmv_threshold(p, daily=False):
     if daily:
         return (f"日量 Z ≥ {p['extra_high']}σ（Extra High）；接近：≥ {p['high']}σ（High）。"
-                "週K 門檻直接套到日K，屬自訂（使用者指定 2026-12-01）")
+                "週K 門檻直接套到日K，屬本站自訂（該文沒寫日K 數字），尚未回測，僅供參考")
     return f"週量 Z ≥ {p['extra_high']}σ（Extra High）；接近：≥ {p['high']}σ（High）"
 
 def _naive_splits(splits):
@@ -435,7 +438,7 @@ def hmv_weekly_row(row, target, w, p, src, splits=None, daily_volume=None, unadj
              last4=[(i.strftime("%Y-%m-%d"), round(float(v), 2)) for i, v in last4.items()]))
 
 def hmv_daily_row(row, target, v, p, src, splits=None, note_head=NOTE_QLD_DAILY):
-    """一列日K HMV（使用者指定 2026-12-01，不碰網路）。v＝已收盤日的日量；零量日排除。
+    """一列日K HMV（COBB Threads 貼文指定看 QLD 日K；不碰網路）。v＝已收盤日的日量；零量日排除。
     extra.hold_kind='daily'：hold.py 對這列用日線 7 個日曆天維持（第 8 項其他列仍是週K）。"""
     n = p["length"]; thr = hmv_threshold(p, daily=True)
     v = v.astype(float); v = v[v > 0]
@@ -463,7 +466,7 @@ def hmv_daily_row(row, target, v, p, src, splits=None, note_head=NOTE_QLD_DAILY)
 
 def sig8_v2(row, completed_daily, weekly, yf_src, P):
     """週K 列：stdbar = (週量 − SMA(週量,200)) ÷ stdev(週量,200)，stdev 為母體標準差（同 TradingView ta.stdev），只用已完成週。
-    QLD／TQQQ／SOXL＝COBB；00631L＝使用者指定（2026-12-01）。QLD（日K）＝使用者指定（2026-12-01），同公式改用日量。
+    QLD／TQQQ／SOXL 週K＝COBB（原檢查表）；00631L 週K 與 QLD（日K）＝COBB Threads 貼文（https://www.threads.com/share/BAcf_w5ryc）。QLD（日K）同公式改用日量；4σ／2.5σ 門檻為本站自訂，尚未回測，僅供參考。
     列順序：QLD、TQQQ、SOXL、00631L、QLD（日K）。每列各自 try，失敗只讓那一列變 ❔。"""
     import yfinance as yf
     p = P("8"); rows = []

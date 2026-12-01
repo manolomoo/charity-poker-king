@@ -1,6 +1,6 @@
 """第 8 項 HMV 量 Z（規則 v3.1）：純計算、週K／日K 列、QLD 日K 列的 7 天維持。不碰網路。
 
-QLD／TQQQ／SOXL 週K＝COBB；00631L 週K 與 QLD 日K＝使用者指定（2026-12-01），參考使用者分享的貼文。
+QLD／TQQQ／SOXL 週K＝COBB（原檢查表）；00631L 週K 與 QLD 日K＝COBB Threads 貼文（https://www.threads.com/share/BAcf_w5ryc）。QLD 日K 的 4σ／2.5σ 門檻為本站自訂，尚未回測，僅供參考。
 """
 from __future__ import annotations
 
@@ -137,7 +137,8 @@ def test_00631l_note_lists_split_zero_days_and_unadjusted_history():
     assert "200 週視窗內 Yahoo 有 5 個零量交易日：" + "、".join(zeros) in note
     assert "2016-01-04" not in note
     assert "Yahoo 2015-01-05 之前的列沒有做拆股調整" in note and "不影響目前的 Z" in note
-    assert "使用者指定（2026-12-01）" in note and "不是 COBB" in note
+    assert "https://www.threads.com/share/BAcf_w5ryc" in note and "cobbmemo_invest" in note
+    assert "00631L" in note and "不是 COBB" not in note
     assert spl.index.tz is not None  # 不改呼叫端的 splits
     assert "hold_kind" not in r["extra"]
 
@@ -190,8 +191,9 @@ def test_daily_row_extra_hold_kind_red_dates_and_obs_date():
     assert f"最新交易日（{v.index[-1].strftime('%m/%d')}）量 " in r["value"]
     assert f"近 20 個交易日最高 Z +6.00σ（{v.index[spike].strftime('%m/%d')}，Extra High）" in r["value"]
     assert "200 日均量" in r["value"]
-    assert "自訂" in r["threshold"] and "使用者指定 2026-12-01" in r["threshold"]
-    assert "使用者指定（2026-12-01）" in r["note"] and "不是 COBB" in r["note"]
+    assert "自訂" in r["threshold"] and "尚未回測" in r["threshold"] and "僅供參考" in r["threshold"]
+    assert "https://www.threads.com/share/BAcf_w5ryc" in r["note"] and "cobbmemo_invest" in r["note"]
+    assert "僅供參考" in r["note"] and "尚未回測" in r["note"] and "不是 COBB" not in r["note"]
 
 
 def test_daily_row_built_from_data_is_held_red_for_7_days():
@@ -294,7 +296,10 @@ def test_rules_v31_item8_config():
     assert s8["targets"] == ["QLD", "TQQQ", "SOXL", "00631L", "QLD（日K）"]
     assert s8["params"] == {"length": 200, "extra_high": 4.0, "high": 2.5, "elevated": 1.0, "low": -0.5}
     assert s8["aggregation"] == "any"
-    assert "使用者指定（2026-12-01）" in s8["origin"] and "不是 COBB" in s8["origin"]
+    assert "https://www.threads.com/share/BAcf_w5ryc" in s8["origin"] and "cobbmemo_invest" in s8["origin"]
+    assert "本站自訂" in s8["origin"] and "尚未回測" in s8["origin"] and "僅供參考" in s8["origin"]
+    assert "不是 COBB" not in s8["origin"]
+    assert rules["presentation"]["source_tags"]["8"] == "COBB＋自訂（QLD 日K 門檻）"
     assert rules["presentation"]["hold_labels"]["8"] == "亮燈維持：週K 到下一根週K；QLD 日K 7 天"
 
 
