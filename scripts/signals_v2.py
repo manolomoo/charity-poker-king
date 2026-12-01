@@ -372,6 +372,10 @@ def _naive_splits(splits):
     if len(spl) and getattr(spl.index, "tz", None) is not None: spl.index = spl.index.tz_localize(None)
     return spl
 
+def _spl_upto(spl, last):
+    """只留最新已完成那根（含當天）以前的拆股；之後的（盤中、未完成）不寫進註記。"""
+    return spl[spl.index < last + pd.Timedelta(days=1)] if len(spl) else spl
+
 def _split_note(spl, win_start, unit):
     sp_in = spl[spl.index >= win_start] if len(spl) else spl
     if len(sp_in):
@@ -399,21 +403,26 @@ def _unadjusted_note(w, n, cut, detail):
     return (head + f"目前 200 週視窗（自 {w.index[-n].strftime('%Y-%m-%d')} 當週起）不含這段，不影響目前的 Z；"
             f"只影響約到 {w.index[last].strftime('%Y-%m-%d')} 當週為止的舊 Z（早期 red_dates 可能因此失真）。")
 
-def hmv_weekly_row(row, target, w, p, src, splits=None, daily_volume=None, unadjusted=None, note_head=""):
+def hmv_weekly_row(row, target, w, p, src, splits=None, daily_volume=None, unadjusted=None, note_head="", unk_extra=None):
     """一列週K HMV（不碰網路）。w＝已完成週的週量（index＝週五）；整週為 0 的週排除。
     splits＝yf.Ticker(tk).splits；daily_volume（00631L 用）＝日量，列出 200 週視窗內的零量交易日；
     unadjusted＝(日期, 說明)：Yahoo 該日之前沒做拆股調整（00631L 用）。"""
     n = p["length"]; thr = hmv_threshold(p)
     w = w.astype(float); w = w[w > 0]
     if len(w) < n:
-        return row("8", target, f"已完成週僅 {len(w)} 根，不足 {n} 根，無法計算", thr, UNK, w.index[-1].strftime("%Y-%m-%d") if len(w) else None, src, note_head + "週數不足 200。")
+        return row("8", target, f"已完成週僅 {len(w)} 根，不足 {n} 根，無法計算", thr, UNK, w.index[-1].strftime("%Y-%m-%d") if len(w) else None, src, note_head + "週數不足 200。", unk_extra)
     m, sd, z = hmv_series(w, n)
+    if not np.isfinite(z.iloc[-1]):   # 200 週量完全相同（σ＝0）等退化情況：不硬給 Z
+        return row("8", target, f"最新週 Z 無法計算（200 週標準差為 {sd.iloc[-1]}）", thr, UNK, w.index[-1].strftime("%Y-%m-%d"), src, note_head + "Z 不是有限值。", unk_extra)
     zl = z.iloc[-1]; last4 = z.iloc[-4:]; zmax, zmax_d = last4.max(), last4.idxmax()
     st = hmv_status(zl, p)
     obs8 = w.index[-1].strftime("%Y-%m-%d")
     red_dates = [i.strftime("%Y-%m-%d") for i, v in z.dropna().items() if v >= p["extra_high"]]
     win_start = w.index[-n]
-    note = (note_head + "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。" + _split_note(_naive_splits(splits), win_start, "週")
+    spl = _naive_splits(splits)
+    if daily_volume is not None:   # 00631L：視窗＝最舊那週的週六起到最新已完成週五止（舊三列維持原本口徑）
+        spl = spl[(spl.index >= win_start - pd.Timedelta(days=6)) & (spl.index <= w.index[-1] + pd.Timedelta(days=1))] if len(spl) else spl
+    note = (note_head + "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。" + _split_note(spl, win_start - pd.Timedelta(days=6) if daily_volume is not None else win_start, "週")
             + f"共 {len(w)} 根已完成週。")
     if daily_volume is not None:   # 週K 標籤是週五；最舊那週從前一個週六算起
         note += _zero_days_note(daily_volume, win_start - pd.Timedelta(days=6), w.index[-1])
@@ -435,10 +444,13 @@ def hmv_daily_row(row, target, v, p, src, splits=None, note_head=NOTE_QLD_DAILY)
         return row("8", target, f"已收盤交易日僅 {len(v)} 天，不足 {n} 天，無法計算", thr, UNK, v.index[-1].strftime("%Y-%m-%d") if len(v) else None, src,
                    note_head + f"交易日數不足 {n}。", dict(hold_kind="daily", red_dates=[], days=len(v)))
     m, sd, z = hmv_series(v, n)
+    if not np.isfinite(z.iloc[-1]):   # σ＝0 等退化情況：不硬給 Z
+        return row("8", target, f"最新交易日 Z 無法計算（200 日標準差為 {sd.iloc[-1]}）", thr, UNK, v.index[-1].strftime("%Y-%m-%d"), src,
+                   note_head + "Z 不是有限值。", dict(hold_kind="daily", red_dates=[], days=len(v)))
     zl = z.iloc[-1]; last20 = z.iloc[-20:]; zmax, zmax_d = last20.max(), last20.idxmax()
     obs = v.index[-1].strftime("%Y-%m-%d")
     red_dates = [i.strftime("%Y-%m-%d") for i, x in z.dropna().items() if x >= p["extra_high"]]
-    note = (note_head + "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。" + _split_note(_naive_splits(splits), v.index[-n], "個交易日")
+    note = (note_head + "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。" + _split_note(_spl_upto(_naive_splits(splits), v.index[-1]), v.index[-n], "個交易日")
             + f"共 {len(v)} 個交易日（零量日已排除）。")
     val = (f"最新交易日（{v.index[-1].strftime('%m/%d')}）量 {v.iloc[-1]/1e6:,.1f}M 股；Z = {zl:+.2f}σ（{hmv_zone(zl, p)}）；"
            f"200 日均量 {m.iloc[-1]/1e6:,.1f}M、σ {sd.iloc[-1]/1e6:,.1f}M；"
@@ -469,13 +481,14 @@ def sig8_v2(row, completed_daily, weekly, yf_src, P):
     try:
         d = completed_daily(tk, TPE, (14, 30))
         rows.append(hmv_weekly_row(row, target, weekly(d, TPE)["Volume"], p, [yf_src(tk)], splits(tk),
-                                   daily_volume=d["Volume"], unadjusted=UNADJ_00631L, note_head=NOTE_00631L))
+                                   daily_volume=d["Volume"], unadjusted=UNADJ_00631L, note_head=NOTE_00631L, unk_extra=dict(red_dates=[])))
     except Exception as e:
-        rows.append(row("8", target, None, hmv_threshold(p), UNK, None, [yf_src(tk)], f"失敗：{e}"))
+        # 給空的 red_dates：避免 hold.py 拿整項的 history.jsonl 紅燈日補到這列
+        rows.append(row("8", target, None, hmv_threshold(p), UNK, None, [yf_src(tk)], f"失敗：{e}", dict(red_dates=[])))
     tk, target = T_QLD_DAILY
     try:
         d = completed_daily(tk, NY, (16, 15))
         rows.append(hmv_daily_row(row, target, d["Volume"], p, [yf_src(tk)], splits(tk)))
     except Exception as e:
-        rows.append(row("8", target, None, hmv_threshold(p, daily=True), UNK, None, [yf_src(tk)], f"失敗：{e}"))
+        rows.append(row("8", target, None, hmv_threshold(p, daily=True), UNK, None, [yf_src(tk)], f"失敗：{e}", dict(hold_kind="daily", red_dates=[])))
     return rows

@@ -296,3 +296,54 @@ def test_rules_v31_item8_config():
     assert s8["aggregation"] == "any"
     assert "使用者指定（2026-12-01）" in s8["origin"] and "不是 COBB" in s8["origin"]
     assert rules["presentation"]["hold_labels"]["8"] == "亮燈維持：週K 到下一根週K；QLD 日K 7 天"
+
+
+# ---------- 審查後補（σ＝0、失敗列不吃整項歷史、00631L 視窗邊界、台北週K）----------
+
+def test_constant_volume_is_unknown_not_white():
+    w = pd.Series(1e6, index=pd.date_range("2015-01-09", periods=N + 5, freq="W-FRI"))
+    r = V.hmv_weekly_row(R.row, "X", w, P8, SRC, unk_extra=dict(red_dates=[]))
+    assert r["status"] == UNK and "nan" not in (r["value"] or "").lower()
+    d = pd.Series(1e6, index=pd.bdate_range("2020-01-01", periods=N + 5))
+    r2 = V.hmv_daily_row(R.row, "QLD（日K）", d, P8, SRC)
+    assert r2["status"] == UNK and r2["extra"]["hold_kind"] == "daily" and r2["extra"]["red_dates"] == []
+
+
+def test_failed_new_rows_do_not_inherit_item8_history(monkeypatch):
+    def completed_daily(tk, tz, hm):
+        raise RuntimeError("down")
+
+    class Ticker:
+        def __init__(self, tk):
+            self.splits = pd.Series(dtype=float)
+
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=Ticker))
+    monkeypatch.setattr("hold._history_red_dates", lambda s: ["2026-11-30"])
+    rows = V.sig8_v2(R.row, completed_daily, lambda d, tz: d, R.yf_src, R.P)
+    apply_three_day_hold(rows, ASOF)
+    by = {r["target"]: r for r in rows}
+    for t in ("00631L（元大台灣50正2）", "QLD（日K）"):
+        assert by[t]["status"] == UNK
+        assert by[t]["extra"]["trigger_dates"] == []
+    assert by["QLD（日K）"]["extra"]["last_trigger_info"]["mode"] == "daily"
+
+
+def test_00631l_split_midweek_in_oldest_week_is_noted():
+    w = _vol(N, start="2026-03-27", freq="W-FRI")       # 最舊那週的週五＝2026-03-27
+    spl = pd.Series([22.0], index=pd.DatetimeIndex(["2026-03-25"]))  # 同一週的週三
+    dv = pd.Series(1.0, index=pd.bdate_range("2026-03-21", w.index[-1]))
+    r = V.hmv_weekly_row(R.row, "00631L（元大台灣50正2）", w, P8, SRC, spl, daily_volume=dv)
+    assert "2026-03-25" in r["note"] and "⚠️200 週視窗內有拆" in r["note"]
+
+
+def test_00631l_weekly_uses_taipei_today(monkeypatch):
+    """weekly(d, TPE) 以台北今天判斷週五是否已完成（不是美東）。"""
+    class FakeDT(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return dt.datetime(2026, 11, 28, 0, 30, tzinfo=TPE).astimezone(tz)  # 台北週六 00:30＝美東週五 11:30
+    monkeypatch.setattr(R.dt, "datetime", FakeDT)
+    idx = pd.bdate_range("2026-11-16", "2026-11-27")
+    d = pd.DataFrame({"Open": 1.0, "High": 1.0, "Low": 1.0, "Close": 1.0, "Volume": 1.0}, index=idx)
+    assert R.weekly(d, TPE).index[-1] == pd.Timestamp("2026-11-27")
+    assert R.weekly(d, NY).index[-1] == pd.Timestamp("2026-11-20")
