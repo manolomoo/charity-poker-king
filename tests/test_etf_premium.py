@@ -147,8 +147,9 @@ def test_home_has_block_between_lights_and_idx():
     h = _home()
     assert 'id="etf-premium"' in h
     assert h.find('id="lights"') < h.find('id="etf-premium"') < h.find('aria-label="指數走勢"') < h.find('id="idx"')
-    # 既有順序不變
-    assert h.find('id="idx"') < h.find('id="home-nav"') < h.find('id="pe-charts"') < h.find("<footer>")
+    # 首頁目錄在標題（header）與燈號之間；走勢圖之後仍是估值圖、頁腳
+    assert 0 < h.find("</header>") < h.find('id="home-nav"') < h.find('id="lights"')
+    assert h.find('id="idx"') < h.find('id="pe-charts"') < h.find("<footer>")
 
 
 def test_home_js_codes_labels_and_sources():

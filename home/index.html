@@ -89,30 +89,51 @@ section{margin-top:28px}
 .legend span{display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
 .legend i{display:inline-block; width:14px; height:0; border-top:2px solid}
 .legend i.d{border-top-style:dashed}
+/* 圖下方的均線點位（月線／季線／年線）：每項前面是跟線同色的短線；一項不拆開，太窄就整項換行 */
+.iblk .malv{display:flex; flex-wrap:wrap; gap:0 14px; margin:4px 0 0; padding:0 2px; color:var(--mute); font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums}
+.iblk .malv span{white-space:nowrap}
+.iblk .malv i{display:inline-block; width:10px; height:0; margin:0 4px 0 0; border-top:2px solid; vertical-align:middle}
 
 
-/* 教學段落晶片：樣式跟 /trend/ta-book/ 導覽列同一套（深色版） */
-.book-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 0;margin:20px 0 0}
-.book-nav a{
-  display:inline-block;padding:5px 13px;border:1px solid #3a4864;border-radius:999px;
-  background:var(--card);color:var(--head);text-decoration:none;font-size:14px;line-height:1.6;white-space:nowrap;
+/* 首頁目錄：標題正下方一張卡片，三組之間細線分隔。
+   晶片在任何寬度都自動換行，不做左右滑；晶片配色沿用 /trend/ta-book/ 導覽列（深色版）。
+   本頁的 .book-nav 全在 .home-nav 裡，規則都寫在 .home-nav 底下。 */
+.home-nav{
+  margin:20px 0 32px; padding:0 14px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
 }
-.book-nav a:hover,.book-nav a:focus-visible{background:#a9c1f5;border-color:#a9c1f5;color:#0f1724}
-
-.home-nav{margin:16px 0 0}
-.nav-group + .nav-group{margin-top:10px}
-.nav-group-label{margin:0;padding:0 2px;color:var(--mute);font-size:12px;letter-spacing:.06em;line-height:1.4}
-.home-nav .book-nav{margin:4px 0 0;padding:6px 0 0}
-.ta-chapters{margin:6px 0 0}
-.ta-chapters summary{
-  cursor:pointer;color:var(--mute);font-size:13px;line-height:1.5;
-  padding:2px 2px;list-style:none;display:inline-flex;align-items:center;gap:4px;
-  user-select:none;
+.home-nav .nav-group{padding:12px 0 14px; min-width:0}
+.home-nav .nav-group + .nav-group{border-top:1px solid var(--line)}
+.home-nav .nav-group-label{
+  display:flex; align-items:center; gap:8px; margin:0;
+  color:var(--mute); font-size:13px; font-weight:700; letter-spacing:.08em; line-height:1.5;
 }
-.ta-chapters summary::-webkit-details-marker{display:none}
-.ta-chapters summary::after{content:"▸";font-size:11px}
-.ta-chapters[open] summary::after{content:"▾"}
-.ta-chapters summary:hover,.ta-chapters summary:focus-visible{color:var(--head)}
+.home-nav .nav-group-label::before{
+  content:""; flex:0 0 auto; width:3px; height:1em; border-radius:2px; background:var(--accent);
+}
+.home-nav .book-nav{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0; padding:0; min-width:0}
+.home-nav .book-nav a{
+  flex:0 0 auto; max-width:100%; min-height:38px; padding:6px 14px;
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  border:1px solid #3a4864; border-radius:999px; background:rgba(15,23,36,.45);
+  color:var(--head); font-size:14px; line-height:1.35;
+  transition:background-color .15s, border-color .15s, color .15s;
+}
+/* 展開的教學章節是下一層，字略小略淡；hover 規則要放在這條之後才蓋得過顏色 */
+.home-nav .ta-chapters .book-nav a{min-height:36px; padding:5px 13px; font-size:13px; color:var(--text)}
+.home-nav .book-nav a:hover,.home-nav .book-nav a:focus-visible{background:#a9c1f5; border-color:#a9c1f5; color:#0f1724}
+.home-nav .ta-chapters{margin:6px 0 0}
+.home-nav .ta-chapters summary{
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 6px; margin-left:-6px;
+  border-radius:8px; color:var(--mute); font-size:13px; line-height:1.4;
+  cursor:pointer; list-style:none; user-select:none; -webkit-user-select:none;
+}
+.home-nav .ta-chapters summary::-webkit-details-marker{display:none}
+.home-nav .ta-chapters summary::after{content:"▸"; font-size:11px}
+.home-nav .ta-chapters[open] summary::after{content:"▾"}
+.home-nav .ta-chapters summary:hover,.home-nav .ta-chapters summary:focus-visible{color:var(--head)}
+.home-nav .ta-chapters summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.home-nav .ta-chapters .book-nav{margin-top:4px}
 footer{margin-top:28px; color:var(--mute); font-size:12px}
 footer p{margin:0}
 footer .more{margin:6px 0 0; color:var(--mute)}
@@ -210,16 +231,6 @@ footer .more a:hover{color:var(--accent)}
   .etfp th,.etfp td{padding:5px 5px}
 }
 
-@media (max-width:620px){
-
-  .book-nav{
-    flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;
-    margin-left:-18px;margin-right:-18px;padding:10px 18px 4px;
-  }
-  .book-nav::-webkit-scrollbar{display:none}
-  .book-nav a{flex:0 0 auto}
-}
 @media (max-width:420px){
   .wrap{padding:24px 16px 28px}
   section{margin-top:20px}
@@ -229,13 +240,23 @@ footer .more a:hover{color:var(--accent)}
   .pat .pic{flex-basis:136px; width:136px}
   .pat .pname{font-size:14px}
   footer{margin-top:20px}
-  .book-nav{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .home-nav{margin:16px 0 26px; padding:0 12px}
+  .home-nav .nav-group{padding:10px 0 12px}
 }
 @media (min-width:640px){
   .wrap{padding:48px 24px 64px}
   .pat .pic{flex-basis:200px; width:200px}
   .pat svg .lb{font-size:18px}
   .pat .pname{font-size:16px}
+  .home-nav{margin-top:24px; padding:0 18px}
+}
+@media (min-width:760px){
+  /* 夠寬才分左右兩欄（左欄組名、右欄晶片），否則右欄太窄反而多換行 */
+  .home-nav{display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:22px; padding:0 20px}
+  .home-nav .nav-group{grid-column:1 / -1; display:grid; grid-template-columns:subgrid; align-items:start; padding:14px 0}
+  .home-nav .nav-group-label{grid-column:1; grid-row:1; min-height:38px}
+  .home-nav .nav-group > .book-nav{grid-column:2; grid-row:1; margin:0}
+  .home-nav .ta-chapters{grid-column:2; grid-row:2}
 }
 </style>
 </head>
@@ -247,49 +268,6 @@ footer .more a:hover{color:var(--accent)}
     <p class="asof"><span id="asof-lights"></span>行情截至 <span id="asof-px">2026-11-13</span></p>
     <p class="stale" id="trend-stale" role="status" hidden></p>
   </header>
-
-  <section id="lights" aria-label="燈號">
-    <p class="msg">燈號載入中…</p>
-  </section>
-
-  <section id="idxq" class="idxq" aria-label="指數報價">
-    <h2>指數報價</h2>
-    <table><tbody id="idxq-rows"></tbody></table>
-    <p class="idxq-src" id="idxq-src">…</p>
-    <h3 class="idxpe-h">本益比</h3>
-    <table class="idxpe">
-      <thead><tr><th scope="col">指數</th><th scope="col">近四季</th><th scope="col">預估 12 個月</th></tr></thead>
-      <tbody id="idxpe-rows"></tbody>
-    </table>
-    <p class="idxq-src" id="idxpe-src">…</p>
-  </section>
-
-  <section id="etf-premium" class="etfp" aria-label="ETF 溢折價">
-    <div class="etfp-head">
-      <h2>ETF 溢折價</h2>
-      <button type="button" class="etfp-refresh" id="etfp-refresh" aria-label="重新抓取本站快取，不會向證交所即時連線">更新</button>
-    </div>
-    <p class="etfp-when" id="etfp-when">載入中…</p>
-    <p class="etfp-fb" id="etfp-fb" aria-live="polite"></p>
-    <table>
-      <thead><tr><th scope="col">代號</th><th scope="col">市價</th><th scope="col">預估淨值</th><th scope="col">溢折價</th></tr></thead>
-      <tbody id="etfp-rows"></tbody>
-    </table>
-    <p class="etfp-src">臺灣證券交易所彙整各投信預估淨值；本站交易時段約每小時更新（GitHub 排程可能延遲）。</p>
-  </section>
-
-  <section aria-label="指數走勢">
-    <div class="legend" aria-hidden="true">
-      <span><i style="border-color:#f2b552"></i>20</span>
-      <span><i style="border-color:#8fa6d8"></i>50</span>
-      <span><i class="d" style="border-color:#e8edf5"></i>200</span>
-      <span><i class="d" style="border-color:#3fd0a0"></i>升勢支撐</span>
-      <span><i class="d" style="border-color:#ff7482"></i>降勢壓力</span>
-      <span><i class="d" style="border-color:#f2ab3c"></i>下降直角三角</span>
-      <span>右側橫條＝籌碼分布（估算）</span>
-    </div>
-    <div class="idx" id="idx"></div>
-  </section>
 
   <div class="home-nav" id="home-nav">
     <div class="nav-group">
@@ -326,6 +304,49 @@ footer .more a:hover{color:var(--accent)}
     </div>
   </div>
 
+  <section id="lights" aria-label="燈號">
+    <p class="msg">燈號載入中…</p>
+  </section>
+
+  <section id="idxq" class="idxq" aria-label="指數報價">
+    <h2>指數報價</h2>
+    <table><tbody id="idxq-rows"></tbody></table>
+    <p class="idxq-src" id="idxq-src">…</p>
+    <h3 class="idxpe-h">本益比</h3>
+    <table class="idxpe">
+      <thead><tr><th scope="col">指數</th><th scope="col">近四季</th><th scope="col">預估 12 個月</th></tr></thead>
+      <tbody id="idxpe-rows"></tbody>
+    </table>
+    <p class="idxq-src" id="idxpe-src">…</p>
+  </section>
+
+  <section id="etf-premium" class="etfp" aria-label="ETF 溢折價">
+    <div class="etfp-head">
+      <h2>ETF 溢折價</h2>
+      <button type="button" class="etfp-refresh" id="etfp-refresh" aria-label="重新抓取本站快取，不會向證交所即時連線">更新</button>
+    </div>
+    <p class="etfp-when" id="etfp-when">載入中…</p>
+    <p class="etfp-fb" id="etfp-fb" aria-live="polite"></p>
+    <table>
+      <thead><tr><th scope="col">代號</th><th scope="col">市價</th><th scope="col">預估淨值</th><th scope="col">溢折價</th></tr></thead>
+      <tbody id="etfp-rows"></tbody>
+    </table>
+    <p class="etfp-src">臺灣證券交易所彙整各投信預估淨值；本站交易時段約每小時更新（GitHub 排程可能延遲）。</p>
+  </section>
+
+  <section aria-label="指數走勢">
+    <div class="legend" aria-hidden="true">
+      <span><i style="border-color:#f2b552"></i>月線（20日）</span>
+      <span><i style="border-color:#8fa6d8"></i>季線（60日）</span>
+      <span><i style="border-color:#bf58fd"></i>年線（240日）</span>
+      <span><i class="d" style="border-color:#e8edf5"></i>200日線</span>
+      <span><i class="d" style="border-color:#3fd0a0"></i>升勢支撐</span>
+      <span><i class="d" style="border-color:#ff7482"></i>降勢壓力</span>
+      <span><i class="d" style="border-color:#f2ab3c"></i>下降直角三角</span>
+      <span>右側橫條＝籌碼分布（估算）</span>
+    </div>
+    <div class="idx" id="idx"></div>
+  </section>
 
   <section id="pe-charts" aria-label="Forward P/E 估值位置">
     <div class="pe-top">
@@ -1221,6 +1242,27 @@ renderTaBookNav(document.getElementById("ta-nav"), "./trend/ta-book/", {exclude:
   var WINDOW_DAYS = 183;
   var uid = 0;
 
+  // 均線（台灣慣例）：月線＝20日、季線＝60日、年線＝240日，顏色跟上面 .legend 一致。
+  // 200 日線照畫（淺色虛線），標題列「200日線下／上」才對得上圖；50 日線資料還在 data 裡，首頁不畫。
+  var MA_COLOR = { sma20:"#f2b552", sma60:"#8fa6d8", sma240:"#bf58fd", sma200:"#e8edf5" };
+  function maAt(arr,i){ return arr ? arr[i] : null; }   // 舊資料沒有 sma60／sma240 時當作沒有值
+
+  // 圖下方一行點位：月線／季線／年線最新一根（與最新收盤同一天）的值，數字格式跟圖軸一樣。
+  // 上／下＝最新收盤相對該均線（大於為上、小於為下、相等寫平）；沒有值就寫「資料不足」，不自己補算。
+  function maLevels(ch){
+    var n = (ch && ch.close) ? ch.close.length : 0;
+    if(!n) return "";
+    var last = ch.close[n-1];
+    var rows = [["月線",ch.sma20,MA_COLOR.sma20],["季線",ch.sma60,MA_COLOR.sma60],["年線",ch.sma240,MA_COLOR.sma240]];
+    return '<p class="malv">'+rows.map(function(r){
+      var v = (r[1] && r[1].length === n) ? r[1][n-1] : null;
+      var txt;
+      if(typeof v !== "number" || !isFinite(v)) txt = r[0]+" 資料不足";
+      else txt = r[0]+" "+num(v, v>=1000?0:2)+(typeof last !== "number" ? "" : (last > v ? "（上）" : (last < v ? "（下）" : "（平）")));
+      return '<span><i aria-hidden="true" style="border-color:'+r[2]+'"></i>'+esc(txt)+'</span>';
+    }).join("")+'</p>';
+  }
+
   // narrow=true 時用較窄的 viewBox（480），手機上字和K棒才不會被縮到看不見。
   function drawDaily(container, id, narrow){
     var ch=C.indices[id].chart_daily_1y;
@@ -1243,7 +1285,7 @@ renderTaBookNav(document.getElementById("ta-nav"), "./trend/ta-book/", {exclude:
     var lo=Infinity, hi=-Infinity;
     for(var i=s0;i<NA;i++){
       lo=Math.min(lo,ch.low[i]); hi=Math.max(hi,ch.high[i]);
-      [ch.sma20[i],ch.sma50[i],ch.sma200[i]].forEach(function(v){if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
+      [ch.sma20[i],maAt(ch.sma60,i),maAt(ch.sma240,i),ch.sma200[i]].forEach(function(v){if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v);}});
     }
     if(tri){ lo=Math.min(lo,tri.support); hi=Math.max(hi,tri.support); }
     var pad=(hi-lo)*0.04||1;
@@ -1276,6 +1318,7 @@ renderTaBookNav(document.getElementById("ta-nav"), "./trend/ta-book/", {exclude:
       candles += '<rect x="'+(x(k)-cw/2)+'" y="'+y1+'" width="'+cw+'" height="'+Math.max(1,y2-y1)+'" fill="'+col+'"/>';
     }
     function lineOf(arr,color,dash){
+      if(!arr) return "";
       var p=[], started=false;
       for(var q=s0;q<NA;q++){
         var v=arr[q];
@@ -1285,7 +1328,9 @@ renderTaBookNav(document.getElementById("ta-nav"), "./trend/ta-book/", {exclude:
       }
       return '<path d="'+p.join(" ")+'" fill="none" stroke="'+color+'" stroke-width="1.6" '+(dash||"")+'/>';
     }
-    var mas = lineOf(ch.sma20,"#f2b552","") + lineOf(ch.sma50,"#8fa6d8","") + lineOf(ch.sma200,"#e8edf5",'stroke-dasharray="4 3"');
+    // 200 虛線最後畫：跟年線靠很近時疊在上面，兩條都看得到
+    var mas = lineOf(ch.sma20,MA_COLOR.sma20,"") + lineOf(ch.sma60,MA_COLOR.sma60,"") + lineOf(ch.sma240,MA_COLOR.sma240,"") +
+              lineOf(ch.sma200,MA_COLOR.sma200,'stroke-dasharray="4 3"');
 
     // 趨勢線：斜率照整年資料的索引算（跟 trend 頁一樣），p1 在視窗左邊時從左緣沿同斜率畫起
     var tls="";
@@ -1437,6 +1482,7 @@ renderTaBookNav(document.getElementById("ta-nav"), "./trend/ta-book/", {exclude:
       patternRow(ix)+
       (sma20Note(ix) ? '<p class="anno">'+esc(sma20Note(ix))+'</p>' : '')+
       '<div class="chart"></div>'+
+      (hasChart ? maLevels(C.indices[id].chart_daily_1y) : '')+
       '<div class="foot"><span>'+(asof ? "截至 "+esc(asof) : "")+'</span>'+
       '<a href="./trend/#'+esc(id.toLowerCase())+'">詳情 →</a></div>';
     host.appendChild(blk);

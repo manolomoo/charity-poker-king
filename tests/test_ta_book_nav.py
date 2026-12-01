@@ -47,15 +47,16 @@ def test_homepage_has_valuation_entry():
 
 def test_homepage_has_valuation_charts():
     home = HOME.read_text(encoding="utf-8")
-    # 極簡首頁既有內容下面（晶片列之後、頁腳之前）放兩張 Forward P/E 圖
+    # 極簡首頁既有內容下面（導覽與走勢圖之後、頁腳之前）放兩張 Forward P/E 圖
     assert 'id="pe-charts"' in home
     assert 'id="pe-sox"' in home
     assert 'id="pe-ndx"' in home
     assert 'id="ta-nav"' in home
     nav_at = home.find('id="ta-nav"')
+    idx_at = home.find('id="idx"')
     pe_at = home.find('id="pe-charts"')
     foot_at = home.find("<footer>")
-    assert 0 < nav_at < pe_at < foot_at, "估值圖應在教學晶片下面、頁腳上面"
+    assert 0 < nav_at < idx_at < pe_at < foot_at, "估值圖應在導覽與走勢圖下面、頁腳上面"
     assert 'data-w="2016"' in home
     assert 'data-w="2020"' in home
     assert 'data-w="2011"' in home
@@ -103,7 +104,11 @@ def test_homepage_nav_grouped():
     assert "SOXX 回撤" in tools
     assert "Cobb：SOXX 回撤" not in tools
 
-    learn = home[home.find('id="learn-nav"'):home.find('id="pe-charts"')]
+    # 只切首頁目錄裡「學觀念」這一段（導覽在燈號之前），不要把下面整頁也切進來
+    learn_at = home.find('id="learn-nav"')
+    lights_sec = home.find('<section id="lights"')
+    assert 0 < learn_at < lights_sec
+    learn = home[learn_at:lights_sec]
     assert '<a href="./trend/ta-book/">教學首頁</a>' in learn
     assert "<details" in learn and "<summary>教學章節</summary>" in learn
     assert 'id="ta-nav"' in learn
@@ -112,15 +117,32 @@ def test_homepage_nav_grouped():
     assert "期望值" not in _group_nav(home, "學觀念")
     assert "估值" not in _group_nav(home, "學觀念")
 
-    home_at = home.find('id="home-nav"')
-    pe_at = home.find('id="pe-charts"')
+    # 導覽緊接在 header 之後（標題正下方），再來才是燈號、走勢圖、估值圖
+    header_end = home.find("</header>")
+    home_at = home.find('<div class="home-nav" id="home-nav">')
+    lights_at = home.find('id="lights"')
     idx_at = home.find('id="idx"')
-    assert 0 < idx_at < home_at < pe_at
+    pe_at = home.find('id="pe-charts"')
+    assert 0 < header_end < home_at < lights_at < idx_at < pe_at
+    assert home[header_end + len("</header>"):home_at].strip() == "", "導覽應緊接在 header 之後"
 
     footer = re.search(r"<footer>.*?</footer>", home, re.S).group(0)
     assert "僅供參考，非投資建議。" in footer
     assert "trend/stage/" not in footer
     assert "scale-in" not in footer
+
+
+def test_homepage_nav_wraps_instead_of_scrolling():
+    """首頁目錄在手機（含 390px）要換行，不能退回只能左右滑、長連結被切掉的晶片列。"""
+    home = HOME.read_text(encoding="utf-8")
+    css = home[home.find("<style>"):home.find("</style>")]
+    rules = re.findall(r"([^{}]*book-nav[^{}]*)\{([^{}]*)\}", css)
+    assert rules, "找不到 .book-nav 樣式"
+    for sel, body in rules:
+        decl = body.replace(" ", "")
+        assert "flex-wrap:nowrap" not in decl, sel.strip()
+        assert "overflow-x:auto" not in decl and "overflow-x:scroll" not in decl, sel.strip()
+    assert any("flex-wrap:wrap" in body.replace(" ", "") for _, body in rules)
 
 
 if __name__ == "__main__":
@@ -130,4 +152,5 @@ if __name__ == "__main__":
     test_homepage_has_valuation_charts()
     test_expected_labels_in_order()
     test_homepage_nav_grouped()
+    test_homepage_nav_wraps_instead_of_scrolling()
     print("ok", " / ".join(label for _, label in load_nav_items()))
