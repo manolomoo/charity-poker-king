@@ -3,6 +3,8 @@
 日線（第 1、2、5、6、7 項）：🔴 從最後一次符合條件的資料日起算，含當日共 7 個日曆天。
 第 9 項是轉折燈，10 個交易日的窗口自己算，不再疊這 7 天。
 週線（第 3、4、8 項）：燈號就是最新一根已完成週K，維持到下一根週K。
+第 8 項的 QLD（日K）列（來源為 COBB Threads 貼文；本列 7 日維持為使用者指定 2026-12-01）在 extra.hold_kind='daily'，改走上面的日線 7 天；
+第 8 項其他週K 列不變。列上有 hold_kind 才會覆蓋 period_kind。
 月線（第 10、11 項）：維持到下一期資料發布。
 """
 import datetime as dt, json, os
@@ -121,7 +123,8 @@ def apply_three_day_hold(rows, asof):
         last = max(dates) if dates else None
         obs = parse_date(extra.get("obs_date")) or parse_date(row.get("data_date"))
         raw = row.get("status")
-        kind = period_kind(row.get("signal"))
+        # 列可自帶 hold_kind（第 8 項 QLD（日K）列＝"daily"，7 日維持為使用者指定 2026-12-01）；沒帶的列照項目分類。
+        kind = extra.get("hold_kind") or period_kind(row.get("signal"))
         if "trigger_dates" not in extra:
             extra["trigger_dates"] = [d.isoformat() for d in sorted(dates)]
         if kind == "turn":
