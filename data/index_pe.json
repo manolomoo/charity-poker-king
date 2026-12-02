@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-02T07:42:19+08:00",
+  "fetched_at": "2026-12-02T10:50:36+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數：History of Market（CC BY 4.0）；加權：證交所個股本益比以市值加權自算（非官方大盤本益比）。近四季＝trailing，預估＝未來 12 個月 forward，兩者口徑不同不可直接相比。台指期不適用；沒有可靠來源的格子顯示「—」。",
@@ -8,14 +8,14 @@
       "key": "SPX",
       "name": "S&P 500",
       "trailing": {
-        "value": 24.5,
-        "asof": "2026-12-01",
+        "value": 24.44,
+        "asof": "2026-12-02",
         "source": "historyofmarket.com",
         "method": "成分股市值加權，近四季 EPS"
       },
       "forward": {
-        "value": 17.36,
-        "asof": "2026-11-30",
+        "value": 17.45,
+        "asof": "2026-12-01",
         "source": "historyofmarket.com",
         "method": "12 個月預估，FY1/FY2 共識混合"
       }
@@ -24,14 +24,14 @@
       "key": "NDX",
       "name": "Nasdaq 100",
       "trailing": {
-        "value": 23.34,
-        "asof": "2026-12-01",
+        "value": 23.38,
+        "asof": "2026-12-02",
         "source": "historyofmarket.com",
         "method": "成分股市值加權，近四季 EPS"
       },
       "forward": {
-        "value": 18.43,
-        "asof": "2026-11-30",
+        "value": 18.6,
+        "asof": "2026-12-01",
         "source": "historyofmarket.com",
         "method": "12 個月預估，FY1/FY2 共識混合"
       }
@@ -41,8 +41,8 @@
       "name": "費半",
       "trailing": null,
       "forward": {
-        "value": 13.21,
-        "asof": "2026-11-30",
+        "value": 13.75,
+        "asof": "2026-12-01",
         "source": "historyofmarket.com",
         "method": "12 個月預估，FY1/FY2 共識混合"
       }
