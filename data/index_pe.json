@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-03T01:43:56+08:00",
+  "fetched_at": "2026-12-03T06:40:41+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數：History of Market（CC BY 4.0）；加權：證交所個股本益比以市值加權自算（非官方大盤本益比）。近四季＝trailing，預估＝未來 12 個月 forward，兩者口徑不同不可直接相比。台指期不適用；沒有可靠來源的格子顯示「—」。",
@@ -51,8 +51,8 @@
       "key": "TWII",
       "name": "加權指數",
       "trailing": {
-        "value": 19.7,
-        "asof": "2026-12-01",
+        "value": 19.56,
+        "asof": "2026-12-02",
         "source": "TWSE OpenAPI",
         "method": "證交所個股本益比（近四季）市值加權，本站自算、排除虧損股",
         "coverage_pct": 98.9,
