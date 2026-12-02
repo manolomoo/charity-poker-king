@@ -2,10 +2,12 @@
   "schema": "bottom-signals/v1",
   "site": "慈善撲克王",
   "rules_version": "v3.1",
-  "run_date": "2026-12-02",
-  "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
-  "previous_run": "2026-12-02 20:21 (台北時間 UTC+8)",
-  "changes_vs_previous": "與上次相比，整項燈號沒有變化",
+  "run_date": "2026-12-03",
+  "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
+  "previous_run": "2026-12-02 20:39 (台北時間 UTC+8)",
+  "changes_vs_previous": [
+    "第2項 CNN 恐懼貪婪指數：🔴 → ⚪"
+  ],
   "stale_rows": [],
   "summary": {
     "1": {
@@ -17,8 +19,8 @@
     },
     "2": {
       "name": "CNN 恐懼貪婪指數",
-      "status": "🔴",
-      "status_label": "已觸發",
+      "status": "⚪",
+      "status_label": "未觸發",
       "aggregation": "single",
       "by_market": null
     },
@@ -145,7 +147,7 @@
         "signal": "7",
         "name": "台股融資餘額降至低檔",
         "first": "2026-11-06",
-        "latest": "2026-12-01",
+        "latest": "2026-12-02",
         "ndx_dd": -13.6
       },
       {
@@ -190,7 +192,7 @@
       "sources": [
         "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "以官方每日流通股數變動×NAV 推算；SSGA 檔案約延遲 1 個交易日。",
       "asof": "2026-12-01",
       "extra": {
@@ -2351,7 +2353,7 @@
         "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239705&component=fundDownload&userType=individual",
         "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "以 iShares 官方 fundDownload JSON 的每日流通股數 × NAV 推算；資料截至 2026-12-01。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-12-01",
       "extra": {
@@ -5429,7 +5431,7 @@
         "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ?idType=ticker&productType=ETF&variationType=fundDetails",
         "https://www.invesco.com/qqq-etf/en/about.html"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "以 Invesco 官方每日 NAV 與總資產（TNA÷NAV，四捨五入為整數股）推算流通股數再 × NAV；資料截至 2026-12-01。fundDetails 當日官方流通股數 696,400,000（2026-12-01）與 TNA÷NAV 推算值一致。",
       "asof": "2026-12-01",
       "extra": {
@@ -6008,7 +6010,7 @@
         "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/fundhistoprices/",
         "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "以 VanEck 官方 fundhistoprices 每日 NAV 與 AUM 推算流通股數（四捨五入為整數股）再 × NAV；資料截至 2026-12-01。",
       "asof": "2026-12-01",
       "extra": {
@@ -8070,21 +8072,21 @@
     {
       "signal": "2",
       "target": "CNN 恐懼貪婪指數",
-      "value": "最後觸發日：2026-11-26（7 天內有效，至 2026-12-02）｜目前數值：最新收盤日 30.8（12/01；盤中 30.8）；回檔區間自 2026-10-06（NDX 52 週收盤高點）起，區間最低 11.0（11/24）；符合位置且 <25 的日子：11/02 19.4、11/05 20.0、11/06 24.4、11/19 15.9、11/20 18.6、11/23 14.9、11/24 11.0、11/25 20.9、11/26 21.3；NDX 目前回落 -11.9%",
+      "value": "最新收盤日 32.5（12/01；盤中 32.5）；回檔區間自 2026-10-06（NDX 52 週收盤高點）起，區間最低 11.0（11/24）；符合位置且 <25 的日子：11/02 19.4、11/05 20.0、11/06 24.4、11/19 15.9、11/20 18.6、11/23 14.9、11/24 11.0、11/25 20.9、11/26 21.3；NDX 目前回落 -11.9%",
       "threshold": "NDX 回檔區間內（自 52 週收盤新高起、當天 NDX 回落 ≥10%）任一已收盤日 < 25",
-      "status": "🔴",
-      "status_label": "已觸發",
+      "status": "⚪",
+      "status_label": "未觸發",
       "data_date": "2026-12-01",
       "sources": [
         "https://edition.cnn.com/markets/fear-and-greed",
-        "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2025-10-28"
+        "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2025-10-29"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
-      "note": "v2.2：當天在對的位置且 <25 才算觸發；不再維持到 NDX 創新高。CNN 未公開 API，結構可能變動；日值取每日最後一筆，已收盤日才計入。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
+      "note": "v2.2：當天在對的位置且 <25 才算觸發；不再維持到 NDX 創新高。CNN 未公開 API，結構可能變動；日值取每日最後一筆，已收盤日才計入。",
       "asof": "2026-12-01",
       "extra": {
-        "score_live": 30.8,
-        "last_close": 30.8,
+        "score_live": 32.5142857142857,
+        "last_close": 32.4571428571429,
         "last_date": "2026-12-01",
         "episode_start": "2026-10-06",
         "window_min": 10.9613019891501,
@@ -8119,19 +8121,9 @@
         ],
         "last_trigger_info": {
           "date": "2026-11-26",
-          "within_hold": true,
-          "phrase": "仍在維持內，至 2026-12-02",
+          "within_hold": false,
+          "phrase": "已超過維持",
           "mode": "daily"
-        },
-        "hold": {
-          "mode": "daily",
-          "last_trigger": "2026-11-26",
-          "valid_through": "2026-12-02",
-          "days": 7,
-          "text": "最後觸發日：2026-11-26（7 天內有效，至 2026-12-02）",
-          "current": false,
-          "held": true,
-          "label": "使用者指定（2026-11-11）"
         }
       }
     },
@@ -8146,7 +8138,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ETWII/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8239,7 +8231,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ENDX/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8328,7 +8320,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ESOX/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8430,7 +8422,7 @@
         "https://historyofmarket.com/nasdaq/ndx-forward-pe/",
         "https://historyofmarket.com/api/ndx/forward-pe.json"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，506 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-11-27",
       "extra": {
@@ -8481,7 +8473,7 @@
         "https://historyofmarket.com/zh-tw/semi/semi-fwdpe/",
         "https://historyofmarket.com/api/sectors/forward-pe.json"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，506 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-11-27",
       "extra": {
@@ -8531,7 +8523,7 @@
         "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
         "https://fred.stlouisfed.org/series/VIXCLS"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "門檻為 COBB 標準（VIX >30 恐慌、>40 極度恐慌；VXN >35 恐慌、>45 極度恐慌）。當天要在對的位置，盤中最高才算觸發。v2.2 起不再維持到 NDX 創新高。COBB 提醒：恐慌指數低不代表高點；高檔只是抄底分批布局的訊號之一。",
       "asof": "2026-12-01",
       "extra": {
@@ -8578,7 +8570,7 @@
         "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
         "https://fred.stlouisfed.org/series/VXNCLS"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "門檻為 COBB 標準（VIX >30 恐慌、>40 極度恐慌；VXN >35 恐慌、>45 極度恐慌）。當天要在對的位置，盤中最高才算觸發。v2.2 起不再維持到 NDX 創新高。COBB 提醒：恐慌指數低不代表高點；高檔只是抄底分批布局的訊號之一。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-12-01",
       "extra": {
@@ -8636,30 +8628,26 @@
     {
       "signal": "6",
       "target": "大盤融資維持率（扣除ETF，自算對照值）",
-      "value": "147.08%；近5日 11/25 127.04%、11/26 136.29%、11/27 134.53%、11/30 142.51%、12/01 147.08%；近20日最低 121.48%（11/20）；另一口徑（只排ETF）161.14%",
+      "value": "143.78%；近5日 11/26 136.29%、11/27 134.53%、11/30 142.51%、12/01 147.08%、12/02 143.78%；近20日最低 121.48%（11/20）；另一口徑（只排ETF）157.44%",
       "threshold": "< 130%（接近：130–140%）",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-01",
+      "data_date": "2026-12-02",
       "sources": [
         "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex",
         "https://www.twse.com.tw/zh/trading/margin/mi-margn.html",
         "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "自算對照值，標準以玩股網「扣除ETF資券進出行情」為準（玩股網頁面有 Cloudflare 驗證，程式無法讀取）。口徑＝窄口徑：分子只計上市本國普通股（排除 ETF／ETN／受益憑證／特別股、-KY／DR、當日停資 X）；公式 Σ(融資餘額張數×1000×收盤價) ÷ 證交所公布上市融資金額 ×100%；分母為官方總額（含 ETF 借款，官方不公布個別證券融資金額），所以比『含ETF』版本低。窄口徑與論壇流傳的『扣除ETF 融資維持率』（10/30–11/06）相差約 0.5–3.3 個百分點，是目前最接近玩股網數字的版本（通常略高於玩股網 0.5–3.3 個百分點），但算法屬第三方逆向推估、未經官方證實。",
-      "asof": "2026-12-01",
+      "asof": "2026-12-02",
       "extra": {
         "variant": "narrow",
-        "value": 147.07631418718123,
-        "ex_etf_only": 161.1442385447447,
-        "narrow": 147.07631418718123,
+        "value": 143.78270723091225,
+        "ex_etf_only": 157.43889622433252,
+        "narrow": 143.78270723091225,
         "recent": [
-          [
-            "20261104",
-            144.905777850511
-          ],
           [
             "20261105",
             136.59321059848958
@@ -8735,11 +8723,15 @@
           [
             "20261201",
             147.07631418718123
+          ],
+          [
+            "20261202",
+            143.78270723091225
           ]
         ],
         "min": 121.4771958118148,
         "min_date": "20261120",
-        "obs_date": "2026-12-01",
+        "obs_date": "2026-12-02",
         "red_dates": [
           "2026-11-25"
         ],
@@ -8760,29 +8752,29 @@
     {
       "signal": "6",
       "target": "上市櫃融資維持率（不含ETF，自算，參考）",
-      "value": "162.41%（上櫃 166.60%）",
+      "value": "158.46%（上櫃 161.85%）",
       "threshold": "不參與判定",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-01",
+      "data_date": "2026-12-02",
       "sources": [
         "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex",
         "https://www.twse.com.tw/zh/trading/margin/mi-margn.html",
         "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "上市＋上櫃分子、分母各自加總後相除。",
-      "asof": "2026-12-01"
+      "asof": "2026-12-02"
     },
     {
       "signal": "6",
       "target": "上市融資維持率（含ETF，參考）",
-      "value": "172.89%；上市櫃含ETF 171.70%",
+      "value": "168.53%；上市櫃含ETF 167.25%",
       "threshold": "不參與判定",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-01",
+      "data_date": "2026-12-02",
       "sources": [
         "https://www.wantgoo.com/stock/margin-trading/exclude-etf/taiex",
         "https://www.twse.com.tw/zh/trading/margin/mi-margn.html",
@@ -8791,29 +8783,29 @@
         "https://www.istock.tw/post/twmarginrequirement",
         "https://www.macromicro.me/charts/53117/taiwan-taiex-maintenance-margin"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "市場常見口徑（愛玩股、財經M平方現行版）；本表計算值已與兩者 2026-11-06／11-09 公布值逐位核對一致。",
-      "asof": "2026-12-01"
+      "asof": "2026-12-02"
     },
     {
       "signal": "6",
       "target": "全市場整戶擔保維持率（證交所官方，參考）",
-      "value": "184.81%（含融券與 ETF，口徑不同）",
+      "value": "180.56%（含融券與 ETF，口徑不同）",
       "threshold": "不參與判定",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-01",
+      "data_date": "2026-12-02",
       "sources": [
         "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "v1 判定依據；v2 依 COBB 指正改為不含 ETF 的融資維持率，此列僅作背景。",
-      "asof": "2026-12-01"
+      "asof": "2026-12-02"
     },
     {
       "signal": "7",
       "target": "上市＋上櫃融資餘額合計",
-      "value": "最後觸發日：2026-12-02（7 天內有效，至 2026-12-08）｜目前數值：5,651 億元；較 120 日高點（2026-10-12）-35.9%；上市融資／上市市值 0.321%（近5年年底中位數 0.44%，≤基準）",
+      "value": "最後觸發日：2026-12-02（7 天內有效，至 2026-12-08）｜目前數值：5,654 億元；較 120 日高點（2026-10-12）-35.9%；上市融資／上市市值 0.321%（近5年年底中位數 0.44%，≤基準）",
       "threshold": "回落 ≥20% 且 比重 ≤ 基準",
       "status": "🔴",
       "status_label": "已觸發",
@@ -8824,19 +8816,19 @@
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html",
         "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN_HISTORY?response=json"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
-      "note": "上櫃日資料涵蓋 119/120 日；比重僅計上市（櫃買總市值未納入）。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
+      "note": "上櫃日資料涵蓋 120/120 日；比重僅計上市（櫃買總市值未納入）。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-12-02",
       "extra": {
-        "total_100m": 5650.64142,
-        "dd_pct": -35.91022785735246,
+        "total_100m": 5654.25395,
+        "dd_pct": -35.86925441604737,
         "high_date": "2026-10-12",
         "ratio_pct": 0.3212492072995777,
         "ratio_base": 0.44,
-        "coverage": 0.9916666666666667,
+        "coverage": 1.0,
         "obs_date": "2026-12-02",
         "red_dates": [
-          "2026-12-01"
+          "2026-12-02"
         ],
         "trigger_dates": [
           "2026-11-06",
@@ -8852,7 +8844,8 @@
           "2026-11-26",
           "2026-11-27",
           "2026-11-30",
-          "2026-12-01"
+          "2026-12-01",
+          "2026-12-02"
         ],
         "last_trigger_info": {
           "date": "2026-12-02",
@@ -8884,24 +8877,24 @@
         "https://www.twse.com.tw/zh/trading/margin/mi-margn.html",
         "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN_TREND?response=json&days=60"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "分項燈號僅供參考，不參與彙總。",
       "asof": "2026-12-02"
     },
     {
       "signal": "7",
       "target": "上櫃融資餘額（參考）",
-      "value": "1,310 億元；較高點（2026-10-07）-42.8%",
+      "value": "1,312 億元；較高點（2026-10-07）-42.7%",
       "threshold": "（整項以合計判定）",
       "status": "🔴",
       "status_label": "已觸發",
-      "data_date": "2026-12-01",
+      "data_date": "2026-12-02",
       "sources": [
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "分項燈號僅供參考，不參與彙總。",
-      "asof": "2026-12-01"
+      "asof": "2026-12-02"
     },
     {
       "signal": "8",
@@ -8914,7 +8907,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/QLD/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2025-11-20': 2.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 935 根已完成週。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8970,7 +8963,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/TQQQ/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2025-11-20': 2.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 877 根已完成週。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9032,7 +9025,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/SOXL/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。200 週視窗內無拆／合股。共 873 根已完成週。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9114,7 +9107,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/00631L.TW/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。該文說觀察底部可用成交量標準差，歷史上較顯著的組合含台股 0050→00631L 週K；這只是多個指標之一。公式、200 週長度與 4σ／2.5σ 門檻同 COBB 的 QLD／TQQQ／SOXL 週K。資料為 Yahoo 00631L.TW，台北時間 14:30 後才算當日收盤，週五為週末，只用已完成週。量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2026-03-25': 22.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 623 根已完成週。⚠️200 週視窗內 Yahoo 有 5 個零量交易日：2026-03-25、2026-03-26、2026-03-27、2026-03-30、2026-10-23（停止交易，例如拆股，或 Yahoo 缺量），會讓該週加總偏低；本站不補值，只排除整週為 0 的週。Yahoo 2015-01-05 之前的列沒有做拆股調整（價約 20 而非約 0.9、量沒有 ×22）；目前 200 週視窗（自 2023-01-13 當週起）不含這段，不影響目前的 Z；只影響約到 2018-11-09 當週為止的舊 Z（早期 red_dates 可能因此失真）。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9184,7 +9177,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/QLD/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。該文說觀察底部可用成交量標準差，歷史上較顯著的組合含納斯達克100→QLD 日K；這只是多個指標之一。公式同週K，改用日量：(日量 − SMA(日量,200)) ÷ stdev(日量,200)，母體標準差（ddof=0，同 TradingView ta.stdev），只用已收盤日（美東 16:15 後），排除零量日。4σ／2.5σ 是 COBB 給週K 的門檻，該文沒寫日K 數字；直接套到日K 是本站自訂，尚未回測，僅供參考。本列🔴維持 7 個日曆天（同其他日線項）；QLD 週K 列仍維持到下一根週K。量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。200 個交易日視窗內無拆／合股。共 4506 個交易日（零量日已排除）。",
       "asof": "日線 2026-12-01（已收盤）",
       "extra": {
@@ -9272,17 +9265,17 @@
     {
       "signal": "9",
       "target": "台灣加權指數",
-      "value": "日K（目前型態）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜週K（參考）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜最新收盤 41,252（12/02）",
+      "value": "日K（目前型態）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜週K（參考）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜最新收盤 41,540（12/01）",
       "threshold": "轉折燈：🔴＝日K 剛變成『底底高＋頭頭高確認』的 10 個交易日內；🟡＝剛變成『底底高（頭頭高待確認）』的 10 個交易日內；否則⚪。使用者同意（2026-11-11），自訂。波段確認門檻：日K 5%、週K 參考 8%（收盤）",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "日K 2026-12-02；週K截至 2026-11-27（已完成週，參考）",
+      "data_date": "日K 2026-12-01；週K截至 2026-11-27（已完成週，參考）",
       "sources": [
         "https://finance.yahoo.com/quote/%5ETWII/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
-      "asof": "日K 2026-12-02；週K截至 2026-11-27（已完成週，參考）",
+      "asof": "日K 2026-12-01；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
         "daily_code": "lower_low_rebound",
         "weekly_code": "lower_low_rebound",
@@ -9404,6 +9397,10 @@
         },
         "chart": {
           "daily": [
+            [
+              "2026-05-25",
+              43644.4
+            ],
             [
               "2026-05-26",
               43525.4
@@ -9919,10 +9916,6 @@
             [
               "2026-12-01",
               41540.0
-            ],
-            [
-              "2026-12-02",
-              41252.0
             ]
           ],
           "weekly": [
@@ -10444,7 +10437,7 @@
             ]
           ]
         },
-        "obs_date": "2026-12-02",
+        "obs_date": "2026-12-01",
         "red_dates": [
           "2026-06-18"
         ],
@@ -10502,7 +10495,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ENDX/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
       "asof": "日K 2026-12-01；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
@@ -11727,7 +11720,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ESOX/history"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
       "asof": "日K 2026-12-01；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
@@ -12965,7 +12958,7 @@
         "https://index.ndc.gov.tw/n/zh_tw/data/eco",
         "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82MzkyL2VhMjM1YmQ5LWQwNTItNGE2OS1hYmZjLWQ1Yzc4NWQzZDBlMi56aXA%3d&n=5pmv5rCj5oyH5qiZ5Y%2bK54eI6JmfLnppcA%3d%3d&icon=.zip"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "資料檔更新時間 2026-11-26 17:39；首次建立，尚無前一版本可比對修正（每月發布會回溯修正歷史值）",
       "asof": "2026/10（資料月份 2026/09，國發會 2026-10-29 16:00 發布（備援設定檔，來源 https://www.ndc.gov.tw/nc_332_40618）；下次 2026-11-27 16:00）",
       "extra": {
@@ -13021,7 +13014,7 @@
         "https://www.ndc.gov.tw/nc_332_40618",
         "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82MzkyL2VhMjM1YmQ5LWQwNTItNGE2OS1hYmZjLWQ1Yzc4NWQzZDBlMi56aXA%3d&n=5pmv5rCj5oyH5qiZ5Y%2bK54eI6JmfLnppcA%3d%3d&icon=.zip"
       ],
-      "queried_at": "2026-12-02 20:39 (台北時間 UTC+8)",
+      "queried_at": "2026-12-03 01:42 (台北時間 UTC+8)",
       "note": "歷史修正：國發會每月回溯修正；本表以最新一版資料檔為準",
       "asof": "2026/10（資料月份 2026/09，國發會 2026-10-29 16:00 發布（備援設定檔，來源 https://www.ndc.gov.tw/nc_332_40618）；下次 2026-11-27 16:00）",
       "extra": {
