@@ -4,6 +4,7 @@
   ],
   "latest_report": "reports/2026-11-10.md",
   "daily": [
+    "data/2026-12-02.json",
     "data/2026-12-01.json",
     "data/2026-11-30.json",
     "data/2026-11-28.json",
