@@ -3,8 +3,8 @@
   "site": "慈善撲克王",
   "rules_version": "v3.1",
   "run_date": "2026-12-04",
-  "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-  "previous_run": "2026-12-04 00:51 (台北時間 UTC+8)",
+  "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+  "previous_run": "2026-12-04 05:41 (台北時間 UTC+8)",
   "changes_vs_previous": "與上次相比，整項燈號沒有變化",
   "stale_rows": [],
   "summary": {
@@ -103,7 +103,7 @@
         "signal": "1",
         "name": "指數 ETF 資金外流",
         "first": "2026-10-07",
-        "latest": "2026-12-02",
+        "latest": "2026-12-03",
         "ndx_dd": -0.2
       },
       {
@@ -182,26 +182,26 @@
     {
       "signal": "1",
       "target": "SPY",
-      "value": "近1週 -2.03B 美元（-0.26% AUM）；近1月 +5.54B（+0.69% AUM）；AUM 789.2B；流通股數 1068.4M",
+      "value": "近1週 +3.54B 美元（+0.46% AUM）；近1月 +2.39B（+0.30% AUM）；AUM 790.5B；流通股數 1069.4M",
       "threshold": "近一個月淨流量 ≤ −2.0% AUM，或近一週 ≤ −1.0% AUM",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-02",
+      "data_date": "2026-12-03",
       "sources": [
         "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-spy.xlsx"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "以官方每日流通股數變動×NAV 推算；SSGA 檔案約延遲 1 個交易日。",
-      "asof": "2026-12-02",
+      "asof": "2026-12-03",
       "extra": {
-        "week_flow_usd": -2033435851.2999992,
-        "week_pct": -0.26417496878124047,
-        "month_flow_usd": 5539931509.750001,
-        "month_pct": 0.6942663747917507,
-        "aum": 789179613211.53,
-        "shares": 1068382116.0,
-        "aum_change_1m_pct": -1.099703460296042,
-        "obs_date": "2026-12-02",
+        "week_flow_usd": 3544635475.8500004,
+        "week_pct": 0.4645708546122291,
+        "month_flow_usd": 2392587099.6000004,
+        "month_pct": 0.29729230611367796,
+        "aum": 790511610293.86,
+        "shares": 1069432116.0,
+        "aum_change_1m_pct": -1.7745186065791119,
+        "obs_date": "2026-12-03",
         "red_dates": [
           "2026-10-08"
         ],
@@ -2341,32 +2341,32 @@
     {
       "signal": "1",
       "target": "SOXX",
-      "value": "最後觸發日：2026-12-02（7 天內有效，至 2026-12-08）｜目前數值：近1週 -0.38B 美元（-1.11% AUM）；近1月 -2.90B（-6.76% AUM）；AUM 37.3B；流通股數 264.50M",
+      "value": "最後觸發日：2026-12-03（7 天內有效，至 2026-12-09）｜目前數值：近1週 +1.24B 美元（+3.71% AUM）；近1月 -2.32B（-5.24% AUM）；AUM 39.8B；流通股數 269.90M",
       "threshold": "近一個月淨流量 ≤ −2.0% AUM，或近一週 ≤ −1.0% AUM",
       "status": "🔴",
       "status_label": "已觸發",
-      "data_date": "2026-12-02",
+      "data_date": "2026-12-03",
       "sources": [
         "https://www.ishares.com/varnish-api/blk-one01-product-data/product-data/api/v2/get-product-data?appSubType=ISHARES&appType=PRODUCT_PAGE&component=fundDownload&locale=en_US&portfolioId=239705&targetSite=us-ishares&userType=individual&excludeContent=true",
         "https://www.blackrock.com/varnish-api/blk-one01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=us-ishares&locale=en_US&portfolioId=239705&component=fundDownload&userType=individual",
         "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-      "note": "以 iShares 官方 fundDownload JSON 的每日流通股數 × NAV 推算；資料截至 2026-12-02。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
-      "asof": "2026-12-02",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+      "note": "以 iShares 官方 fundDownload JSON 的每日流通股數 × NAV 推算；資料截至 2026-12-03。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "asof": "2026-12-03",
       "extra": {
-        "week_flow_usd": -382351709.7999997,
-        "week_pct": -1.1112905423867212,
-        "month_flow_usd": -2904633363.3000007,
-        "month_pct": -6.7591653594797325,
-        "aum": 37317892380.0,
-        "shares": 264500000.0,
-        "aum_change_1m_pct": -13.160191351270157,
-        "obs_date": "2026-12-02",
+        "week_flow_usd": 1238516588.6000001,
+        "week_pct": 3.706981236026864,
+        "month_flow_usd": -2318499639.1499987,
+        "month_pct": -5.2378209233289,
+        "aum": 39753649810.799995,
+        "shares": 269900000.0,
+        "aum_change_1m_pct": -10.190842714974025,
+        "obs_date": "2026-12-03",
         "red_dates": [
-          "2026-12-02"
+          "2026-12-03"
         ],
-        "n_obs": 6372,
+        "n_obs": 6373,
         "trigger_dates": [
           "2001-10-05",
           "2001-10-08",
@@ -5397,20 +5397,21 @@
           "2026-11-25",
           "2026-11-27",
           "2026-12-01",
-          "2026-12-02"
+          "2026-12-02",
+          "2026-12-03"
         ],
         "last_trigger_info": {
-          "date": "2026-12-02",
+          "date": "2026-12-03",
           "within_hold": true,
-          "phrase": "仍在維持內，至 2026-12-08",
+          "phrase": "仍在維持內，至 2026-12-09",
           "mode": "daily"
         },
         "hold": {
           "mode": "daily",
-          "last_trigger": "2026-12-02",
-          "valid_through": "2026-12-08",
+          "last_trigger": "2026-12-03",
+          "valid_through": "2026-12-09",
           "days": 7,
-          "text": "最後觸發日：2026-12-02（7 天內有效，至 2026-12-08）",
+          "text": "最後觸發日：2026-12-03（7 天內有效，至 2026-12-09）",
           "current": true,
           "held": false,
           "label": "使用者指定（2026-11-11）"
@@ -5420,32 +5421,32 @@
     {
       "signal": "1",
       "target": "QQQ",
-      "value": "近1週 -2.73B 美元（-0.62% AUM）；近1月 +9.51B（+2.06% AUM）；AUM 460.7B；流通股數 691.60M",
+      "value": "近1週 -2.72B 美元（-0.61% AUM）；近1月 +12.16B（+2.62% AUM）；AUM 467.7B；流通股數 695.90M",
       "threshold": "近一個月淨流量 ≤ −2.0% AUM，或近一週 ≤ −1.0% AUM",
       "status": "🟡",
       "status_label": "接近門檻",
-      "data_date": "2026-12-02",
+      "data_date": "2026-12-03",
       "sources": [
         "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ/navs?idType=ticker&productType=ETF",
         "https://dng-api.invesco.com/cache/v1/accounts/en_US/shareclasses/QQQ?idType=ticker&productType=ETF&variationType=fundDetails",
         "https://www.invesco.com/qqq-etf/en/about.html"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-      "note": "以 Invesco 官方每日 NAV 與總資產（TNA÷NAV，四捨五入為整數股）推算流通股數再 × NAV；資料截至 2026-12-02。fundDetails 當日官方流通股數 691,600,000（2026-12-02）與 TNA÷NAV 推算值一致。",
-      "asof": "2026-12-02",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+      "note": "以 Invesco 官方每日 NAV 與總資產（TNA÷NAV，四捨五入為整數股）推算流通股數再 × NAV；資料截至 2026-12-03。fundDetails 當日官方流通股數 695,900,000（2026-12-03）與 TNA÷NAV 推算值一致。",
+      "asof": "2026-12-03",
       "extra": {
-        "week_flow_usd": -2728512714.1000004,
-        "week_pct": -0.6150450896047298,
-        "month_flow_usd": 9506245381.939785,
-        "month_pct": 2.060960630276641,
-        "aum": 460693868224.39,
-        "shares": 691600000.0,
-        "aum_change_1m_pct": -0.1212479930136956,
-        "obs_date": "2026-12-02",
+        "week_flow_usd": -2722784915.4999995,
+        "week_pct": -0.6136433408592765,
+        "month_flow_usd": 12156358164.689783,
+        "month_pct": 2.6163593799043636,
+        "aum": 467715387548.64,
+        "shares": 695900000.0,
+        "aum_change_1m_pct": 0.664321070513374,
+        "obs_date": "2026-12-03",
         "red_dates": [
           "2026-11-23"
         ],
-        "n_obs": 2540,
+        "n_obs": 2541,
         "trigger_dates": [
           "2016-12-05",
           "2016-12-06",
@@ -6000,31 +6001,31 @@
     {
       "signal": "1",
       "target": "SMH",
-      "value": "近1週 -0.30B 美元（-0.53% AUM）；近1月 +2.55B（+3.96% AUM）；AUM 60.5B；流通股數 132.84M",
+      "value": "最後觸發日：2026-12-03（7 天內有效，至 2026-12-09）｜目前數值：近1週 -3.00B 美元（-5.32% AUM）；近1月 -0.26B（-0.39% AUM）；AUM 59.5B；流通股數 126.79M",
       "threshold": "近一個月淨流量 ≤ −2.0% AUM，或近一週 ≤ −1.0% AUM",
-      "status": "🟡",
-      "status_label": "接近門檻",
-      "data_date": "2026-12-02",
+      "status": "🔴",
+      "status_label": "已觸發",
+      "data_date": "2026-12-03",
       "sources": [
         "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/downloads/fundhistoprices/",
         "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-      "note": "以 VanEck 官方 fundhistoprices 每日 NAV 與 AUM 推算流通股數（四捨五入為整數股）再 × NAV；資料截至 2026-12-02。",
-      "asof": "2026-12-02",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+      "note": "以 VanEck 官方 fundhistoprices 每日 NAV 與 AUM 推算流通股數（四捨五入為整數股）再 × NAV；資料截至 2026-12-03。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "asof": "2026-12-03",
       "extra": {
-        "week_flow_usd": -304326588.8812,
-        "week_pct": -0.5334057097159163,
-        "month_flow_usd": 2554811060.8651,
-        "month_pct": 3.959775171723781,
-        "aum": 60450036658.11,
-        "shares": 132841866.0,
-        "aum_change_1m_pct": -6.306748880474011,
-        "obs_date": "2026-12-02",
+        "week_flow_usd": -2995117922.4753,
+        "week_pct": -5.32245363325558,
+        "month_flow_usd": -257989217.50129986,
+        "month_pct": -0.391912184928973,
+        "aum": 59491960601.0,
+        "shares": 126791866.0,
+        "aum_change_1m_pct": -9.625586330061209,
+        "obs_date": "2026-12-03",
         "red_dates": [
-          "2026-11-23"
+          "2026-12-03"
         ],
-        "n_obs": 3759,
+        "n_obs": 3760,
         "trigger_dates": [
           "2012-01-24",
           "2012-01-25",
@@ -8058,20 +8059,31 @@
           "2026-10-19",
           "2026-11-12",
           "2026-11-13",
-          "2026-11-23"
+          "2026-11-23",
+          "2026-12-03"
         ],
         "last_trigger_info": {
-          "date": "2026-11-23",
-          "within_hold": false,
-          "phrase": "已超過維持",
+          "date": "2026-12-03",
+          "within_hold": true,
+          "phrase": "仍在維持內，至 2026-12-09",
           "mode": "daily"
+        },
+        "hold": {
+          "mode": "daily",
+          "last_trigger": "2026-12-03",
+          "valid_through": "2026-12-09",
+          "days": 7,
+          "text": "最後觸發日：2026-12-03（7 天內有效，至 2026-12-09）",
+          "current": true,
+          "held": false,
+          "label": "使用者指定（2026-11-11）"
         }
       }
     },
     {
       "signal": "2",
       "target": "CNN 恐懼貪婪指數",
-      "value": "最新收盤日 47.0（12/03；盤中 47.0）；回檔區間自 2026-10-06（NDX 52 週收盤高點）起，區間最低 11.0（11/24）；符合位置且 <25 的日子：11/02 19.4、11/05 20.0、11/06 24.4、11/19 15.9、11/20 18.6、11/23 14.9、11/24 11.0、11/25 20.9、11/26 21.3；NDX 目前回落 -11.6%",
+      "value": "最新收盤日 47.1（12/03；盤中 47.1）；回檔區間自 2026-10-06（NDX 52 週收盤高點）起，區間最低 11.0（11/24）；符合位置且 <25 的日子：11/02 19.4、11/05 20.0、11/06 24.4、11/19 15.9、11/20 18.6、11/23 14.9、11/24 11.0、11/25 20.9、11/26 21.3；NDX 目前回落 -11.6%",
       "threshold": "NDX 回檔區間內（自 52 週收盤新高起、當天 NDX 回落 ≥10%）任一已收盤日 < 25",
       "status": "⚪",
       "status_label": "未觸發",
@@ -8080,12 +8092,12 @@
         "https://edition.cnn.com/markets/fear-and-greed",
         "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2025-10-30"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "v2.2：當天在對的位置且 <25 才算觸發；不再維持到 NDX 創新高。CNN 未公開 API，結構可能變動；日值取每日最後一筆，已收盤日才計入。",
       "asof": "2026-12-03",
       "extra": {
-        "score_live": 46.9714285714286,
-        "last_close": 46.9714285714286,
+        "score_live": 47.1142857142857,
+        "last_close": 47.1142857142857,
         "last_date": "2026-12-03",
         "episode_start": "2026-10-06",
         "window_min": 10.9613019891501,
@@ -8105,7 +8117,7 @@
         "red_dates": [
           "2026-11-26"
         ],
-        "ndx_dd_now": -11.572585328927154,
+        "ndx_dd_now": -11.572591584037184,
         "in_position": true,
         "trigger_dates": [
           "2026-11-02",
@@ -8137,7 +8149,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ETWII/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8230,7 +8242,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ENDX/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8319,7 +8331,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ESOX/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "週K由 Yahoo 日線重組，KDJ(9,3,3)。觸發日＝該週週五。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8412,7 +8424,7 @@
     {
       "signal": "4",
       "target": "NDX",
-      "value": "依最新已完成週K（2026-11-27）判定，維持到下一根週K｜目前數值：NTM P/E 18.36×（2026-12-02）；10年分位 4%（5年 0%）；最近週五分位 3%；隱含 NTM EPS 約1個月 +1.7%、自 08/05 起 +13.3%",
+      "value": "依最新已完成週K（2026-11-27）判定，維持到下一根週K｜目前數值：NTM P/E 18.47×（2026-12-03）；10年分位 4%（5年 0%）；最近週五分位 3%；隱含 NTM EPS 約1個月 +0.9%、自 08/05 起 +13.6%",
       "threshold": "10 年分位 ≤ 20%",
       "status": "🔴",
       "status_label": "已觸發",
@@ -8421,15 +8433,15 @@
         "https://historyofmarket.com/nasdaq/ndx-forward-pe/",
         "https://historyofmarket.com/api/ndx/forward-pe.json"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-      "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，506 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+      "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，505 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-11-27",
       "extra": {
-        "pe": 18.36,
-        "pct10": 3.9525691699604746,
+        "pe": 18.47,
+        "pct10": 4.158415841584159,
         "pct5": 0.0,
-        "eps_chg_1m": 1.7179743363614497,
-        "eps_chg_since": 13.282560321540139,
+        "eps_chg_1m": 0.8796782942275705,
+        "eps_chg_since": 13.609521907522893,
         "eps_since": "2026-08-05",
         "terminal_last": "2026-08-05",
         "obs_date": "2026-11-27",
@@ -8463,7 +8475,7 @@
     {
       "signal": "4",
       "target": "SOX",
-      "value": "依最新已完成週K（2026-11-27）判定，維持到下一根週K｜目前數值：NTM P/E 13.44×（2026-12-02）；10年分位 5%（5年 2%）；最近週五分位 3%；隱含 NTM EPS 約1個月 +2.1%、自 08/05 起 +31.6%",
+      "value": "依最新已完成週K（2026-11-27）判定，維持到下一根週K｜目前數值：NTM P/E 14.02×（2026-12-03）；10年分位 9%（5年 3%）；最近週五分位 3%；隱含 NTM EPS 約1個月 +0.7%、自 08/05 起 +31.1%",
       "threshold": "10 年分位 ≤ 20%",
       "status": "🔴",
       "status_label": "已觸發",
@@ -8472,15 +8484,15 @@
         "https://historyofmarket.com/zh-tw/semi/semi-fwdpe/",
         "https://historyofmarket.com/api/sectors/forward-pe.json"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
-      "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，506 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
+      "note": "單一資料商 History of Market；歷史分位以終端機週頻序列（2016-12–2026-08-05，505 筆）計算，最新值為同口徑自算日線 forwardOwn（官方說明與終端機序列差距 <3%）。EPS 由指數收盤÷本益比推得，非資料商直接公布。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-11-27",
       "extra": {
-        "pe": 13.44,
-        "pct10": 5.138339920948617,
-        "pct5": 1.6326530612244898,
-        "eps_chg_1m": 2.0501458850724186,
-        "eps_chg_since": 31.578726585934525,
+        "pe": 14.02,
+        "pct10": 8.514851485148515,
+        "pct5": 3.2653061224489797,
+        "eps_chg_1m": 0.7068057945305073,
+        "eps_chg_since": 31.05525426098834,
         "eps_since": "2026-08-05",
         "terminal_last": "2026-08-05",
         "obs_date": "2026-11-27",
@@ -8513,23 +8525,23 @@
     {
       "signal": "5",
       "target": "VIX",
-      "value": "本波（自 2026-10-06 NDX 52 週收盤高點起、NDX 回落 ≥10% 的日子）盤中最高 40.03（11/20）→ 極度恐慌；最新收盤 18.38（12/02）",
+      "value": "本波（自 2026-10-06 NDX 52 週收盤高點起、NDX 回落 ≥10% 的日子）盤中最高 40.03（11/20）→ 極度恐慌；最新收盤 18.46（12/03）",
       "threshold": "回檔區間內盤中最高 > 30 恐慌（> 40 極度恐慌）；接近：28–30",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-02",
+      "data_date": "2026-12-03",
       "sources": [
         "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
         "https://fred.stlouisfed.org/series/VIXCLS"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "門檻為 COBB 標準（VIX >30 恐慌、>40 極度恐慌；VXN >35 恐慌、>45 極度恐慌）。當天要在對的位置，盤中最高才算觸發。v2.2 起不再維持到 NDX 創新高。COBB 提醒：恐慌指數低不代表高點；高檔只是抄底分批布局的訊號之一。",
-      "asof": "2026-12-02",
+      "asof": "2026-12-03",
       "extra": {
         "window_high": 40.03,
         "window_high_date": "2026-11-20",
         "label": "極度恐慌",
-        "close": 18.38,
+        "close": 18.46,
         "episode_start": "2026-10-06",
         "hit_dates": [
           "2026-11-20",
@@ -8537,12 +8549,12 @@
           "2026-11-24",
           "2026-11-25"
         ],
-        "obs_date": "2026-12-02",
+        "obs_date": "2026-12-03",
         "red_dates": [
           "2026-11-25"
         ],
         "in_position": true,
-        "last_high": 19.93,
+        "last_high": 21.87,
         "trigger_dates": [
           "2026-11-20",
           "2026-11-23",
@@ -8560,18 +8572,18 @@
     {
       "signal": "5",
       "target": "VXN",
-      "value": "本波（自 2026-10-06 NDX 52 週收盤高點起、NDX 回落 ≥10% 的日子）盤中最高 48.74（11/20）→ 極度恐慌；最新收盤 26.46（12/02）",
+      "value": "本波（自 2026-10-06 NDX 52 週收盤高點起、NDX 回落 ≥10% 的日子）盤中最高 48.74（11/20）→ 極度恐慌；最新收盤 26.46（12/03）",
       "threshold": "回檔區間內盤中最高 > 35 恐慌（> 45 極度恐慌）；接近：33–35",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "2026-12-02",
+      "data_date": "2026-12-03",
       "sources": [
         "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
         "https://fred.stlouisfed.org/series/VXNCLS"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "門檻為 COBB 標準（VIX >30 恐慌、>40 極度恐慌；VXN >35 恐慌、>45 極度恐慌）。當天要在對的位置，盤中最高才算觸發。v2.2 起不再維持到 NDX 創新高。COBB 提醒：恐慌指數低不代表高點；高檔只是抄底分批布局的訊號之一。",
-      "asof": "2026-12-02",
+      "asof": "2026-12-03",
       "extra": {
         "window_high": 48.74,
         "window_high_date": "2026-11-20",
@@ -8589,12 +8601,12 @@
           "2026-11-25",
           "2026-11-27"
         ],
-        "obs_date": "2026-12-02",
+        "obs_date": "2026-12-03",
         "red_dates": [
           "2026-11-27"
         ],
         "in_position": true,
-        "last_high": 28.54,
+        "last_high": 29.42,
         "trigger_dates": [
           "2026-11-05",
           "2026-11-06",
@@ -8628,7 +8640,7 @@
         "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "自算對照值，標準以玩股網「扣除ETF資券進出行情」為準（玩股網頁面有 Cloudflare 驗證，程式無法讀取）。口徑＝窄口徑：分子只計上市本國普通股（排除 ETF／ETN／受益憑證／特別股、-KY／DR、當日停資 X）；公式 Σ(融資餘額張數×1000×收盤價) ÷ 證交所公布上市融資金額 ×100%；分母為官方總額（含 ETF 借款，官方不公布個別證券融資金額），所以比『含ETF』版本低。窄口徑與論壇流傳的『扣除ETF 融資維持率』（10/30–11/06）相差約 0.5–3.3 個百分點，是目前最接近玩股網數字的版本（通常略高於玩股網 0.5–3.3 個百分點），但算法屬第三方逆向推估、未經官方證實。",
       "asof": "2026-12-03",
       "extra": {
@@ -8752,7 +8764,7 @@
         "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "上市＋上櫃分子、分母各自加總後相除。",
       "asof": "2026-12-03"
     },
@@ -8772,7 +8784,7 @@
         "https://www.istock.tw/post/twmarginrequirement",
         "https://www.macromicro.me/charts/53117/taiwan-taiex-maintenance-margin"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "市場常見口徑（愛玩股、財經M平方現行版）；本表計算值已與兩者 2026-11-06／11-09 公布值逐位核對一致。",
       "asof": "2026-12-03"
     },
@@ -8787,7 +8799,7 @@
       "sources": [
         "https://www.twse.com.tw/dashboard/zh/credit/margin.html"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "v1 判定依據；v2 依 COBB 指正改為不含 ETF 的融資維持率，此列僅作背景。",
       "asof": "2026-12-03"
     },
@@ -8805,7 +8817,7 @@
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html",
         "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN_HISTORY?response=json"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "上櫃日資料涵蓋 120/120 日；比重僅計上市（櫃買總市值未納入）。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "2026-12-03",
       "extra": {
@@ -8867,7 +8879,7 @@
         "https://www.twse.com.tw/zh/trading/margin/mi-margn.html",
         "https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN_TREND?response=json&days=60"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "分項燈號僅供參考，不參與彙總。",
       "asof": "2026-12-03"
     },
@@ -8882,7 +8894,7 @@
       "sources": [
         "https://www.tpex.org.tw/zh-tw/mainboard/trading/margin-trading/transactions.html"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "分項燈號僅供參考，不參與彙總。",
       "asof": "2026-12-03"
     },
@@ -8897,7 +8909,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/QLD/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2025-11-20': 2.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 935 根已完成週。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -8953,7 +8965,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/TQQQ/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2025-11-20': 2.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 877 根已完成週。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9015,7 +9027,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/SOXL/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。200 週視窗內無拆／合股。共 873 根已完成週。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9097,7 +9109,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/00631L.TW/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。該文說觀察底部可用成交量標準差，歷史上較顯著的組合含台股 0050→00631L 週K；這只是多個指標之一。公式、200 週長度與 4σ／2.5σ 門檻同 COBB 的 QLD／TQQQ／SOXL 週K。資料為 Yahoo 00631L.TW，台北時間 14:30 後才算當日收盤，週五為週末，只用已完成週。量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。⚠️200 週視窗內有拆／合股：{'2026-03-25': 22.0}，調整後股數可比，但拆股前後流動性結構可能不同。共 623 根已完成週。⚠️200 週視窗內 Yahoo 有 5 個零量交易日：2026-03-25、2026-03-26、2026-03-27、2026-03-30、2026-10-23（停止交易，例如拆股，或 Yahoo 缺量），會讓該週加總偏低；本站不補值，只排除整週為 0 的週。Yahoo 2015-01-05 之前的列沒有做拆股調整（價約 20 而非約 0.9、量沒有 ×22）；目前 200 週視窗（自 2023-01-13 當週起）不含這段，不影響目前的 Z；只影響約到 2018-11-09 當週為止的舊 Z（早期 red_dates 可能因此失真）。 維持規則為使用者指定（2026-11-11），不是 COBB 的規則。",
       "asof": "週線截至 2026-11-27（已完成週）",
       "extra": {
@@ -9159,7 +9171,7 @@
     {
       "signal": "8",
       "target": "QLD（日K）",
-      "value": "最新交易日（12/03）量 5.4M 股；Z = +0.06σ（Normal）；200 日均量 5.2M、σ 2.7M；近 20 個交易日最高 Z +6.21σ（11/20，Extra High）",
+      "value": "最新交易日（12/03）量 5.5M 股；Z = +0.09σ（Normal）；200 日均量 5.2M、σ 2.7M；近 20 個交易日最高 Z +6.21σ（11/20，Extra High）",
       "threshold": "日量 Z ≥ 4.0σ（Extra High）；接近：≥ 2.5σ（High）。週K 門檻直接套到日K，屬本站自訂（該文沒寫日K 數字），尚未回測，僅供參考",
       "status": "⚪",
       "status_label": "未觸發",
@@ -9167,16 +9179,16 @@
       "sources": [
         "https://finance.yahoo.com/quote/QLD/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "來源：COBB Threads 貼文（cobbmemo_invest，https://www.threads.com/share/BAcf_w5ryc）。該文說觀察底部可用成交量標準差，歷史上較顯著的組合含納斯達克100→QLD 日K；這只是多個指標之一。公式同週K，改用日量：(日量 − SMA(日量,200)) ÷ stdev(日量,200)，母體標準差（ddof=0，同 TradingView ta.stdev），只用已收盤日（美東 16:15 後），排除零量日。4σ／2.5σ 是 COBB 給週K 的門檻，該文沒寫日K 數字；直接套到日K 是本站自訂，尚未回測，僅供參考。本列🔴維持 7 個日曆天（同其他日線項）；QLD 週K 列仍維持到下一根週K。量為 Yahoo 拆股調整後股數（拆股前的量已按比例換算）。200 個交易日視窗內無拆／合股。共 4508 個交易日（零量日已排除）。",
       "asof": "日線 2026-12-03（已收盤）",
       "extra": {
-        "z": 0.0628607290728603,
+        "z": 0.08528682771480035,
         "zone": "Normal",
         "z_max20": 6.209475252749262,
         "z_max20_date": "2026-11-20",
-        "sma200": 5234856.675,
-        "sd200": 2735862.7164610894,
+        "sma200": 5235165.0,
+        "sd200": 2735885.555273243,
         "days": 4508,
         "obs_date": "2026-12-03",
         "red_dates": [
@@ -9201,7 +9213,7 @@
           ],
           [
             "2026-12-03",
-            0.06
+            0.09
           ]
         ],
         "hold_kind": "daily",
@@ -9255,17 +9267,17 @@
     {
       "signal": "9",
       "target": "台灣加權指數",
-      "value": "日K（目前型態）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜週K（參考）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜最新收盤 41,252（12/02）",
+      "value": "日K（目前型態）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜週K（參考）：破前低（36,033＜前低 39,702，2026-11-20）後反彈中，底底高待確認：下一個回檔低點需高於 36,033｜最新收盤 40,963（12/04）",
       "threshold": "轉折燈：🔴＝日K 剛變成『底底高＋頭頭高確認』的 10 個交易日內；🟡＝剛變成『底底高（頭頭高待確認）』的 10 個交易日內；否則⚪。使用者同意（2026-11-11），自訂。波段確認門檻：日K 5%、週K 參考 8%（收盤）",
       "status": "⚪",
       "status_label": "未觸發",
-      "data_date": "日K 2026-12-02；週K截至 2026-11-27（已完成週，參考）",
+      "data_date": "日K 2026-12-04；週K截至 2026-11-27（已完成週，參考）",
       "sources": [
         "https://finance.yahoo.com/quote/%5ETWII/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
-      "asof": "日K 2026-12-02；週K截至 2026-11-27（已完成週，參考）",
+      "asof": "日K 2026-12-04；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
         "daily_code": "lower_low_rebound",
         "weekly_code": "lower_low_rebound",
@@ -9387,14 +9399,6 @@
         },
         "chart": {
           "daily": [
-            [
-              "2026-05-26",
-              43525.4
-            ],
-            [
-              "2026-05-27",
-              44256.8
-            ],
             [
               "2026-05-28",
               43636.4
@@ -9906,6 +9910,14 @@
             [
               "2026-12-02",
               41252.0
+            ],
+            [
+              "2026-12-03",
+              42043.1
+            ],
+            [
+              "2026-12-04",
+              40963.5
             ]
           ],
           "weekly": [
@@ -10427,7 +10439,7 @@
             ]
           ]
         },
-        "obs_date": "2026-12-02",
+        "obs_date": "2026-12-04",
         "red_dates": [
           "2026-06-18"
         ],
@@ -10485,7 +10497,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ENDX/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
       "asof": "日K 2026-12-03；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
@@ -11710,7 +11722,7 @@
       "sources": [
         "https://finance.yahoo.com/quote/%5ESOX/history"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "COBB：看 4小時／日K／週K 哪個高低點軌跡最清楚（例如 2022 明顯看週K）；本站預設用日K，週K 僅供參考。4 小時K 暫無穩定免費資料，未納入。v3 起是轉折燈（使用者同意（2026-11-11），自訂）：🔴＝日K 第一次變成『底底高＋頭頭高確認』之後的 10 個交易日；🟡＝第一次變成『底底高（頭頭高待確認）』之後的 10 個交易日；否則⚪，型態文字仍照現況顯示。不另疊 7 日維持。只用收盤；波段點要反向達門檻才確認，確認前不使用（無前視）。",
       "asof": "日K 2026-12-03；週K截至 2026-11-27（已完成週，參考）",
       "extra": {
@@ -12948,7 +12960,7 @@
         "https://index.ndc.gov.tw/n/zh_tw/data/eco",
         "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82MzkyL2VhMjM1YmQ5LWQwNTItNGE2OS1hYmZjLWQ1Yzc4NWQzZDBlMi56aXA%3d&n=5pmv5rCj5oyH5qiZ5Y%2bK54eI6JmfLnppcA%3d%3d&icon=.zip"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "資料檔更新時間 2026-11-26 17:39；首次建立，尚無前一版本可比對修正（每月發布會回溯修正歷史值）",
       "asof": "2026/10（資料月份 2026/09，國發會 2026-10-29 16:00 發布（備援設定檔，來源 https://www.ndc.gov.tw/nc_332_40618）；下次 2026-11-27 16:00）",
       "extra": {
@@ -13004,7 +13016,7 @@
         "https://www.ndc.gov.tw/nc_332_40618",
         "https://ws.ndc.gov.tw/Download.ashx?u=LzAwMS9hZG1pbmlzdHJhdG9yLzEwL3JlbGZpbGUvNTc4MS82MzkyL2VhMjM1YmQ5LWQwNTItNGE2OS1hYmZjLWQ1Yzc4NWQzZDBlMi56aXA%3d&n=5pmv5rCj5oyH5qiZ5Y%2bK54eI6JmfLnppcA%3d%3d&icon=.zip"
       ],
-      "queried_at": "2026-12-04 05:41 (台北時間 UTC+8)",
+      "queried_at": "2026-12-04 19:09 (台北時間 UTC+8)",
       "note": "歷史修正：國發會每月回溯修正；本表以最新一版資料檔為準",
       "asof": "2026/10（資料月份 2026/09，國發會 2026-10-29 16:00 發布（備援設定檔，來源 https://www.ndc.gov.tw/nc_332_40618）；下次 2026-11-27 16:00）",
       "extra": {
