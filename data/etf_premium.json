@@ -6,8 +6,8 @@
   "code_aliases": {
     "00630L": "00631L"
   },
-  "attempted_at": "2026-12-04T13:40:31+08:00",
-  "fetched_at": "2026-12-04T13:40:31+08:00",
+  "attempted_at": "2026-12-04T13:51:23+08:00",
+  "fetched_at": "2026-12-04T13:51:23+08:00",
   "stale": false,
   "error": null,
   "items": [
@@ -46,8 +46,8 @@
       "premium_pct": -2.1,
       "prev_nav": 23.32,
       "data_date": "20261204",
-      "data_time": "13:39:56",
-      "data_at": "2026-12-04T13:39:56+08:00",
+      "data_time": "13:50:27",
+      "data_at": "2026-12-04T13:50:27+08:00",
       "ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx"
     },
     {
@@ -55,12 +55,12 @@
       "short": "富邦NASDAQ正2",
       "name": "富邦NASDAQ正2",
       "price": 160.3,
-      "nav": 160.06,
-      "premium_pct": 0.15,
+      "nav": 159.61,
+      "premium_pct": 0.43,
       "prev_nav": 167.64,
       "data_date": "20261204",
-      "data_time": "13:39:56",
-      "data_at": "2026-12-04T13:39:56+08:00",
+      "data_time": "13:50:27",
+      "data_at": "2026-12-04T13:50:27+08:00",
       "ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx"
     },
     {
@@ -72,8 +72,8 @@
       "premium_pct": -4.76,
       "prev_nav": 72.93,
       "data_date": "20261204",
-      "data_time": "13:39:51",
-      "data_at": "2026-12-04T13:39:51+08:00",
+      "data_time": "13:50:52",
+      "data_at": "2026-12-04T13:50:52+08:00",
       "ref_url": "https://www.cathaysite.com.tw/ETF/estimate"
     },
     {
@@ -85,8 +85,8 @@
       "premium_pct": -0.74,
       "prev_nav": 76.79,
       "data_date": "20261204",
-      "data_time": "13:40:00",
-      "data_at": "2026-12-04T13:40:00+08:00",
+      "data_time": "13:50:45",
+      "data_at": "2026-12-04T13:50:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     },
     {
@@ -94,12 +94,12 @@
       "short": "元大S&P500正2",
       "name": "元大S&P500正2",
       "price": 126.75,
-      "nav": 126.63,
-      "premium_pct": 0.09,
+      "nav": 126.51,
+      "premium_pct": 0.19,
       "prev_nav": 129.68,
       "data_date": "20261204",
-      "data_time": "13:40:00",
-      "data_at": "2026-12-04T13:40:00+08:00",
+      "data_time": "13:50:45",
+      "data_at": "2026-12-04T13:50:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     }
   ]
