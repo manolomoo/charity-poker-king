@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T08:50:37+08:00",
+  "fetched_at": "2026-12-07T09:00:46+08:00",
   "stale": true,
   "errors": [
     "證交所 MIS：加權指數無成交價"
@@ -57,11 +57,11 @@
     {
       "key": "TX",
       "name": "台指期",
-      "last": 40310.0,
-      "change": -372.0,
-      "change_pct": -0.91,
+      "last": 40111.0,
+      "change": -571.0,
+      "change_pct": -1.4,
       "prev_close": 40682.0,
-      "data_at": "2026-12-07T08:50:38+08:00",
+      "data_at": "2026-12-07T09:00:44+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
