@@ -6,10 +6,10 @@
   "code_aliases": {
     "00630L": "00631L"
   },
-  "attempted_at": "2026-12-09T10:10:29+08:00",
+  "attempted_at": "2026-12-09T10:20:37+08:00",
   "fetched_at": "2026-12-09T10:10:29+08:00",
-  "stale": false,
-  "error": null,
+  "stale": true,
+  "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
   "items": [
     {
       "code": "0050",
