@@ -1,7 +1,10 @@
 {
-  "fetched_at": "2026-12-10T09:40:45+08:00",
-  "stale": false,
-  "errors": [],
+  "fetched_at": "2026-12-10T09:50:30+08:00",
+  "stale": true,
+  "errors": [
+    "期交所 MIS 日盤：HTTPError: 403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList",
+    "期交所 MIS 夜盤：HTTPError: 403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
+  ],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
     {
@@ -43,11 +46,11 @@
     {
       "key": "TWII",
       "name": "加權指數",
-      "last": 39041.53,
-      "change": 408.24,
-      "change_pct": 1.06,
+      "last": 38839.88,
+      "change": 206.59,
+      "change_pct": 0.53,
       "prev_close": 38633.29,
-      "data_at": "2026-12-10T09:40:00+08:00",
+      "data_at": "2026-12-10T09:50:00+08:00",
       "date_only": false,
       "realtime": true,
       "source": "TWSE MIS"
