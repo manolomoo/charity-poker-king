@@ -6,8 +6,8 @@
   "code_aliases": {
     "00630L": "00631L"
   },
-  "attempted_at": "2026-12-11T09:30:42+08:00",
-  "fetched_at": "2026-12-11T09:30:42+08:00",
+  "attempted_at": "2026-12-11T09:40:29+08:00",
+  "fetched_at": "2026-12-11T09:40:29+08:00",
   "stale": false,
   "error": null,
   "items": [
@@ -15,26 +15,26 @@
       "code": "0050",
       "short": "元大台灣50",
       "name": "元大台灣50",
-      "price": 86.85,
-      "nav": 86.61,
-      "premium_pct": 0.28,
+      "price": 86.7,
+      "nav": 86.59,
+      "premium_pct": 0.13,
       "prev_nav": 90.91,
       "data_date": "20261211",
-      "data_time": "09:30:15",
-      "data_at": "2026-12-11T09:30:15+08:00",
+      "data_time": "09:39:45",
+      "data_at": "2026-12-11T09:39:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     },
     {
       "code": "00631L",
       "short": "元大台灣50正2",
       "name": "元大台灣50正2",
-      "price": 22.22,
-      "nav": 22.16,
-      "premium_pct": 0.27,
+      "price": 22.17,
+      "nav": 22.13,
+      "premium_pct": 0.18,
       "prev_nav": 24.55,
       "data_date": "20261211",
-      "data_time": "09:30:15",
-      "data_at": "2026-12-11T09:30:15+08:00",
+      "data_time": "09:39:45",
+      "data_at": "2026-12-11T09:39:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     },
     {
@@ -46,8 +46,8 @@
       "premium_pct": -0.82,
       "prev_nav": 21.99,
       "data_date": "20261211",
-      "data_time": "09:30:19",
-      "data_at": "2026-12-11T09:30:19+08:00",
+      "data_time": "09:39:41",
+      "data_at": "2026-12-11T09:39:41+08:00",
       "ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx"
     },
     {
@@ -55,12 +55,12 @@
       "short": "富邦NASDAQ正2",
       "name": "富邦NASDAQ正2",
       "price": 145.95,
-      "nav": 146.34,
-      "premium_pct": -0.27,
+      "nav": 145.85,
+      "premium_pct": 0.07,
       "prev_nav": 148.12,
       "data_date": "20261211",
-      "data_time": "09:30:19",
-      "data_at": "2026-12-11T09:30:19+08:00",
+      "data_time": "09:39:41",
+      "data_at": "2026-12-11T09:39:41+08:00",
       "ref_url": "https://websys.fsit.com.tw/FubonETF/Trade/Estimate.aspx"
     },
     {
@@ -68,25 +68,25 @@
       "short": "國泰費半",
       "name": "國泰費城半導體",
       "price": 63.65,
-      "nav": 64.39,
-      "premium_pct": -1.15,
+      "nav": 64.4,
+      "premium_pct": -1.16,
       "prev_nav": 64.31,
       "data_date": "20261211",
-      "data_time": "09:30:14",
-      "data_at": "2026-12-11T09:30:14+08:00",
+      "data_time": "09:39:44",
+      "data_at": "2026-12-11T09:39:44+08:00",
       "ref_url": "https://www.cathaysite.com.tw/ETF/estimate"
     },
     {
       "code": "00646",
       "short": "元大S&P500",
       "name": "元大S&P500",
-      "price": 73.3,
-      "nav": 73.24,
-      "premium_pct": 0.08,
+      "price": 73.25,
+      "nav": 73.26,
+      "premium_pct": -0.01,
       "prev_nav": 73.28,
       "data_date": "20261211",
-      "data_time": "09:30:15",
-      "data_at": "2026-12-11T09:30:15+08:00",
+      "data_time": "09:39:45",
+      "data_at": "2026-12-11T09:39:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     },
     {
@@ -98,8 +98,8 @@
       "premium_pct": 5.58,
       "prev_nav": 117.37,
       "data_date": "20261211",
-      "data_time": "09:30:15",
-      "data_at": "2026-12-11T09:30:15+08:00",
+      "data_time": "09:39:45",
+      "data_at": "2026-12-11T09:39:45+08:00",
       "ref_url": "https://www.yuantaetfs.com/tradeInfo/INav"
     }
   ]
