@@ -1,7 +1,9 @@
 {
-  "fetched_at": "2026-12-12T07:15:43+08:00",
-  "stale": false,
-  "errors": [],
+  "fetched_at": "2026-12-12T08:01:20+08:00",
+  "stale": true,
+  "errors": [
+    "證交所 MIS：ConnectTimeout: HTTPSConnectionPool(host='mis.twse.com.tw', port=443): Max retries exceeded with url: /stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw&json=1&delay=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mis.twse.com.tw', port=443) at 0x7b50f5355450>, 'Connection to mis.twse.com.tw timed out. (connect timeout=10)'))"
+  ],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
     {
@@ -47,10 +49,10 @@
       "change": -2065.73,
       "change_pct": -5.31,
       "prev_close": 38880.12,
-      "data_at": "2026-12-11T13:33:00+08:00",
+      "data_at": "2026-12-11T13:33:25+08:00",
       "date_only": false,
-      "realtime": true,
-      "source": "TWSE MIS"
+      "realtime": false,
+      "source": "CNBC"
     },
     {
       "key": "TX",
