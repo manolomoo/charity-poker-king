@@ -1,9 +1,7 @@
 {
-  "fetched_at": "2026-12-12T08:01:20+08:00",
-  "stale": true,
-  "errors": [
-    "證交所 MIS：ConnectTimeout: HTTPSConnectionPool(host='mis.twse.com.tw', port=443): Max retries exceeded with url: /stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw&json=1&delay=0 (Caused by ConnectTimeoutError(<HTTPSConnection(host='mis.twse.com.tw', port=443) at 0x7b50f5355450>, 'Connection to mis.twse.com.tw timed out. (connect timeout=10)'))"
-  ],
+  "fetched_at": "2026-12-12T15:00:39+08:00",
+  "stale": false,
+  "errors": [],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
     {
@@ -13,8 +11,8 @@
       "change": 19.6,
       "change_pct": 0.28,
       "prev_close": 7046.57,
-      "data_at": "2026-12-11T16:39:52-05:00",
-      "date_only": false,
+      "data_at": "2026-12-11",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
@@ -25,8 +23,8 @@
       "change": 332.73,
       "change_pct": 1.28,
       "prev_close": 25980.116,
-      "data_at": "2026-12-11T17:15:59-05:00",
-      "date_only": false,
+      "data_at": "2026-12-11",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
@@ -37,8 +35,8 @@
       "change": 372.892,
       "change_pct": 4.24,
       "prev_close": 8794.945,
-      "data_at": "2026-12-11T17:15:59-05:00",
-      "date_only": false,
+      "data_at": "2026-12-11",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
@@ -49,10 +47,10 @@
       "change": -2065.73,
       "change_pct": -5.31,
       "prev_close": 38880.12,
-      "data_at": "2026-12-11T13:33:25+08:00",
+      "data_at": "2026-12-11T13:33:00+08:00",
       "date_only": false,
-      "realtime": false,
-      "source": "CNBC"
+      "realtime": true,
+      "source": "TWSE MIS"
     },
     {
       "key": "TX",
