@@ -1,9 +1,9 @@
 {
-  "ok": false,
-  "stale": true,
-  "fetched_at_taipei": "2026-12-16T17:56:12+08:00",
-  "price_asof": null,
-  "error": "SOX weekly_2y 最後週K 收盤 8840.19 與日線收盤 8886.08 對不上",
+  "ok": true,
+  "stale": false,
+  "fetched_at_taipei": "2026-12-17T01:40:29+08:00",
+  "price_asof": "2026-12-15",
+  "error": null,
   "last_good_asof": "2026-12-15",
-  "last_good_fetched_at": "2026-12-16T10:42:41+08:00"
+  "last_good_fetched_at": "2026-12-17T01:40:29+08:00"
 }
