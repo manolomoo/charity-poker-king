@@ -1,7 +1,9 @@
 {
-  "fetched_at": "2026-12-16T15:10:26+08:00",
-  "stale": false,
-  "errors": [],
+  "fetched_at": "2026-12-16T17:56:13+08:00",
+  "stale": true,
+  "errors": [
+    "CNBC：缺 SOX"
+  ],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
     {
@@ -55,11 +57,11 @@
     {
       "key": "TX",
       "name": "台指期",
-      "last": 36982.0,
-      "change": 68.0,
-      "change_pct": 0.18,
+      "last": 36955.0,
+      "change": 41.0,
+      "change_pct": 0.11,
       "prev_close": 36914.0,
-      "data_at": "2026-12-16T15:10:29+08:00",
+      "data_at": "2026-12-16T17:56:14+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
