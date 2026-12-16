@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T06:08:30+08:00",
+  "fetched_at": "2026-12-17T06:21:18+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
@@ -23,7 +23,7 @@
       "change": 524.203,
       "change_pct": 2.04,
       "prev_close": 25728.479,
-      "data_at": "2026-12-16T17:08:30-05:00",
+      "data_at": "2026-12-16T17:15:59-05:00",
       "date_only": false,
       "realtime": true,
       "source": "CNBC"
@@ -35,7 +35,7 @@
       "change": 529.744,
       "change_pct": 5.99,
       "prev_close": 8840.186,
-      "data_at": "2026-12-16T17:08:30-05:00",
+      "data_at": "2026-12-16T17:15:59-05:00",
       "date_only": false,
       "realtime": true,
       "source": "CNBC"
