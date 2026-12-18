@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import market_stage as MS  # noqa: E402
+import mm_stage as MM  # noqa: E402
 import valuation_pe as VP  # noqa: E402
 
 IDS = ["SOX", "NDX", "SPX"]
@@ -1591,6 +1592,8 @@ def analyze_tw(name: str, data_dir: Path) -> dict:
     daily = load_csv(data_dir / f"{name}_daily_2y.csv")
     proxy_path = data_dir / TW_PROXY_CSV
     src_info = load_tw_source(data_dir, name)
+    mm_source = {"TWSE": "證交所 FMTQIK 成交金額（新台幣）", "Yahoo": "Yahoo ^TWII 成交量"}
+    ix["mm"] = MM.analyze(daily, mm_source.get(src_info.get("price_source")))
     vol, vol_src, proxy = tw_volume(
         daily,
         load_csv(proxy_path) if proxy_path.exists() else None,
@@ -1628,6 +1631,7 @@ def build(data_dir: Path, latest_path: Path, rules_path: Path, fetched_at_taipei
         soxx_vol = soxx_df.set_index(soxx_df["date"].dt.strftime("%Y-%m-%d"))["volume"]
     for k, ix in indices.items():
         daily = load_csv(data_dir / f"{k}_daily_2y.csv")
+        ix["mm"] = MM.analyze(daily, f"Yahoo {SOURCE_TICKERS[k]} 成交量")
         vol = None
         vol_src = None
         if k == "SOX":
