@@ -68,6 +68,15 @@ section{margin:36px 0 44px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+#mm{scroll-margin-top:8rem}
+#mm summary{color:var(--edge);cursor:pointer;font-weight:700}
+#mm-cards{align-items:start;font-variant-numeric:tabular-nums}
+#mm-cards strong{font-family:var(--serif);font-size:21px;color:var(--ink)}
+#mm-cards h3,#mm-cards dd{margin:0}
+#mm-cards dl,#mm-cards details{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+#mm-cards dl{margin-bottom:8px}
+.mm-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+@media(max-width:820px){#mm{scroll-margin-top:15rem}}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
 th{color:var(--navy);font-weight:700}
@@ -124,6 +133,7 @@ a{color:var(--edge)}
   <a href="../">首頁</a>
   <a href="#lights">燈號</a>
   <a href="#stage">牛熊階段</a>
+  <a href="#mm">MM 四階段</a>
   <a href="#compare">三指數對照</a>
   <a href="#sox">SOX</a>
   <a href="#ndx">NDX</a>
@@ -157,6 +167,43 @@ a{color:var(--edge)}
     <a class="btn ghost" href="./ta-book/#dow-stages">教學：牛熊三階段</a>
     <a class="btn ghost" href="./expectancy/">期望值表</a>
   </p>
+</section>
+
+<section id="mm">
+  <h2>MM 四階段與趨勢模板｜指數版</h2>
+  <p class="sec-lead">MM 四階段與本站的牛熊三階段（道氏）是不同架構，編號不能互相對譯。本卡不影響燈號。</p>
+  <div id="mm-cards" class="grid2"></div>
+  <details class="box-f">
+    <summary>怎麼看七項模板、四階段與量價？</summary>
+    <p>各市場分開計算，只用已收盤的交易日。C 是收盤價，Mn 是含當日最近 n 日的簡單平均。H、L 是含當日最近 252 日的最高、最低收盤。一個月斜率是均線相對 20 日前的變化率，200 日線的斜率記為 g。</p>
+    <div class="grid2">
+      <div>
+        <h3>指數趨勢模板</h3>
+        <ol class="facts">
+          <li>收盤高於 M150 和 M200。</li>
+          <li>M150 高於 M200。</li>
+          <li>200 日線近一個月上升（g &gt; 0）。</li>
+          <li>M50 高於 M150 和 M200。</li>
+          <li>收盤高於 M50。</li>
+          <li>收盤比 52 週低點高至少 30%（C ≥ 1.30 × L）。</li>
+          <li>收盤距 52 週高點不超過 25%（C ≥ 0.75 × H）。</li>
+        </ol>
+        <p class="note">第 8 條個股相對強度（RS）排名不適用於指數，不計分。七項全過還要看高低點，才能判為Ⅱ。</p>
+      </div>
+      <div>
+        <h3>依序檢查 Ⅳ → Ⅱ → Ⅲ → Ⅰ</h3>
+        <p>近段是最近 20 日，前段是再往前 20 日。振幅為段內最高收盤除以最低收盤減一。前月 g 是 20 日前的 g。</p>
+        <ul class="facts">
+          <li><strong>Ⅳ 下行衰退</strong>　收盤低於 M200，近段有超過 10 日收在各自的 M200 下方，g &lt; 0，M50 低於 M200，且近段低點跌破前段低點。</li>
+          <li><strong>Ⅱ 上升加速</strong>　模板七項全過，近段高點和低點都比前段高。</li>
+          <li><strong>Ⅲ 高檔轉弱</strong>　前段逐日回算至少一天符合Ⅱ，近段振幅擴大，收盤低於 M50，且 g 低於前月。</li>
+          <li><strong>Ⅰ 打底</strong>　近段收盤在各自的 M200 上下方都出現過，低點未破前低、高點未創新高，且 |g| ≤ |前月 g|。</li>
+        </ul>
+        <p class="note">採用第一個符合的階段。都不符合時列為「過渡中」，缺少會影響判斷的歷史時列為「資料不足」。</p>
+      </div>
+    </div>
+    <p>量價獨立觀察。當日量高於此前 20 日均量算放量。近 20 日中，放量且收盤高於前收的天數為 U，低於前收的天數為 D。U &gt; D 偏承接，D &gt; U 偏賣壓，平手為中性。量為零、缺漏或無法比較時標「缺量」，不算量縮。</p>
+  </details>
 </section>
 
 <section id="compare">
@@ -681,6 +728,50 @@ a{color:var(--edge)}
     return "<ul class='ops'>"+items.map(t=>"<li>"+t+"</li>").join("")+"</ul>";
   }
 
+
+  /* MM 四階段獨立呈現，舊資料或缺少個別市場時仍能閱讀其他區塊。 */
+  (function(){
+    const host=document.getElementById("mm-cards");
+    const markets=[["NDX","NDX"],["SOX","SOX"],["SPX","S&P 500（SPX）"],["TWII","台指（TWII）"]];
+    if(!markets.some(([id])=>A.indices[id]?.mm)){
+      host.innerHTML='<span class="note">尚未產生</span>';
+      return;
+    }
+    host.innerHTML=markets.map(([id,name])=>{
+      const m=A.indices[id]?.mm;
+      if(!m) return `<article class="card"><h3>${esc(name)}</h3>尚未產生</article>`;
+      const v=m.volume||{}, checks=m.template_checks||[];
+      const count=status=>checks.filter(c=>c.status===status).length;
+      const volume=v.available ? `U ${v.U} ／ D ${v.D}` : v.note;
+      const metrics=[
+        ["收盤 vs 200 日線",m.close_vs_ma200_pct],
+        ["150 日線月斜率",m.ma150_slope_1m_pct],
+        ["200 日線月斜率",m.ma200_slope_1m_pct]
+      ];
+      return `<article class="card">
+        <div class="mm-row"><h3>${esc(name)}</h3><span class="meta">${esc(m.asof||"—")}</span></div>
+        <div class="mm-row"><strong>${esc(m.stage)}</strong><span class="badge b-edge">模板 ${esc(m.template_score)}/7</span></div>
+        <dl>${metrics.map(([label,value])=>`<div class="mm-row"><dt>${esc(label)}</dt><dd class="${chgClass(value)}">${esc(pct(value))}</dd></div>`).join("")}</dl>
+        <div class="mm-row"><span>量價　<b>${esc(m.volume_status)}</b></span><span class="note">${esc(volume)}</span></div>
+        <div class="note">${esc(v.source)}</div>
+        <details>
+          <summary>判定依據與七項檢查</summary>
+          <p>${esc(m.stage_note)}</p>
+          <p class="note">通過 ${esc(count("通過"))} 項　未過 ${esc(count("未過"))} 項　缺資料 ${esc(count("缺資料"))} 項</p>
+          <ol class="facts">${checks.map(c=>{
+            const actual=Object.entries(c.actual||{}).map(([k,x])=>{
+              if(k==="pct") return pct(x);
+              if(k==="g_pct") return "g "+pct(x);
+              return k+" "+num(x,2);
+            });
+            return `<li><b>${esc(c.status)}</b>　${esc(c.text)}
+              <div class="note">${esc(c.threshold)}</div><div class="note">${esc(actual.join("、"))}</div></li>`;
+          }).join("")}</ol>
+          <div class="note">${esc(m.rs_note)}</div>
+        </details>
+      </article>`;
+    }).join("");
+  })();
 
   /* 牛熊階段摘要 */
   (function(){
