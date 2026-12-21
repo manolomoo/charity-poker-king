@@ -1,8 +1,9 @@
 {
-  "fetched_at": "2026-12-21T09:10:33+08:00",
+  "fetched_at": "2026-12-21T09:27:12+08:00",
   "stale": true,
   "errors": [
-    "期交所 MIS 日盤：HTTPError: 520 Server Error: <none> for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
+    "期交所 MIS 日盤：HTTPError: 520 Server Error: <none> for url: https://mis.taifex.com.tw/futures/api/getQuoteList",
+    "期交所 MIS 夜盤：HTTPError: 520 Server Error: <none> for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
   ],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
@@ -45,11 +46,11 @@
     {
       "key": "TWII",
       "name": "加權指數",
-      "last": 38844.62,
-      "change": 407.24,
-      "change_pct": 1.06,
+      "last": 38959.43,
+      "change": 522.05,
+      "change_pct": 1.36,
       "prev_close": 38437.38,
-      "data_at": "2026-12-21T09:10:00+08:00",
+      "data_at": "2026-12-21T09:26:10+08:00",
       "date_only": false,
       "realtime": true,
       "source": "TWSE MIS"
