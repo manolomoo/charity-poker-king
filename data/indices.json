@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-21T09:27:12+08:00",
+  "fetched_at": "2026-12-21T09:30:40+08:00",
   "stale": true,
   "errors": [
     "期交所 MIS 日盤：HTTPError: 520 Server Error: <none> for url: https://mis.taifex.com.tw/futures/api/getQuoteList",
@@ -46,11 +46,11 @@
     {
       "key": "TWII",
       "name": "加權指數",
-      "last": 38959.43,
-      "change": 522.05,
-      "change_pct": 1.36,
+      "last": 38837.14,
+      "change": 399.76,
+      "change_pct": 1.04,
       "prev_close": 38437.38,
-      "data_at": "2026-12-21T09:26:10+08:00",
+      "data_at": "2026-12-21T09:30:00+08:00",
       "date_only": false,
       "realtime": true,
       "source": "TWSE MIS"
