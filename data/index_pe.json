@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-22T20:34:53+08:00",
+  "fetched_at": "2026-12-22T22:42:53+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數：History of Market（CC BY 4.0）；加權：證交所個股本益比以市值加權自算（非官方大盤本益比）。近四季＝trailing，預估＝未來 12 個月 forward，兩者口徑不同不可直接相比。台指期不適用；沒有可靠來源的格子顯示「—」。",
@@ -8,7 +8,7 @@
       "key": "SPX",
       "name": "S&P 500",
       "trailing": {
-        "value": 23.5,
+        "value": 23.49,
         "asof": "2026-12-22",
         "source": "historyofmarket.com",
         "method": "成分股市值加權，近四季 EPS"
@@ -24,7 +24,7 @@
       "key": "NDX",
       "name": "Nasdaq 100",
       "trailing": {
-        "value": 22.44,
+        "value": 22.43,
         "asof": "2026-12-22",
         "source": "historyofmarket.com",
         "method": "成分股市值加權，近四季 EPS"
@@ -41,8 +41,8 @@
       "name": "費半",
       "trailing": null,
       "forward": {
-        "value": 13.61,
-        "asof": "2026-12-18",
+        "value": 13.32,
+        "asof": "2026-12-20",
         "source": "historyofmarket.com",
         "method": "12 個月預估，FY1/FY2 共識混合"
       }
