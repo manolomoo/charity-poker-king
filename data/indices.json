@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T12:50:44+08:00",
+  "fetched_at": "2026-12-25T13:01:06+08:00",
   "stale": true,
   "errors": [
     "期交所 MIS 日盤：HTTPError: 403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList",
@@ -13,9 +13,9 @@
       "last": 7430.93,
       "change": 52.49,
       "change_pct": 0.71,
-      "prev_close": 7378.44,
-      "data_at": "2026-12-24T13:41:06-05:00",
-      "date_only": false,
+      "prev_close": 7430.93,
+      "data_at": "2026-12-24",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
@@ -23,11 +23,11 @@
       "key": "NDX",
       "name": "Nasdaq 100",
       "last": 28003.512,
-      "change": 138.469,
+      "change": 138.47,
       "change_pct": 0.5,
-      "prev_close": 27865.042,
-      "data_at": "2026-12-24T14:15:59-05:00",
-      "date_only": false,
+      "prev_close": 28003.512,
+      "data_at": "2026-12-24",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
@@ -37,9 +37,9 @@
       "last": 9743.253,
       "change": -88.012,
       "change_pct": -0.9,
-      "prev_close": 9831.265,
-      "data_at": "2026-12-24T14:15:59-05:00",
-      "date_only": false,
+      "prev_close": 9743.253,
+      "data_at": "2026-12-24",
+      "date_only": true,
       "realtime": true,
       "source": "CNBC"
     },
