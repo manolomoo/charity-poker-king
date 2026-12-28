@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T15:59:01+08:00",
+  "fetched_at": "2026-12-28T22:05:07+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
@@ -55,11 +55,11 @@
     {
       "key": "TX",
       "name": "台指期",
-      "last": 37613.0,
-      "change": -370.0,
-      "change_pct": -0.97,
+      "last": 38046.0,
+      "change": 63.0,
+      "change_pct": 0.17,
       "prev_close": 37983.0,
-      "data_at": "2026-12-28T15:59:03+08:00",
+      "data_at": "2026-12-28T22:05:04+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
