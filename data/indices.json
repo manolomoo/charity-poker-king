@@ -1,9 +1,8 @@
 {
-  "fetched_at": "2026-12-26T04:06:17+08:00",
+  "fetched_at": "2026-12-28T08:50:45+08:00",
   "stale": true,
   "errors": [
-    "期交所 MIS 日盤：HTTPError: 403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList",
-    "期交所 MIS 夜盤：HTTPError: 403 Client Error: Forbidden for url: https://mis.taifex.com.tw/futures/api/getQuoteList"
+    "證交所 MIS：加權指數無成交價"
   ],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
@@ -47,26 +46,26 @@
       "key": "TWII",
       "name": "加權指數",
       "last": 38040.02,
-      "change": 768.89,
-      "change_pct": 2.06,
-      "prev_close": 37271.13,
-      "data_at": "2026-12-24T13:33:00+08:00",
-      "date_only": false,
-      "realtime": true,
-      "source": "TWSE MIS"
+      "change": 0.0,
+      "change_pct": 0.0,
+      "prev_close": 38040.02,
+      "data_at": "2026-12-24",
+      "date_only": true,
+      "realtime": false,
+      "source": "CNBC"
     },
     {
       "key": "TX",
       "name": "台指期",
-      "last": 37952.0,
-      "change": -335.0,
-      "change_pct": -0.87,
+      "last": 37759.0,
+      "change": -528.0,
+      "change_pct": -1.38,
       "prev_close": 38287.0,
-      "data_at": "2026-12-25T04:14:25+08:00",
+      "data_at": "2026-12-28T08:50:45+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
-      "session": "夜盤",
+      "session": "日盤",
       "contract": "臺指期017"
     }
   ]
