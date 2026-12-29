@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T13:30:58+08:00",
+  "fetched_at": "2026-12-29T13:40:36+08:00",
   "stale": false,
   "errors": [],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
@@ -43,11 +43,11 @@
     {
       "key": "TWII",
       "name": "加權指數",
-      "last": 38790.1,
-      "change": 919.76,
-      "change_pct": 2.43,
+      "last": 38774.44,
+      "change": 904.1,
+      "change_pct": 2.39,
       "prev_close": 37870.34,
-      "data_at": "2026-12-29T13:30:00+08:00",
+      "data_at": "2026-12-29T13:33:00+08:00",
       "date_only": false,
       "realtime": true,
       "source": "TWSE MIS"
@@ -55,11 +55,11 @@
     {
       "key": "TX",
       "name": "台指期",
-      "last": 39094.0,
-      "change": 1111.0,
-      "change_pct": 2.92,
+      "last": 39107.0,
+      "change": 1124.0,
+      "change_pct": 2.96,
       "prev_close": 37983.0,
-      "data_at": "2026-12-29T13:31:02+08:00",
+      "data_at": "2026-12-29T13:40:36+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
