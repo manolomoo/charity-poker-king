@@ -1,9 +1,7 @@
 {
-  "fetched_at": "2026-12-30T12:20:41+08:00",
-  "stale": true,
-  "errors": [
-    "證交所 MIS：ConnectionError: HTTPSConnectionPool(host='mis.twse.com.tw', port=443): Max retries exceeded with url: /stock/api/getStockInfo.jsp?ex_ch=tse_t00.tw&json=1&delay=0 (Caused by NameResolutionError(\"HTTPSConnection(host='mis.twse.com.tw', port=443): Failed to resolve 'mis.twse.com.tw' ([Errno -5] No address associated with hostname)\"))"
-  ],
+  "fetched_at": "2026-12-30T12:30:49+08:00",
+  "stale": false,
+  "errors": [],
   "note": "美股三指數來自 CNBC；加權來自證交所 MIS（失敗改用 CNBC，非即時）；台指期來自期交所 MIS 近月。時間為台北時間。",
   "items": [
     {
@@ -45,23 +43,23 @@
     {
       "key": "TWII",
       "name": "加權指數",
-      "last": 38732.44,
-      "change": -42.0,
-      "change_pct": -0.11,
+      "last": 38820.65,
+      "change": 46.21,
+      "change_pct": 0.12,
       "prev_close": 38774.44,
-      "data_at": "2026-12-30T12:00:40+08:00",
+      "data_at": "2026-12-30T12:30:00+08:00",
       "date_only": false,
-      "realtime": false,
-      "source": "CNBC"
+      "realtime": true,
+      "source": "TWSE MIS"
     },
     {
       "key": "TX",
       "name": "台指期",
-      "last": 39045.0,
-      "change": -34.0,
-      "change_pct": -0.09,
+      "last": 39034.0,
+      "change": -45.0,
+      "change_pct": -0.12,
       "prev_close": 39079.0,
-      "data_at": "2026-12-30T12:20:52+08:00",
+      "data_at": "2026-12-30T12:30:45+08:00",
       "date_only": false,
       "realtime": false,
       "source": "TAIFEX MIS",
