@@ -6,10 +6,10 @@
   "code_aliases": {
     "00630L": "00631L"
   },
-  "attempted_at": "2026-12-31T09:50:31+08:00",
+  "attempted_at": "2026-12-31T10:00:49+08:00",
   "fetched_at": "2026-12-31T09:50:31+08:00",
-  "stale": false,
-  "error": null,
+  "stale": true,
+  "error": "HTTPError: 502 Server Error: Bad Gateway for url: https://mis.twse.com.tw/stock/data/all_etf.txt?_=1798682485932",
   "items": [
     {
       "code": "0050",
