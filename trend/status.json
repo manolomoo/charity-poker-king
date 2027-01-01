@@ -1,7 +1,7 @@
 {
   "ok": false,
   "stale": true,
-  "fetched_at_taipei": "2027-01-02T05:13:42+08:00",
+  "fetched_at_taipei": "2027-01-02T05:28:10+08:00",
   "price_asof": null,
   "error": "SOX weekly_2y 最後一根週K（2026-12-23）沒有涵蓋最新交易日 2026-12-31",
   "last_good_asof": "2026-12-30",
